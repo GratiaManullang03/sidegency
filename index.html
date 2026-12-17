@@ -20,7 +20,6 @@
 <!-- ===== HTML ===== -->
 <!-- LOGO: replace this one <symbol> to change the logo everywhere -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 260 70"><rect x="4" y="4" width="252" height="62" fill="var(--sf)" stroke="currentColor" stroke-width="5"/><text x="16" y="50" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-size="42" letter-spacing="-2" fill="currentColor">Side<tspan fill="var(--c2)" stroke="currentColor" stroke-width="2">G</tspan>ency</text></symbol></svg>
-<div class="grain" aria-hidden="true"></div>
 <div id="sp" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"></div>
 <div class="cnt mono" aria-hidden="true">TAPE <span id="cn">000</span></div>
@@ -131,7 +130,7 @@ $ deploy --prod
 <div class="fld"><input id="fe" name="email" type="email" placeholder=" " required><label for="fe">Email</label><span class="er">That email looks off. We'd like to reply.</span></div>
 <div class="fld"><select id="fp" name="type" required><option value="">&nbsp;</option><option>A1 Landing page / website</option><option>A2 Custom MVP / web app</option><option>A3 AI chatbot / assistant</option><option>B1 Market entry in Indonesia</option><option>B2 Creator / KOL management</option></select><label for="fp">Project type</label><span class="er">Pick a track, any track.</span></div>
 <div class="fld"><textarea id="fm" name="message" rows="4" placeholder=" " required></textarea><label for="fm">Message</label><span class="er">Two sentences is plenty.</span></div>
-<button class="btn" type="submit">Send it</button><div class="ok" id="ok"><b>Received</b></div></form>
+<button class="btn" type="submit">Send it</button><p class="ferr" id="ferr" role="alert" hidden></p><div class="ok" id="ok"><b>Received</b></div></form>
 <div class="cinfo"><p>Email: <a href="mailto:hello@sidegency.example" data-brand-email>hello@sidegency.example</a></p><p>WhatsApp: <span data-brand-whatsapp>+62 000 0000 0000</span></p></div></div></section>
 </main>
 
@@ -142,10 +141,10 @@ $ deploy --prod
 <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
 <button class="btn eject" id="ej">▲ Eject</button></div><p class="mono" style="margin-top:4vh">© <span id="yr">2026</span> <span data-brand-name>SideGency</span>. Made in Indonesia, side by side.</p></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js" integrity="sha384-ioeiiA4Qj8TNkk15vf+DfcM4fQbw3fUabf9VWRr56yQZ2fjAWiHPV6oWH2Jo0bXE" crossorigin="anonymous"></script>
 <script src="script.js"></script>
 </body>
 </html>

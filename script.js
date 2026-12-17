@@ -1,5 +1,7 @@
 /* ===== JS: BRAND (replace name, email, whatsapp here) ===== */
-const BRAND={name:'SideGency',email:'hello@sidegency.example',whatsapp:'+62 000 0000 0000'};
+const BRAND={name:'SideGency',email:'hello@sidegency.example',whatsapp:'+62 000 0000 0000',
+// form backend URL (Formspree, Web3Forms, your own API). Empty = the form opens the visitor's email app instead
+formEndpoint:''};
 /* ===== JS: UTILS ===== */
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +18,29 @@ if(!el.querySelector(':scope>.sr')){const sr=document.createElement('span');sr.c
 // hero seam works even without GSAP: keyboard on the knob
 const hero=$('#hero'),knob=$('#knob');let seamX=50;
 function setSeam(v){seamX=Math.min(96,Math.max(4,v));hero.style.setProperty('--x',seamX+'%');knob.setAttribute('aria-valuenow',Math.round(seamX));knob.setAttribute('aria-valuetext',seamX>55?'Mostly Side A':seamX<45?'Mostly Side B':'Half Side A, half Side B')}
+/* ===== JS: CONTACT FORM: works with or without GSAP. Success shows only after a real send ===== */
+function wireForm(){const f=$('#f'),okb=$('#ok'),er=$('#ferr'),btn=$('button[type=submit]',f),anim=window.gsap&&!RM;
+f.addEventListener('submit',async e=>{e.preventDefault();er.hidden=true;let good=true;
+$$('.fld',f).forEach(d=>{const i=$('input,select,textarea',d);const v=i.value.trim();const b=!v||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(v));d.classList.toggle('bad',b);if(b){good=false;if(anim)gsap.fromTo(d,{x:-10},{x:0,duration:.4,ease:'steps(6)'})}});
+if(!good)return;
+const done=t=>{$('b',okb).textContent=t;okb.style.display='grid';if(anim)gsap.fromTo('#ok b',{scale:2.2,opacity:0},{scale:1,opacity:1,duration:.3,ease:'steps(3)'})};
+const fd=new FormData(f);
+if(!BRAND.formEndpoint){const body='Name: '+fd.get('name')+'\nEmail: '+fd.get('email')+'\nProject: '+fd.get('type')+'\n\n'+fd.get('message');
+location.href='mailto:'+BRAND.email+'?subject='+encodeURIComponent('Project: '+fd.get('type'))+'&body='+encodeURIComponent(body);done('Mail ready');return}
+btn.disabled=true;
+try{const r=await fetch(BRAND.formEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);done('Received')}
+catch(_){er.textContent="That didn't send. Email us at "+BRAND.email+' instead.';er.hidden=false}
+finally{btn.disabled=false}})}
+wireForm();
+/* service demos wait off-screen, play once when scrolled into view and rest on the finished state */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.35});$$('.tk .mock,.prc').forEach(m=>{m.classList.add('wait');io.observe(m)})}
 if(!ok){$('#pre').style.display='none';document.documentElement.classList.add('no-js');
+// without GSAP: core interactions still work, only the animation is gone
+document.body.classList.add('mob');
+$('#cm').textContent='Rp 2.450.000';$$('#cr .crd').forEach(c=>c.classList.add('hit'));
+$$('.fi').forEach(i=>{const b=$('button',i);b.addEventListener('click',()=>b.setAttribute('aria-expanded',i.classList.toggle('open')))});
+{const b=$('#bg'),m=$('#menu'),set=o=>{m.style.display=o?'flex':'none';b.classList.toggle('x',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(m.style.display!=='flex'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>set(false)))}
 knob.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();setSeam(seamX+d)}});}
 else{
 const root=document.documentElement;if(RM)root.classList.add('nm');
@@ -83,7 +107,11 @@ gsap.timeline({delay:.25})
 .from('#hero .hx-sub,#hero .hx-sub2',{clipPath:'inset(0 100% 0 0)',ease:M.cut(8),duration:.6},.4)
 .fromTo('#hero .seam',{scaleY:0},{scaleY:1,transformOrigin:'top',ease:M.cut(6),duration:.45},.1)
 .fromTo('#hero .hx-cta',{y:-80,rotate:-6,opacity:0},{y:0,rotate:0,opacity:1,ease:M.drop,duration:.55},.55)
-.fromTo('#hero .stk',{scale:0,rotate:-30},{scale:1,rotate:0,ease:'back.out(3)',duration:.45,stagger:.08},.7);
+.fromTo('#hero .stk',{scale:0,rotate:-30},{scale:1,rotate:0,ease:'back.out(3)',duration:.45,stagger:.08},.7)
+// the terminal prints line by line, the receipt feeds out of the printer, then SOLD is stamped once
+.from('#hero .term .code',{clipPath:'inset(0 0 100% 0)',ease:'steps(7)',duration:.9},.75)
+.fromTo('#hero .rcpt',{clipPath:'inset(-40px -40px 100% -40px)'},{clipPath:'inset(-40px -40px -40px -40px)',ease:'steps(8)',duration:.8,clearProps:'clipPath'},.95)
+.from('#hero .rcpt .stamp',{opacity:0,scale:1.6,ease:'steps(3)',duration:.24},1.85);
 // demo: sweep the seam once so people see both sides, then settle in the middle
 demo=gsap.timeline({delay:1.6}).to(seam,{v:80,duration:.6,ease:'power4.inOut',onUpdate:()=>setSeam(seam.v)}).to(seam,{v:22,duration:.7,ease:'power4.inOut',onUpdate:()=>setSeam(seam.v)},'+=.5').to(seam,{v:50,duration:.5,ease:'power4.out',onUpdate:()=>setSeam(seam.v)},'+=.5')}
 function initHero(){let dragging=false;
@@ -97,7 +125,8 @@ const up=()=>{dragging=false;knob.classList.remove('drag')};knob.addEventListene
 knob.addEventListener('keydown',e=>{const d={ArrowLeft:-6,ArrowRight:6,ArrowDown:-6,ArrowUp:6}[e.key];if(d){e.preventDefault();moveSeam(seamX+d,.25)}if(e.key==='Home'){e.preventDefault();moveSeam(4)}if(e.key==='End'){e.preventDefault();moveSeam(96)}});
 // kinetic type: letters near the cursor stretch wide, far ones squeeze
 if(FINE&&!RM){const qs=heroChars.map(c=>gsap.quickTo(c,'--w',{duration:.3,ease:'power3.out'}));
-hero.addEventListener('mousemove',e=>{heroChars.forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));qs[i](gsap.utils.mapRange(0,420,125,96,Math.min(d,420)))})});
+let hx=0,hy=0,hq=false;const kin=()=>{hq=false;heroChars.forEach((c,i)=>{const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.hypot(hx-(r.left+r.width/2),hy-(r.top+r.height/2));qs[i](gsap.utils.mapRange(0,420,125,96,Math.min(d,420)))})};
+hero.addEventListener('mousemove',e=>{hx=e.clientX;hy=e.clientY;if(!hq){hq=true;requestAnimationFrame(kin)}});
 hero.addEventListener('mouseleave',()=>qs.forEach(q=>q(112)))}
 $$('#hero .stk').forEach(s=>Draggable.create(s,{type:'x,y',bounds:'#hero',onPress(){gsap.to(s,{scale:1.08,boxShadow:'10px 10px 0 #1F2326',duration:.12})},onRelease(){gsap.to(s,{scale:1,boxShadow:'5px 5px 0 #1F2326',duration:.3,ease:'back.out(3)'})}}));
 if(RM)return;
@@ -107,6 +136,8 @@ gsap.to('#hero .hA',{yPercent:-14,ease:'none',scrollTrigger:st});gsap.to('#hero 
 $$('#hero .stk-w').forEach(w=>gsap.to(w,{y:-160*INT*w.dataset.depth,rotate:w.dataset.depth*20,ease:'none',scrollTrigger:st}))}
 /* ===== JS: MANIFESTO: words cut on, one by one ===== */
 function initMan(){const w=split($('#mp'));if(RM)return;
+// the seal is a reel: it only turns while the tape plays (you scroll)
+gsap.to('.seal svg',{rotate:540,ease:'none',scrollTrigger:{trigger:'#man',start:'top bottom',end:'bottom top',scrub:.4}});
 gsap.to(w,{opacity:1,stagger:.1,ease:'steps(1)',scrollTrigger:{trigger:'#mp',start:'top 78%',end:'bottom 55%',scrub:true}});
 $$('.hl').forEach(h=>gsap.timeline({scrollTrigger:{trigger:h,start:'top 70%',end:'top 50%',scrub:true}}).to($('i',h),{scaleX:1,ease:'steps(6)'},0).to(h,{color:'#0B1020',ease:'steps(1)'},.5));
 gsap.to('.ghost',{xPercent:-25,ease:'none',scrollTrigger:{trigger:'#man',start:'top bottom',end:'bottom top',scrub:true}})}
@@ -133,10 +164,10 @@ gsap.timeline({scrollTrigger:{trigger:'#flip',start:'top top',end:'+=1600',pin:t
 function initTracksB(){const cm=$('#cm'),cr=$$('#cr .crd'),o={v:0};if(RM){cm.textContent='Rp 2.450.000';return}
 drop('#bt .pan','#bt .grid');
 const show=()=>cm.textContent='Rp '+Math.round(o.v).toLocaleString('id-ID');
-const tl=gsap.timeline({repeat:-1,repeatDelay:1.6,paused:true});
+const tl=gsap.timeline({paused:true});
 tl.call(()=>{cr.forEach(c=>c.classList.remove('hit'))},null,0).set(o,{v:0,onComplete:show},0);
 cr.forEach((c,i)=>{const t=.3+i*.7;tl.call(()=>c.classList.add('hit'),null,t).to(o,{v:Math.round(2450000*(i+1)/cr.length),duration:.5,ease:'steps(10)',onUpdate:show},t)});
-ScrollTrigger.create({trigger:'#cr',start:'top 85%',end:'bottom top',onToggle:s=>s.isActive?tl.play():tl.pause()})}
+ScrollTrigger.create({trigger:'#cr',start:'top 85%',once:true,onEnter:()=>tl.play()})}
 /* ===== JS: MIXTAPES ===== */
 function initMix(){$$('.mxc').forEach(c=>{const t=c.dataset.t.split(' ');
 const on=()=>$$('li',c).forEach((l,i)=>{const m=t.includes(l.dataset.t);l.classList.toggle('on',m);l.classList.toggle('off',!m);if(!RM&&m)gsap.fromTo(l,{x:-14},{x:0,duration:.3,delay:i*.04,ease:'back.out(3)'})});
@@ -160,10 +191,7 @@ function initFaq(){$$('.fi').forEach(i=>{const b=$('button',i),a=$('.fa2',i);b.a
 drop('.fi','.fq',{stagger:.06})}
 /* ===== JS: CONTACT ===== */
 function initContact(){drop('#f','#contact');cut('#contact .cl .mono','#contact');
-const f=$('#f');f.addEventListener('submit',e=>{e.preventDefault();let good=true;
-$$('.fld',f).forEach(d=>{const i=$('input,select,textarea',d);const v=i.value.trim();const b=!v||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(v));d.classList.toggle('bad',b);if(b){good=false;if(!RM)gsap.fromTo(d,{x:-10},{x:0,duration:.4,ease:'steps(6)'})}});
-if(!good)return;/* replace with real endpoint call */
-setTimeout(()=>{$('#ok').style.display='grid';if(!RM)gsap.fromTo('#ok b',{scale:2.2,opacity:0},{scale:1,opacity:1,duration:.3,ease:'steps(3)'})},250)})}
+}
 /* ===== JS: FOOTER: the wordmark letters react to the cursor ===== */
 function initFoot(){$('#ej').onclick=()=>go(0);const c=split($('#wm'),'ch');if(RM||!FINE)return;
 const qs=c.map(x=>gsap.quickTo(x,'--w',{duration:.25,ease:'power3.out'})),qy=c.map(x=>gsap.quickTo(x,'yPercent',{duration:.25,ease:'power3.out'}));
