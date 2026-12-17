@@ -99,7 +99,8 @@ nav .links{display:flex;gap:6px;margin-left:auto}nav .links a{text-decoration:no
 .stk.s3{background:var(--a-accent);color:var(--a-bg);rotate:-4deg}
 .hint{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);z-index:6;background:var(--a-bg);color:var(--a-text);border:var(--bw) solid var(--a-text);padding:3px 8px;white-space:nowrap}
 /* two crossing tapes under the hero; speed follows scroll velocity */
-.tapes{position:relative;height:170px;background:var(--a-bg);overflow:hidden;border-bottom:var(--bw) solid var(--a-text)}
+/* no edge lines: the tapes run past the strip and lie over the neighbouring sections, only the sides are clipped */
+.tapes{position:relative;z-index:3;height:170px;background:var(--a-bg);overflow-x:clip;overflow-y:visible}
 .tape{position:absolute;left:-5%;width:110%;border-block:var(--bw) solid var(--b-charcoal);overflow:hidden}
 .tape.t1{top:34px;rotate:-3deg;background:var(--a-accent);color:var(--a-bg);border-color:var(--a-text)}
 .tape.t2{top:78px;rotate:2.5deg;background:var(--b-saffron);color:var(--b-charcoal)}
@@ -212,7 +213,7 @@ form{position:relative;padding:28px;display:grid;gap:22px;max-width:560px;--o:10
 .ok{position:absolute;inset:0;display:none;place-items:center;background:var(--sf);z-index:5}.ok b{border:6px solid var(--c3);color:var(--ink);font:900 clamp(40px,8vw,90px) var(--d);padding:8px 20px;transform:rotate(-10deg)}
 .cinfo{margin-top:6vh;font:700 15px var(--m)}
 /* footer */
-footer{background:var(--a-bg);color:var(--a-text);padding:10vh 5vw 4vh;overflow:hidden;border-top:var(--bw) solid var(--a-text)}
+footer{background:var(--a-bg);color:var(--a-text);padding:10vh 5vw 4vh;overflow:hidden}
 .wm{font:900 15vw/.8 var(--d);letter-spacing:-.05em;white-space:nowrap;margin:6vh 0 3vh;text-align:center}.wm .ch:nth-child(5){color:var(--a-accent)}
 .fr{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.fr a{text-decoration:none}.fr a:not([aria-label]):hover{background:var(--a-accent);color:var(--a-bg)}.fr svg{width:30px;height:30px;fill:var(--a-text);transition:transform .2s var(--pop),fill .1s}.fr a:hover svg{transform:rotate(-12deg) scale(1.2);fill:var(--a-accent)}
 .eject{margin-left:auto}
@@ -260,7 +261,7 @@ html.spot-off .spot::before{opacity:0}
 .mxc li{transition:transform .2s var(--pop),opacity .2s}
 .mxc:hover li.on{transform:translateX(6px)}
 /* end of the page: one tape strip bookends the one under the hero */
-.tapes-end{height:110px;border-bottom:0}
+.tapes-end{height:110px}
 .tapes-end .t1{top:26px;rotate:2deg}
 .eject{transition:transform .2s var(--pop)}.eject:hover{transform:translateY(-4px) rotate(-2deg)}
 @media(max-width:760px){.seal{right:4vw;bottom:5vh;opacity:.9}}
