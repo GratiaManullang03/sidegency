@@ -4,13 +4,15 @@ const BRAND={name:'SideGency',email:'hello@sidegency.example',whatsapp:'+62 000 
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const ok=!!(window.gsap&&window.ScrollTrigger&&window.Lenis);
+const ok=!!(window.gsap&&window.ScrollTrigger&&window.Draggable&&window.Lenis);
 $$('[data-brand-name]').forEach(e=>{e.textContent=BRAND.name;if(e.hasAttribute('aria-label'))e.setAttribute('aria-label',BRAND.name)});
 $$('[data-brand-email]').forEach(e=>{e.textContent=BRAND.email;if(e.href)e.href='mailto:'+BRAND.email});
 $$('[data-brand-whatsapp]').forEach(e=>e.textContent=BRAND.whatsapp);
 $('#yr').textContent=new Date().getFullYear();
 // split text into word/char spans (keeps <i> highlight children untouched)
-function split(el,mode){const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';if(mode==='ch'){[...t].forEach(x=>{const k=document.createElement('span');k.className='ch';k.textContent=x;s.append(k)})}else s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='I')walk(c)});walk(el);return $$(mode==='ch'?'.ch':'.w',el)}
+function split(el,mode){const txt=el.textContent.replace(/\s+/g,' ').trim();const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');if(mode==='ch'){[...t].forEach(x=>{const k=document.createElement('span');k.className='ch';k.textContent=x;s.append(k)})}else s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='I'&&!c.classList.contains('sr'))walk(c)});walk(el);
+// letter spans are aria-hidden; one visually hidden copy keeps the text whole for screen readers
+if(!el.querySelector(':scope>.sr')){const sr=document.createElement('span');sr.className='sr';sr.textContent=txt;el.prepend(sr)}return $$(mode==='ch'?'.ch':'.w',el)}
 // hero seam works even without GSAP: keyboard on the knob
 const hero=$('#hero'),knob=$('#knob');let seamX=50;
 function setSeam(v){seamX=Math.min(96,Math.max(4,v));hero.style.setProperty('--x',seamX+'%');knob.setAttribute('aria-valuenow',Math.round(seamX));knob.setAttribute('aria-valuetext',seamX>55?'Mostly Side A':seamX<45?'Mostly Side B':'Half Side A, half Side B')}
@@ -67,7 +69,7 @@ function initNav(){const nav=$('#nav');let last=0;
 lenis.on('scroll',({scroll})=>{nav.classList.toggle('hide',scroll>last&&scroll>200&&!menuOpen);last=scroll});
 bg.addEventListener('click',()=>{if(menuOpen){closeMenu();return}menuOpen=true;bg.classList.add('x');bg.setAttribute('aria-expanded','true');menu.style.display='flex';lenis.stop();if(!RM)gsap.from('#menu a',{xPercent:-30,clipPath:'inset(0 100% 0 0)',stagger:.04,duration:.4,ease:M.cut(4)})});
 $('#goA').onclick=()=>go('#hero');$('#goB').onclick=()=>go('#bt');
-const side=s=>{nav.className=s;$('#goA').classList.toggle('on',s==='A');$('#goB').classList.toggle('on',s==='B');$('#goA').setAttribute('aria-pressed',s==='A');$('#goB').setAttribute('aria-pressed',s==='B')};
+const side=s=>{nav.classList.remove('A','B');nav.classList.add(s);$('#goA').classList.toggle('on',s==='A');$('#goB').classList.toggle('on',s==='B');$('#goA').setAttribute('aria-pressed',s==='A');$('#goB').setAttribute('aria-pressed',s==='B')};
 ScrollTrigger.create({trigger:'#bt',start:'top 64px',endTrigger:'#contact',end:'top 64px',refreshPriority:-1,onToggle:s=>side(s.isActive?'B':'A')});
 ScrollTrigger.create({trigger:'body',start:0,end:'max',onUpdate:s=>$('#cn').textContent=String(Math.round(s.progress*100)).padStart(3,'0')})}
 /* ===== JS: HERO ===== */
@@ -133,7 +135,7 @@ drop('#bt .pan','#bt .grid');
 const show=()=>cm.textContent='Rp '+Math.round(o.v).toLocaleString('id-ID');
 const tl=gsap.timeline({repeat:-1,repeatDelay:1.6,paused:true});
 tl.call(()=>{cr.forEach(c=>c.classList.remove('hit'))},null,0).set(o,{v:0,onComplete:show},0);
-cr.forEach((c,i)=>{const t=.3+i*.7;tl.call(()=>c.classList.add('hit'),null,t).to(o,{v:(i+1)*816667,duration:.5,ease:'steps(10)',onUpdate:show},t)});
+cr.forEach((c,i)=>{const t=.3+i*.7;tl.call(()=>c.classList.add('hit'),null,t).to(o,{v:Math.round(2450000*(i+1)/cr.length),duration:.5,ease:'steps(10)',onUpdate:show},t)});
 ScrollTrigger.create({trigger:'#cr',start:'top 85%',end:'bottom top',onToggle:s=>s.isActive?tl.play():tl.pause()})}
 /* ===== JS: MIXTAPES ===== */
 function initMix(){$$('.mxc').forEach(c=>{const t=c.dataset.t.split(' ');
@@ -146,7 +148,7 @@ mm.add('(min-width:901px) and (prefers-reduced-motion:no-preference)',()=>{const
 const tw=gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'#proc',start:'top top',end:()=>'+='+d(),pin:true,scrub:M.scrub,invalidateOnRefresh:true}});
 gsap.fromTo('#tp',{strokeDashoffset:1000},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#proc',start:'top top',end:()=>'+='+d(),scrub:M.scrub}});
 $$('.st').forEach((s,i)=>{if(!i)return;gsap.fromTo(s,{y:-140,'--o':'0px'},{y:0,'--o':'8px',ease:'steps(5)',scrollTrigger:{trigger:s,containerAnimation:tw,start:'left 100%',end:'left 72%',scrub:true}})});
-$$('.st .n').forEach(n=>{const v=+n.dataset.n,o={v:0};gsap.to(o,{v,duration:.4,ease:'steps('+v+')',scrollTrigger:{trigger:n,containerAnimation:tw,start:'left 85%',toggleActions:'play none none reverse'},onUpdate:()=>n.textContent='0'+Math.max(1,Math.ceil(o.v))})})});
+$$('.st .n').forEach(n=>{const v=+n.dataset.n,o={v:0};gsap.to(o,{v,duration:.4,ease:'steps('+v+')',scrollTrigger:{trigger:n,containerAnimation:tw,start:'left 85%',toggleActions:'play none none none'},onUpdate:()=>n.textContent='0'+Math.max(1,Math.ceil(o.v))})})});
 mm.add('(max-width:900px),(prefers-reduced-motion:reduce)',()=>{document.body.classList.add('mob');drop('.st','#trk');return()=>document.body.classList.remove('mob')})}
 /* ===== JS: WORK: posters print on in hard steps ===== */
 function initWork(){if(RM)return;gsap.fromTo('.pos',{clipPath:'inset(100% -30px -30px -30px)'},{clipPath:'inset(-30px -30px -30px -30px)',ease:M.cut(6),duration:.6,stagger:.15,scrollTrigger:once('#work .wall'),onComplete(){gsap.set('.pos',{clearProps:'clipPath'})}})}
@@ -185,7 +187,7 @@ if(!FINE||RM)return;
    light spills over section edges. Re-measured on scroll because the page moves under a still cursor. */
 const spots=[...document.querySelectorAll('.spot')],root=document.documentElement;let px=null,py=null,sq=false;
 const paint=()=>{sq=false;if(px===null)return;const R=600;
-spots.forEach(el=>{const r=el.getBoundingClientRect(),far=r.bottom<py-R||r.top>py+R||r.right<px-R||r.left>px+R;
+const rs=spots.map(el=>el.getBoundingClientRect());spots.forEach((el,i)=>{const r=rs[i],far=r.bottom<py-R||r.top>py+R||r.right<px-R||r.left>px+R;
 el.style.setProperty('--mx',far?'-9999px':(px-r.left)+'px');el.style.setProperty('--my',far?'-9999px':(py-r.top)+'px')})};
 const queue=()=>{if(!sq){sq=true;requestAnimationFrame(paint)}};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;root.classList.remove('spot-off');queue()},{passive:true});

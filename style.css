@@ -61,7 +61,7 @@ nav .links{display:flex;gap:6px;margin-left:auto}nav .links a{text-decoration:no
 .burger i{position:absolute;left:8px;right:8px;height:4px;background:var(--tx);transition:transform .2s var(--pop)}.burger i:nth-child(1){top:9px}.burger i:nth-child(2){top:21px}
 .burger.x i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger.x i:nth-child(2){transform:translateY(-6px) rotate(-45deg)}
 #menu{position:fixed;inset:0;z-index:65;display:none;flex-direction:column;justify-content:center;gap:4px;padding:0 8vw;background:var(--a-bg);color:var(--a-text);overflow:hidden}
-#menu a{font:900 11vw/1 var(--d);font-stretch:112%;text-transform:uppercase;text-decoration:none;letter-spacing:-.04em}#menu a:nth-child(even){color:var(--a-accent)}
+#menu a{font:900 min(11vw,10svh)/1 var(--d);font-stretch:112%;text-transform:uppercase;text-decoration:none;letter-spacing:-.04em}#menu a:nth-child(even){color:var(--a-accent)}
 /* ===== HERO: one screen, two sides, a seam you can drag =====
    Layer A (navy) is full width. Layer B (sand) sits on top, clipped from the seam (--x) to the right edge.
    Move the seam and each side shows its own work: a terminal for A, a sales receipt for B. */
@@ -72,7 +72,7 @@ nav .links{display:flex;gap:6px;margin-left:auto}nav .links a{text-decoration:no
 .hx-eye .tag i{font-style:normal;display:inline-block;animation:rec 1s steps(2) infinite}@keyframes rec{50%{opacity:0}}
 .hx-word{position:absolute;top:calc(100px + 5vh);left:3.4vw;font:900 var(--hs)/.84 var(--d);text-transform:uppercase;letter-spacing:-.04em}
 .hB .hx-word{left:auto;right:3.4vw;text-align:right}
-.hx-word .ln:nth-child(2){color:var(--big)}
+.hx-word .ln~.ln{color:var(--big)}
 .hx-sub{position:absolute;left:4vw;bottom:8vh;max-width:min(40vw,600px);font:600 clamp(18px,1.55vw,24px)/1.3 var(--s)}
 .term,.rcpt{position:absolute;top:max(44vh,calc(110px + var(--hs)*1.75));--o:10px}
 .term{left:25vw;width:min(23vw,360px);--sh:var(--a-primary)}
@@ -217,9 +217,12 @@ footer{background:var(--a-bg);color:var(--a-text);padding:10vh 5vw 4vh;overflow:
 .fr{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.fr a{text-decoration:none}.fr a:not([aria-label]):hover{background:var(--a-accent);color:var(--a-bg)}.fr svg{width:30px;height:30px;fill:var(--a-text);transition:transform .2s var(--pop),fill .1s}.fr a:hover svg{transform:rotate(-12deg) scale(1.2);fill:var(--a-accent)}
 .eject{margin-left:auto}
 /* ===== CSS: RESPONSIVE ===== */
-@media(max-width:900px){nav .links,nav .ab,nav>.btn{display:none}.burger{display:block}
+@media(max-width:1024px){nav .links,nav .ab,nav>.btn{display:none}.burger{display:block}}
+@media(max-width:900px){
 .tk,#bt .grid,.mxg,#work .wall,#contact{grid-template-columns:1fr}.pinned .stack{height:auto}.pinned .tk{position:relative;inset:auto;margin-bottom:6vh}.pan.o2,.mxc:nth-child(2){margin-top:0}.tm{flex-direction:column}.tp2.B{border-left:0;border-top:var(--bw) solid var(--tx)}.pos{margin-top:0!important}.cr2{border-left:0;border-top:var(--bw) solid var(--tx)}.ghost{font-size:40vw}.tk .num{-webkit-text-stroke-width:2px}.tapes{height:140px}}
-@media(max-width:760px){#hero{--hs:12.4vw}.term,.rcpt{display:none}.hx-eye{top:84px}.hx-eye .mono-x{display:none}.hx-word{top:150px}.hz .hx-sub{display:none}.hx-sub2{display:block;position:absolute;left:4vw;right:4vw;bottom:calc(8vh + 92px);z-index:6;background:var(--a-bg);color:var(--a-text);border:var(--bw) solid var(--a-text);box-shadow:6px 6px 0 var(--a-accent);padding:12px 14px;font:600 16px/1.35 var(--s)}.hx-cta{left:4vw;right:auto;bottom:8vh;flex-wrap:wrap}.tlink{display:none}.knob{top:38%;width:62px;height:62px}.hint{display:none}.stk{font-size:13px}.stk-w.w2{right:4vw!important;left:auto!important;top:auto!important;bottom:38vh!important}.stk-w.w1{top:54vh!important;left:6vw!important}.stk-w.w3{display:none}}
+@media(max-width:1024px){#hero{--hs:min(12.4vw,16vh)}.term,.rcpt{display:none}.hx-eye{top:84px}.hx-eye .mono-x{display:none}.hx-word{top:150px}.hz .hx-sub{display:none}.hx-sub2{display:block;position:absolute;left:4vw;right:4vw;bottom:calc(8vh + 92px);z-index:6;background:var(--a-bg);color:var(--a-text);border:var(--bw) solid var(--a-text);box-shadow:6px 6px 0 var(--a-accent);padding:12px 14px;font:600 16px/1.35 var(--s)}.hx-cta{left:4vw;right:auto;bottom:8vh;flex-wrap:wrap}.tlink{display:none}.knob{top:38%;width:62px;height:62px}.hint{display:none}.stk{font-size:13px}.stk-w.w2{right:4vw!important;left:auto!important;top:auto!important;bottom:38vh!important}.stk-w.w1{top:54vh!important;left:6vw!important}.stk-w.w3{display:none}}
+/* without GSAP the custom cursor never moves, so give the native pointer back */
+.no-js .cur{display:none!important}.no-js body,.no-js .stk,.no-js .tp2,.no-js .knob,.no-js .mxc{cursor:auto!important}.no-js a,.no-js button{cursor:pointer!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.typ{width:auto}.blinds{display:none}}
 
 /* ===== UPGRADE LAYER: atmosphere, depth, finish (additive; original styles untouched) ===== */
@@ -266,3 +269,23 @@ footer{background-image:radial-gradient(60% 80% at 50% 120%,color-mix(in srgb,va
 .eject{transition:transform .2s var(--pop)}.eject:hover{transform:translateY(-4px) rotate(-2deg)}
 @media(max-width:760px){.seal{right:4vw;bottom:5vh;opacity:.9}.grain{opacity:.05}}
 @media(prefers-reduced-motion:reduce){.hA .term,.hB .rcpt,.seal svg{animation:none!important}}
+
+/* ===== CSS: ERROR PAGES (404.html) ===== */
+.err{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;min-height:100svh}
+.err section{display:flex;flex-direction:column;justify-content:center;padding:14vh 5vw 10vh}
+.err-b{align-items:center;border-left:var(--bw) solid var(--tx)}
+.err-code{font-size:clamp(110px,15vw,280px);white-space:nowrap;line-height:.8;margin:3vh 0 2vh;color:var(--big);font-stretch:125%;letter-spacing:-.06em;min-width:0}
+.err-lead{font:600 clamp(18px,1.6vw,24px)/1.3 var(--s);max-width:26em}
+.err-act{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:5vh}
+.err-act .tlink{display:inline-block}
+/* the cassette: a J-card with a window and two reels that spin on nothing */
+.err-tape{--sh:var(--c3);width:min(calc(100% - 24px),460px);aspect-ratio:1.55;padding:18px;display:flex;flex-direction:column;gap:14px;rotate:-4deg;background:var(--c2);transition:rotate .3s var(--pop),box-shadow .18s var(--pop),translate .18s var(--pop)}
+.err-tape:hover{rotate:2deg}
+.err-label{display:flex;justify-content:space-between;align-items:end;border-bottom:var(--bw) solid var(--tx);padding-bottom:8px}
+.err-label b{font:900 clamp(34px,4vw,54px)/.85 var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em}
+.err-win{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6%;background:var(--bg);border:var(--bw) solid var(--tx)}
+.err-win .reel{width:clamp(46px,7vw,74px);height:clamp(46px,7vw,74px);border-width:6px;margin:0;animation-duration:2.4s}
+.err-strip{flex:1;height:14px;background:var(--c1);border-block:var(--bw) solid var(--tx)}
+.err-foot{display:flex;justify-content:space-between}
+@media(max-width:900px){.err{grid-template-columns:1fr}.err-b{border-left:0;border-top:var(--bw) solid var(--b-charcoal);padding-top:8vh}}
+@media(prefers-reduced-motion:reduce){.err-tape{transition:none}}
