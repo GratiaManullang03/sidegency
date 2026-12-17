@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ===== HEAD / META ===== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SideGency | Side A builds it. Side B sells it.</title>
+<meta name="claude:search" content="SideGency is a two-person studio landing page with a neo-brutalist, cassette-tape theme. Visitors drag a seam between Side A (build websites, MVPs, AI chatbots) and Side B (market entry, creators and KOLs), scroll through services, process, work, team and FAQ, and send a contact form. Bold navy, teal, saffron and sand colours; also known as an agency or company profile site.">
+<meta name="description" content="SideGency is a two-person studio from Indonesia. One builds software, one grows brands. Websites, MVPs, AI chatbots, market entry and creator management.">
+<meta property="og:title" content="SideGency | Side A builds it. Side B sells it.">
+<meta property="og:description" content="A two-person studio from Indonesia. One builds, one grows.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%230B1020'/%3E%3Crect x='16' width='16' height='32' fill='%23F6EBDD'/%3E%3Crect x='13' width='6' height='32' fill='%23F2A900'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="A">
+<!-- ===== HTML ===== -->
+<!-- LOGO: replace this one <symbol> to change the logo everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 260 70"><rect x="4" y="4" width="252" height="62" fill="var(--sf)" stroke="currentColor" stroke-width="5"/><text x="16" y="50" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-size="42" letter-spacing="-2" fill="currentColor">Side<tspan fill="var(--c2)" stroke="currentColor" stroke-width="2">G</tspan>ency</text></symbol></svg>
+<div class="grain" aria-hidden="true"></div>
+<div id="sp" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cnt mono" aria-hidden="true">TAPE <span id="cn">000</span></div>
+
+<div id="pre" role="status"><div class="pa"></div><div class="pb"></div><div class="pc"><div class="n" id="pn">000</div><p class="mono"><i class="reel"></i>INSERTING TAPE...<i class="reel"></i></p></div></div>
+
+<nav class="A" id="nav"><a href="#hero" aria-label="SideGency home"><svg class="logo"><use href="#logo"/></svg></a>
+<div class="links mono"><a href="#tA">Services</a><a href="#mix">Mixtapes</a><a href="#proc">Process</a><a href="#work">Work</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<div class="ab" role="group" aria-label="Jump to side"><button id="goA" class="on" aria-pressed="true">A</button><button id="goB" aria-pressed="false">B</button></div>
+<a class="btn" href="#contact">Start a project</a>
+<button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></nav>
+<div id="menu" class="A"><a href="#tA">Services</a><a href="#mix">Mixtapes</a><a href="#proc">Process</a><a href="#work">Work</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+
+<main>
+<section id="hero" aria-labelledby="h1">
+<h1 id="h1" class="sr">Build it. Sell it.</h1>
+<p class="sr">Side A builds it. Side B sells it. Two people, one studio, zero handoff meetings.</p>
+<!-- Layer A -->
+<div class="hz hA A spot" aria-hidden="true">
+<p class="hx-eye mono"><span class="tag">REC <i>●</i></span> <span class="mono-x">A1 / 03:42 · SideGency · Indonesia</span></p>
+<div class="hx-word kt"><span class="ln">Build</span><span class="ln">it.</span></div>
+<div class="term box"><div class="bar mono"><i></i><i></i><i></i> side-a.sh</div><div class="code">$ new mvp --client kopi-tuan
+<b>✓</b> login + roles
+<b>✓</b> order flow
+<b>✓</b> payments
+$ deploy --prod
+<b>▲ live · 0.9s load</b> <span class="cur2"></span></div></div>
+<p class="hx-sub"><b>Side A builds it. Side B sells it.</b> Two people, one studio, zero handoff meetings.</p>
+</div>
+<!-- Layer B (clipped at the seam) -->
+<div class="hz hB B spot" aria-hidden="true">
+<p class="hx-eye mono"><span class="mono-x">B1 / 03:15 · Market entry · Creators</span> <span class="tag">SIDE B</span></p>
+<div class="hx-word kt"><span class="ln">Sell</span><span class="ln">it.</span></div>
+<div class="rcpt box"><div class="bar mono">Order #0412 · TikTok Shop</div><ul><li><span>Glow Serum 30ml ×2</span><span>378.000</span></li><li><span>Toner 100ml ×3</span><span>447.000</span></li><li><span>Via @raka.finds</span><span>KOL</span></li><li class="t"><span>Total</span><span>Rp 825.000</span></li></ul><div class="stamp">Sold</div></div>
+<p class="hx-sub"><b>Side A builds it. Side B sells it.</b> Two people, one studio, zero handoff meetings.</p>
+</div>
+<div class="seam" id="seam"><button class="knob mono" id="knob" role="slider" aria-label="Move the seam between Side A and Side B" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half Side A, half Side B"><span><b>A|B</b>drag</span></button></div>
+<p class="hx-sub2" aria-hidden="true"><b>Side A builds it. Side B sells it.</b> Two people, one studio, zero handoff meetings.</p>
+<div class="hx-cta"><a class="tlink" href="#tA">See the tracklist ↓</a><a class="btn" href="#contact">Start a project</a></div>
+<span class="stk-w w1" data-depth=".6" style="top:15%;left:39%"><span class="stk s1">Now booking</span></span>
+<span class="stk-w w2" data-depth="1" style="top:52%;right:5vw"><span class="stk s2">From Indonesia</span></span>
+<span class="stk-w w3" data-depth=".4" style="top:31%;left:46%"><span class="stk s3">2 people</span></span>
+<p class="hint mono" aria-hidden="true">◀ drag the seam ▶ · Scroll = PLAY ▶</p>
+</section>
+<div class="tapes spot" aria-hidden="true"><div class="tape t1"><div class="mq"><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span><span>Side A · Build ·</span></div></div><div class="tape t2"><div class="mq"><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span><span>Side B · Sell ·</span></div></div></div>
+
+<section id="man" class="A spot"><div class="ghost" aria-hidden="true">Two sides</div>
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealp" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#sealp" textLength="470" lengthAdjust="spacing">Open for projects · Side A + Side B · Indonesia ·</textPath></text></svg><div class="core">A|B</div></div>
+<p class="big" id="mp">Two people. One writes <mark class="hl"><i></i>code</mark>. One makes <mark class="hl"><i></i>deals</mark>. That is the whole agency.</p></section>
+
+<section id="tA" class="A spot"><p class="mono sh"><span class="tag">SIDE A</span> Digital <span class="cnum">03 tracks</span></p>
+<h2 class="h2x kt">Tracklist: build</h2>
+<div class="stack" id="stA">
+<article class="tk box" style="--sh:var(--c1)"><div class="spine mono" aria-hidden="true"><span>SideGency</span><span>A1 · Build</span></div><div><div class="num">A1</div><p class="mono">A1 / 03:42</p><h3>Sites that don't look like sites</h3><p>Landing pages and websites with serious animation. For brands and startups that want to look different and still load fast.</p></div>
+<div class="mock"><div class="bar mono"><i></i><i></i><i></i> yourbrand.com</div><div class="ld"></div><div class="lay" style="left:12%;top:70px;background:var(--c1);color:var(--on1)">Hero</div><div class="lay" style="left:38%;top:122px;background:var(--c2);color:var(--ctx)">Product</div><div class="lay" style="left:20%;top:186px;background:var(--sf)">0.9s load</div></div></article>
+<article class="tk box" style="--sh:var(--c2)"><div class="spine mono" aria-hidden="true"><span>SideGency</span><span>A2 · Build</span></div><div><div class="num">A2</div><p class="mono">A2 / 04:10</p><h3>Your MVP, in weeks</h3><p>Custom MVPs and web apps, built from zero for startups and non-technical founders. A founder's 6-week MVP is a normal Tuesday.</p></div>
+<div class="mock"><div class="bar mono"><i></i><i></i><i></i> sprint board</div><div class="brd"><div class="col"><span class="mono">Week 1</span><div class="cd">Login + roles</div><div class="cd mv">Order flow #204</div></div><div class="col"><span class="mono">Week 4</span><div class="cd">Payments</div></div><div class="col"><span class="mono">Shipped</span><div class="cd">Admin panel</div></div></div><div class="stamp">Shipped</div></div></article>
+<article class="tk box" style="--sh:var(--c1)"><div class="spine mono" aria-hidden="true"><span>SideGency</span><span>A3 · Build</span></div><div><div class="num">A3</div><p class="mono">A3 / 02:58</p><h3>Bots that know your business</h3><p>AI chatbots and assistants trained on your own data. A booking bot for a clinic, or an assistant that answers staff questions from internal files.</p></div>
+<div class="mock"><div class="bar mono"><i></i><i></i><i></i> Klinik Sehat bot</div><div class="chat"><div class="msg u">Any slots tomorrow after 3pm?</div><div class="msg bt"><span class="typ">Yes: 15:30 and 16:15 with dr. Ayu.</span><span class="src">FROM: schedule_sheet.csv</span></div></div></div></article>
+</div></section>
+
+<!-- THE FLIP -->
+<section id="flip" class="A spot" aria-label="Flip the tape from Side A to Side B"><div class="fl fa"><h2>Flip the tape.</h2></div><div class="blinds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fl fb B"><h2>Now sell it.</h2></div>
+<div class="csw"><div class="cs" id="cs"><div class="face fA A">Side A<span class="lbl">SIDE A · 60 MIN</span></div><div class="face fB B">Side B<span class="lbl">SIDE B · 60 MIN</span></div></div></div></section>
+
+<section id="bt" class="B spot"><p class="mono sh"><span class="tag">SIDE B</span> Marketing <span class="cnum">02 tracks</span></p><h2 class="h2x kt">Tracklist: sell</h2>
+<div class="grid"><article class="pan box"><p class="mono">B1 / 03:15</p><h3>Foreign brand? Welcome to Indonesia.</h3><p>We run your TikTok Shop and marketplace store, write the product listings and handle local coordination. A skincare brand with 40 products gets 40 clean listings, not a headache.</p>
+<div class="prc"><div class="box1">NORDIC GLOW<br><small class="mono">EU · 40 SKU</small></div><div class="stamp">Cleared for Indonesia</div><div class="lst"><b>Glow Serum 30ml</b>Rp 189.000 · stock 214 · ★ 4.8</div></div></article>
+<article class="pan o2 box"><p class="mono">B2 / 02:47</p><h3>Creators who actually sell</h3><p>We find, approach, negotiate with and manage creators and KOLs who promote your brand.</p>
+<div class="cr" id="cr"><div class="crd"><div class="av"></div>@dinda.reviews<br>48K</div><div class="crd"><div class="av"></div>@raka.finds<br>112K</div><div class="crd"><div class="av"></div>@nadia.haul<br>27K</div></div>
+<svg id="cl" width="100%" height="50" viewBox="0 0 300 50" preserveAspectRatio="none" style="margin-top:6px" aria-hidden="true"><path d="M30 0 V40 H150" stroke="currentColor" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<div class="mono">Commission earned</div><div class="com" id="cm">Rp 0</div></article></div></section>
+
+<section id="mix" class="B spot"><p class="mono sh"><span class="tag">MIXTAPES</span> Bundles</p><h2 class="h2x kt">Two mixtapes</h2>
+<div class="mxg"><article class="mxc box lift" style="--sh:var(--c3)" data-t="A1 B1 B2" tabindex="0"><p class="mono">MIXTAPE 01</p><h3>Foreign brand entering Indonesia</h3><ul><li data-t="A1"><b>A1</b> Website that sells</li><li data-t="A2"><b>A2</b> Custom web app</li><li data-t="A3"><b>A3</b> AI chatbot</li><li data-t="B1"><b>B1</b> Market entry</li><li data-t="B2"><b>B2</b> Creators &amp; KOLs</li></ul><div class="rl mono"><span>A1 + B1 + B2</span><span><i class="reel"></i><i class="reel"></i></span></div></article>
+<article class="mxc box lift" style="--sh:var(--c1)" data-t="A2 A3 B2" tabindex="0"><p class="mono">MIXTAPE 02</p><h3>Online business that wants to sell</h3><ul><li data-t="A1"><b>A1</b> Website that sells</li><li data-t="A2"><b>A2</b> Custom web app</li><li data-t="A3"><b>A3</b> AI chatbot</li><li data-t="B1"><b>B1</b> Market entry</li><li data-t="B2"><b>B2</b> Creators &amp; KOLs</li></ul><div class="rl mono"><span>A2 or A3 + B2</span><span><i class="reel"></i><i class="reel"></i></span></div></article></div></section>
+
+<section id="proc" class="B spot"><div class="ph"><p class="mono sh"><span class="tag">PROCESS</span> Four steps</p><h2 class="h2x kt" style="font-size:clamp(40px,7vw,104px)">Press play</h2></div>
+<div class="trk" id="trk"><svg class="tl" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path id="tp" d="M0 15 L1000 15" stroke="var(--b-saffron)" stroke-width="8" stroke-dasharray="1000" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<article class="st box"><div class="n" data-n="1">01</div><h3>Brief</h3><p>A 30-minute call. You tell us the goal, we tell you what's realistic.</p></article>
+<article class="st box"><div class="n" data-n="2">02</div><h3>Plan &amp; Build</h3><p>One page of scope, a fixed timeline, weekly demos. No surprise invoices.</p></article>
+<article class="st box"><div class="n" data-n="3">03</div><h3>Ship</h3><p>We launch it, test it on real phones, and hand over the keys.</p></article>
+<article class="st box"><div class="n" data-n="4">04</div><h3>Grow</h3><p>Listings, creators, ads. Side B takes the wheel and reports in plain numbers.</p></article></div></section>
+
+<section id="work" class="B spot"><p class="mono sh"><span class="tag">SELECTED WORK</span> Placeholders</p><h2 class="h2x kt">The wall</h2>
+<div class="wall"><!-- PLACEHOLDER case study -->
+<article class="pos box lift"><div><p class="mono">CASE 01 · PLACEHOLDER</p><h3>Nordic Glow</h3></div><div class="art"><b>40 SKU</b></div><div><p>Marketplace launch for a skincare brand.</p><div class="met">+38% orders</div></div></article>
+<!-- PLACEHOLDER case study --><article class="pos box lift"><div><p class="mono">CASE 02 · PLACEHOLDER</p><h3>Klinik Sehat</h3></div><div class="art"><b>BOT</b></div><div><p>Booking assistant on clinic schedule data.</p><div class="met">120 chats/wk</div></div></article>
+<!-- PLACEHOLDER case study --><article class="pos box lift"><div><p class="mono">CASE 03 · PLACEHOLDER</p><h3>Kopi Tuan</h3></div><div class="art"><b>6 WK</b></div><div><p>Ordering MVP for a coffee roaster.</p><div class="met">Shipped in 6 wks</div></div></article></div></section>
+
+<section id="team" class="B spot"><h2 class="h2x kt">The two sides</h2><div class="tm">
+<!-- PLACEHOLDER: edit team names and copy -->
+<div class="tp2 A spot" tabindex="0"><p class="mono"><span class="tag">SIDE A</span> Builds</p><div class="ava" style="margin-top:18px"></div><h3 class="nm2">Gratia</h3><p>Builds the software: sites, apps and bots. If it runs in a browser, she ships it.</p></div>
+<div class="tp2 B spot" tabindex="0"><p class="mono"><span class="tag">SIDE B</span> Grows</p><div class="ava" style="margin-top:18px"></div><h3 class="nm2">Piere</h3><p>Grows the brand: marketplaces, creators and deals. If it needs a yes, he gets it.</p></div></div></section>
+
+<section id="faq" class="B spot"><p class="mono sh"><span class="tag">FAQ</span> Straight answers</p><h2 class="h2x kt">Ask away</h2><div class="fq">
+<div class="fi box"><button aria-expanded="false">How do you price? <span class="pm"></span></button><div class="fa2"><div>Fixed price per project, agreed before we start. Marketing runs on a monthly retainer, plus commission where creators are involved.</div></div></div>
+<div class="fi box"><button aria-expanded="false">How long does it take? <span class="pm"></span></button><div class="fa2"><div>A landing page: 2 to 4 weeks. An MVP: around 6 weeks. A marketplace launch: about a month to go live.</div></div></div>
+<div class="fi box"><button aria-expanded="false">Who owns the code? <span class="pm"></span></button><div class="fa2"><div>You do. Full handover once the final invoice is paid, repo and docs included.</div></div></div>
+<div class="fi box"><button aria-expanded="false">Indonesian studio, other time zone? <span class="pm"></span></button><div class="fa2"><div>We overlap with Europe in the morning and the US East Coast in the evening. Async updates by default, calls when it matters.</div></div></div>
+<div class="fi box"><button aria-expanded="false">International payments and invoices? <span class="pm"></span></button><div class="fa2"><div>We invoice in USD or EUR by bank transfer. Clear invoices, no weird fees from our side.</div></div></div>
+<div class="fi box"><button aria-expanded="false">Just Side A or just Side B? <span class="pm"></span></button><div class="fa2"><div>Yes. Hire one side or both. The mixtapes are bundles, not requirements.</div></div></div></div></section>
+
+<section id="contact" aria-label="Contact">
+<div class="cl A spot"><p class="mono"><span class="tag">SIDE A</span> Tell us what to build</p><h2 id="ch">Let's make a hit.</h2></div>
+<div class="cr2 B spot"><form id="f" class="box" novalidate style="--sh:var(--c3)"><!-- PLUG IN YOUR ENDPOINT: replace the setTimeout in the submit handler with fetch('/your-endpoint',{method:'POST',body:new FormData(f)}) -->
+<div class="fld"><input id="fn" name="name" placeholder=" " required><label for="fn">Name</label><span class="er">Even a nickname works.</span></div>
+<div class="fld"><input id="fe" name="email" type="email" placeholder=" " required><label for="fe">Email</label><span class="er">That email looks off. We'd like to reply.</span></div>
+<div class="fld"><select id="fp" name="type" required><option value="">&nbsp;</option><option>A1 Landing page / website</option><option>A2 Custom MVP / web app</option><option>A3 AI chatbot / assistant</option><option>B1 Market entry in Indonesia</option><option>B2 Creator / KOL management</option></select><label for="fp">Project type</label><span class="er">Pick a track, any track.</span></div>
+<div class="fld"><textarea id="fm" name="message" rows="4" placeholder=" " required></textarea><label for="fm">Message</label><span class="er">Two sentences is plenty.</span></div>
+<button class="btn" type="submit">Send it</button><div class="ok" id="ok"><b>Received</b></div></form>
+<div class="cinfo"><p>Email: <a href="mailto:hello@sidegency.example" data-brand-email>hello@sidegency.example</a></p><p>WhatsApp: <span data-brand-whatsapp>+62 000 0000 0000</span></p></div></div></section>
+</main>
+
+<footer class="A spot"><div class="wm" id="wm" data-brand-name aria-label="SideGency">SideGency</div>
+<div class="fr mono"><a href="#tA">Services</a><a href="#mix">Mixtapes</a><a href="#work">Work</a><a href="#contact">Contact</a>
+<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
+<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M3 9h4v12H3zm2-6a2 2 0 110 4 2 2 0 010-4zm4 6h4v2c1-2 6-3 7 1v9h-4v-8c0-3-3-2-3 0v8H9z"/></svg></a>
+<a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
+<button class="btn eject" id="ej">▲ Eject</button></div><p class="mono" style="margin-top:4vh">© <span id="yr">2026</span> <span data-brand-name>SideGency</span>. Made in Indonesia, side by side.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
