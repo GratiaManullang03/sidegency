@@ -151,7 +151,7 @@ nav .links{display:flex;gap:6px;margin-left:auto}nav .links a{text-decoration:no
 .box1{position:absolute;left:8%;top:30%;width:130px;height:100px;background:var(--c1);color:var(--on1);border:var(--bw) solid var(--tx);box-shadow:5px 5px 0 var(--tx);padding:8px;font:900 13px var(--d);animation:bx 8s var(--snap) both}
 .box1::after{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--c2);animation:sc 8s steps(8) both}
 @keyframes sc{0%,10%{transform:translateY(0);opacity:0}11%{opacity:1}40%{transform:translateY(100px);opacity:1}41%,100%{transform:translateY(100px);opacity:0}}
-@keyframes bx{0%,55%{transform:none;opacity:1}64%,100%{transform:translateX(150px) scale(.2) rotate(20deg);opacity:0}}
+@keyframes bx{0%,55%{transform:none}59%{transform:translateX(24px) rotate(3deg)}64%,100%{transform:none}}
 .prc .stamp{animation-duration:8s;animation-fill-mode:both;animation-iteration-count:1;right:auto;left:6%;top:40%;bottom:auto;font-size:17px;animation-name:st2}
 @keyframes st2{0%,40%{opacity:0;transform:rotate(-10deg) scale(1.5)}41%{opacity:1;transform:rotate(-10deg) scale(1.1)}43%,100%{opacity:1;transform:rotate(-10deg) scale(1)}}
 .lst{position:absolute;right:6%;top:16%;width:46%;border:var(--bw) solid var(--tx);background:var(--sf);box-shadow:5px 5px 0 var(--c1);padding:8px;font:700 11px var(--m);animation:ls 8s steps(1) both}
@@ -213,7 +213,7 @@ form{position:relative;padding:28px;display:grid;gap:22px;max-width:560px;--o:10
 .cinfo{margin-top:6vh;font:700 15px var(--m)}
 /* footer */
 footer{background:var(--a-bg);color:var(--a-text);padding:10vh 5vw 4vh;overflow:hidden;border-top:var(--bw) solid var(--a-text)}
-.wm{font:900 15vw/.8 var(--d);letter-spacing:-.05em;white-space:nowrap;margin:6vh 0 3vh}.wm .ch:nth-child(5){color:var(--a-accent)}
+.wm{font:900 15vw/.8 var(--d);letter-spacing:-.05em;white-space:nowrap;margin:6vh 0 3vh;text-align:center}.wm .ch:nth-child(5){color:var(--a-accent)}
 .fr{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.fr a{text-decoration:none}.fr a:not([aria-label]):hover{background:var(--a-accent);color:var(--a-bg)}.fr svg{width:30px;height:30px;fill:var(--a-text);transition:transform .2s var(--pop),fill .1s}.fr a:hover svg{transform:rotate(-12deg) scale(1.2);fill:var(--a-accent)}
 .eject{margin-left:auto}
 /* ===== CSS: RESPONSIVE ===== */
@@ -259,9 +259,9 @@ html.spot-off .spot::before{opacity:0}
 .tag{box-shadow:3px 3px 0 var(--tx)}
 .mxc li{transition:transform .2s var(--pop),opacity .2s}
 .mxc:hover li.on{transform:translateX(6px)}
-/* footer: leader tape, the striped end of the reel before Eject */
-footer{padding-top:calc(10vh + 18px)}
-footer::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(-45deg,var(--a-accent) 0 14px,var(--b-saffron) 14px 28px);border-bottom:var(--bw) solid var(--a-text);pointer-events:none}
+/* end of the page: one tape strip bookends the one under the hero */
+.tapes-end{height:110px;border-bottom:0}
+.tapes-end .t1{top:26px;rotate:2deg}
 .eject{transition:transform .2s var(--pop)}.eject:hover{transform:translateY(-4px) rotate(-2deg)}
 @media(max-width:760px){.seal{right:4vw;bottom:5vh;opacity:.9}}
 
