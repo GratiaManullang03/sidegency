@@ -16,6 +16,8 @@ function split(el,mode){const txt=el.textContent.replace(/\s+/g,' ').trim();cons
 // letter spans are aria-hidden; one visually hidden copy keeps the text whole for screen readers
 if(!el.querySelector(':scope>.sr')){const sr=document.createElement('span');sr.className='sr';sr.textContent=txt;el.prepend(sr)}return $$(mode==='ch'?'.ch':'.w',el)}
 // hero seam works even without GSAP: keyboard on the knob
+/* tapes: repeat the words until half the strip is wider than the tilted tape, so the -50% loop never shows an empty end */
+$$('.tape .mq').forEach(m=>{const need=m.parentElement.offsetWidth*1.25;let g=0;while(m.scrollWidth/2<need&&g++<6)[...m.children].forEach(c=>m.append(c.cloneNode(true)))});
 const hero=$('#hero'),knob=$('#knob');let seamX=50;
 function setSeam(v){seamX=Math.min(96,Math.max(4,v));hero.style.setProperty('--x',seamX+'%');knob.setAttribute('aria-valuenow',Math.round(seamX));knob.setAttribute('aria-valuetext',seamX>55?'Mostly Side A':seamX<45?'Mostly Side B':'Half Side A, half Side B')}
 /* ===== JS: CONTACT FORM: works with or without GSAP. Success shows only after a real send ===== */
@@ -132,7 +134,8 @@ $$('#hero .stk').forEach(s=>Draggable.create(s,{type:'x,y',bounds:'#hero',onPres
 if(RM)return;
 // scroll out: the two halves split apart vertically
 const st={trigger:'#hero',start:'top top',end:'bottom top',scrub:M.scrub};
-gsap.to('#hero .hA',{yPercent:-14,ease:'none',scrollTrigger:st});gsap.to('#hero .hB',{yPercent:14,ease:'none',scrollTrigger:st});
+// split the two sides apart on scroll: move the contents, not the layers, so the textured ground never opens a gap
+gsap.to('#hero .hA>*',{y:()=>-innerHeight*.14,ease:'none',scrollTrigger:{...st,invalidateOnRefresh:true}});gsap.to('#hero .hB>*',{y:()=>innerHeight*.14,ease:'none',scrollTrigger:{...st,invalidateOnRefresh:true}});
 $$('#hero .stk-w').forEach(w=>gsap.to(w,{y:-160*INT*w.dataset.depth,rotate:w.dataset.depth*20,ease:'none',scrollTrigger:st}))}
 /* ===== JS: MANIFESTO: words cut on, one by one ===== */
 function initMan(){const w=split($('#mp'));if(RM)return;

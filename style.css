@@ -232,11 +232,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--a-accent) var(--a-bg)}
 ::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--a-bg)}::-webkit-scrollbar-thumb{background:var(--a-accent);border:3px solid var(--a-bg)}
 /* scroll progress */
 #sp{position:fixed;top:0;left:0;right:0;height:6px;z-index:75;background:var(--a-accent);border-bottom:2px solid var(--b-charcoal);transform:scaleX(0);transform-origin:left;pointer-events:none}
-/* hero: flat ground with print texture; the only light is the cursor spotlight */
-.hA{background-image:linear-gradient(color-mix(in srgb,var(--a-text) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--a-text) 5%,transparent) 1px,transparent 1px);background-size:56px 56px}
+/* hero: flat ground with print texture that fades into the tapes; the only light is the cursor spotlight */
+.hA{background-image:linear-gradient(transparent 72%,var(--a-bg)),linear-gradient(color-mix(in srgb,var(--a-text) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--a-text) 5%,transparent) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
 .hB{background-image:radial-gradient(color-mix(in srgb,var(--b-charcoal) 16%,transparent) 1.4px,transparent 1.6px);background-size:16px 16px}
 /* section texture */
-#man{background-image:radial-gradient(color-mix(in srgb,var(--a-text) 9%,transparent) 1.5px,transparent 1.7px);background-size:28px 28px}
+#man{background-image:linear-gradient(var(--a-bg),transparent 22%),radial-gradient(color-mix(in srgb,var(--a-text) 9%,transparent) 1.5px,transparent 1.7px);background-size:auto,28px 28px}
 #tA{background-image:linear-gradient(color-mix(in srgb,var(--a-text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--a-text) 4%,transparent) 1px,transparent 1px);background-size:64px 64px}
 #bt,#mix,#work{background-image:radial-gradient(color-mix(in srgb,var(--b-charcoal) 13%,transparent) 1.3px,transparent 1.5px);background-size:22px 22px}
 /* spotlight that follows the cursor across every section. Each .spot host gets the cursor
