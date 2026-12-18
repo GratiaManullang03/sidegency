@@ -1,5 +1,120 @@
 ---
-// TODO(T2.5): port from archive/legacy/index.html
+// FAQ accordion. Answers are in the markup and visible without JS; faq.ts collapses them.
+// Ported from archive/legacy/index.html 118–124 and style.css 197–203, 303.
+import Box from '../ui/Box.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { FAQ } from '../../data/faq';
 ---
 
-<section id="faq" class="B spot"></section>
+<section id="faq" class="B spot">
+  <SectionHeading {...FAQ.heading} />
+  <div class="fq">
+    {FAQ.items.map((item, i) => (
+      <Box class="fi">
+        <h3>
+          <button type="button" aria-expanded="false" aria-controls={`faq-${i + 1}`}>
+            {item.question}
+            <span class="pm" aria-hidden="true" />
+          </button>
+        </h3>
+        <div class="fa2" id={`faq-${i + 1}`}>
+          <div>{item.answer}</div>
+        </div>
+      </Box>
+    ))}
+  </div>
+</section>
+
+<style>
+  .fq {
+    max-width: 900px;
+    margin-top: 6vh;
+    display: grid;
+    gap: 22px;
+  }
+
+  /* an open card is pressed down into its shadow */
+  .fi {
+    padding: 0;
+    --o: 6px;
+  }
+
+  .fi.open {
+    --sh: var(--c2);
+    translate: 4px 4px;
+    --h: -4px;
+  }
+
+  .fi button {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    font: 900 clamp(18px, 2.4vw, 28px) var(--d);
+    font-stretch: 108%;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .fi button:focus-visible {
+    outline: 4px solid var(--fc);
+    outline-offset: 3px;
+  }
+
+  /* plus that turns into a minus: the vertical bar rotates flat */
+  .pm {
+    width: 26px;
+    height: 26px;
+    position: relative;
+    flex: none;
+  }
+
+  .pm::before,
+  .pm::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 11px;
+    height: 5px;
+    background: var(--tx);
+    transition: transform 0.2s var(--pop);
+  }
+
+  .pm::after {
+    transform: rotate(90deg);
+  }
+
+  .fi.open .pm::after {
+    transform: rotate(0);
+  }
+
+  /* collapsed answers are hidden from assistive tech too; faq.ts flips visibility around
+     the height tween */
+  .fa2 {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .fa2 div {
+    padding: 0 22px 22px;
+    max-width: 46em;
+  }
+
+  /* without JS nothing can open a card, so every answer stays out and the sign reads "open" */
+  :global(.no-js) .fa2 {
+    height: auto;
+    visibility: visible;
+  }
+
+  :global(.no-js) .pm::after {
+    transform: rotate(0);
+  }
+</style>
