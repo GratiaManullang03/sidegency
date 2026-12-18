@@ -1,5 +1,115 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Footer: the giant wordmark (letters stretch towards the cursor, footer.ts), links, social
+// icons and the eject button back to the top.
+// Source: archive/legacy/index.html 138–143, style.css 215–219, 274.
+import Button from '../ui/Button.astro';
+import SocialIcon from '../svg/SocialIcon.astro';
+import { FOOTER } from '../../data/footer';
+import { FOOTER_LINKS } from '../../data/nav';
+import { SITE } from '../../data/site';
+
+// fallback for no-JS; footer.ts refreshes it so a cached build never shows a stale year
+const buildYear = new Date().getFullYear();
 ---
 
-<footer class="A spot"></footer>
+<footer class="A spot">
+  <div class="wm" id="wm">
+    {SITE.name}
+  </div>
+  <div class="fr mono">
+    {FOOTER_LINKS.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+    {SITE.socials.map((social) => (
+      <a class="social" href={social.href} aria-label={social.label}>
+        <SocialIcon name={social.name} />
+      </a>
+    ))}
+    <Button class="eject" id="ej" aria-label={FOOTER.eject.label}>
+      <span aria-hidden="true">{FOOTER.eject.glyph}</span>
+      {` ${FOOTER.eject.text}`}
+    </Button>
+  </div>
+  <p class="mono credit">
+    © <span id="yr">{buildYear}</span>
+    {` ${SITE.name}. ${FOOTER.credit}`}
+  </p>
+</footer>
+
+<style>
+  footer {
+    background: var(--a-bg);
+    color: var(--a-text);
+    padding: 10vh 5vw calc(4vh + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .wm {
+    font: 900 15vw/0.8 var(--d);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    margin: 6vh 0 3vh;
+    text-align: center;
+  }
+
+  /* the G, matching the logo; .ch spans are created by splitText, hence :global */
+  .wm :global(.ch:nth-child(5)) {
+    color: var(--a-accent);
+  }
+
+  .fr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .fr a {
+    text-decoration: none;
+  }
+
+  .fr a:not(.social):hover {
+    background: var(--a-accent);
+    color: var(--a-bg);
+  }
+
+  /* 44px hit area around the 30px glyph; the negative margin keeps the legacy spacing */
+  .social {
+    display: inline-grid;
+    place-items: center;
+    padding: 7px;
+    margin: -7px;
+  }
+
+  .social :global(svg) {
+    width: 30px;
+    height: 30px;
+    fill: var(--a-text);
+    transition:
+      transform 0.2s var(--pop),
+      fill 0.1s;
+  }
+
+  .social:hover :global(svg) {
+    transform: rotate(-12deg) scale(1.2);
+    fill: var(--a-accent);
+  }
+
+  .eject {
+    margin-left: auto;
+    transition: transform 0.2s var(--pop);
+  }
+
+  .eject:hover {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  /* the eject button needs the script to scroll; without it the footer links still work */
+  :global(.no-js) .eject {
+    display: none;
+  }
+
+  .credit {
+    margin-top: 4vh;
+  }
+</style>
