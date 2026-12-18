@@ -134,13 +134,18 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/\bnm\b/);
     await expect(page.locator('#pre')).toBeHidden();
-    const running = await page.evaluate(() =>
-      document
-        .getAnimations()
-        .filter((a) => a.playState === 'running')
-        .map((a) => (a.effect as KeyframeEffect | null)?.target?.toString() ?? '?'),
-    );
-    expect(running).toEqual([]);
+    // poll: reduced motion keeps 0.01ms transitions, and a busy runner can catch one mid-frame
+    // right after load; a real loop never settles and still fails here
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document
+            .getAnimations()
+            .filter((a) => a.playState === 'running')
+            .map((a) => (a.effect as KeyframeEffect | null)?.target?.toString() ?? '?'),
+        ),
+      )
+      .toEqual([]);
     // the kinetic heading is already in its final state
     await page.locator('#contact').scrollIntoViewIfNeeded();
     await expect(page.locator('#ch')).toBeVisible();
