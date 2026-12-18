@@ -32,12 +32,29 @@ import { NAV_LINKS } from '../../data/nav';
     display: flex;
   }
 
+  /* 44px minimum touch target (CODE_PRINCIPLES §8.4); the word sits centred in it */
   a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font: 900 min(11vw, 10svh) / 1 var(--d);
     font-stretch: 112%;
     text-transform: uppercase;
     text-decoration: none;
     letter-spacing: -0.04em;
+  }
+
+  /* a short landscape phone cannot stack seven 44px links: they fill a
+     second column, in reading order */
+  @media (height < 480px) {
+    #menu.open {
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      align-content: center;
+      column-gap: 8vw;
+    }
   }
 
   a:nth-child(even) {

@@ -70,6 +70,9 @@
     scroll-behavior: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--a-accent) var(--a-bg);
+    /* keyboard focus scrolled in from below stops clear of the fixed tape counter. Bottom
+       only: Lenis reads scroll-padding-top for anchor jumps and would shift every landing */
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 
   /* No overflow-x on body: elements that bleed past the edge (tapes, ghost type) clip
@@ -216,6 +219,10 @@
   @media (hover: hover) and (pointer: fine) {
     .cur {
       display: block;
+    }
+
+    .cur:not(.on) {
+      visibility: hidden;
     }
 
     body,

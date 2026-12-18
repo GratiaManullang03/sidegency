@@ -32,6 +32,8 @@ function labelFor(target: EventTarget | null): string {
  * GSAP). Delegated from the document, so targets added later are labelled too.
  */
 export function wireCursorStates(cursor: HTMLElement): void {
+  // parked at the top-left corner until the pointer first moves, where it would sit on the logo
+  addEventListener('mousemove', () => cursor.classList.add('on'), { once: true });
   document.addEventListener('mouseover', (event) => {
     const label = labelFor(event.target);
     if (cursor.textContent === label) return;
