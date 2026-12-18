@@ -68,9 +68,16 @@ const buildYear = new Date().getFullYear();
     text-decoration: none;
   }
 
-  .fr a:not(.social):hover {
-    background: var(--a-accent);
-    color: var(--a-bg);
+  /* the 12px mono links get a 44px tall hit area from an invisible box around them, so the
+     row and the hover highlight keep their legacy size */
+  .fr a:not(.social) {
+    position: relative;
+  }
+
+  .fr a:not(.social)::after {
+    content: '';
+    position: absolute;
+    inset: -13px -4px;
   }
 
   /* 44px hit area around the 30px glyph; the negative margin keeps the legacy spacing */
@@ -90,18 +97,26 @@ const buildYear = new Date().getFullYear();
       fill 0.1s;
   }
 
-  .social:hover :global(svg) {
-    transform: rotate(-12deg) scale(1.2);
-    fill: var(--a-accent);
-  }
-
   .eject {
     margin-left: auto;
     transition: transform 0.2s var(--pop);
   }
 
-  .eject:hover {
-    transform: translateY(-4px) rotate(-2deg);
+  /* hover only where a pointer hovers: on touch, :hover sticks after a tap (as in .btn) */
+  @media (hover: hover) {
+    .fr a:not(.social):hover {
+      background: var(--a-accent);
+      color: var(--a-bg);
+    }
+
+    .social:hover :global(svg) {
+      transform: rotate(-12deg) scale(1.2);
+      fill: var(--a-accent);
+    }
+
+    .eject:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
   }
 
   /* the eject button needs the script to scroll; without it the footer links still work */

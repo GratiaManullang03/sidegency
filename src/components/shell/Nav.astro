@@ -103,9 +103,19 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
   }
 
   .links a {
+    position: relative;
     text-decoration: none;
     padding: 4px 7px;
     border: var(--bw) solid transparent;
+  }
+
+  /* the full nav also shows on touch tablets in landscape (1024px+): an invisible box gives
+     the small links and the A/B switch a 44px tall hit area without changing the bar */
+  .links a::after,
+  .ab button::after {
+    content: '';
+    position: absolute;
+    inset: -10px 0;
   }
 
   .links a:hover {
@@ -125,6 +135,7 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
   }
 
   .ab button {
+    position: relative;
     font: 900 14px var(--d);
     padding: 6px 12px;
     background: none;
