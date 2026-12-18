@@ -1,5 +1,247 @@
 ---
-// TODO(T2.6): port from archive/legacy/index.html
+// Contact: kinetic sign-off on Side A, the form on Side B. Ported from
+// archive/legacy/index.html 126-134 and style.css 204-214, 223 (#contact, .cr2), 300-301.
+// Behaviour lives in src/scripts/sections/contact.ts.
+import { PUBLIC_FORM_ENDPOINT } from 'astro:env/client';
+import Box from '../ui/Box.astro';
+import Button from '../ui/Button.astro';
+import Tag from '../ui/Tag.astro';
+import { CONTACT } from '../../data/contact';
+import { SITE } from '../../data/site';
+
+const { fields, status, info } = CONTACT;
+
+// the last word of the sign-off is the accent ("hit."); kept in markup so it shows without JS
+const headingWords = CONTACT.heading.split(' ');
+const headingLast = headingWords.pop() ?? '';
+const headingLead = headingWords.join(' ');
+
+// Without JS the browser validates (`required`) and submits on its own: to the form provider
+// when one is configured, otherwise into the visitor's mail app. contact.ts takes over when it
+// runs and turns native validation off in favour of the inline messages.
+const action = PUBLIC_FORM_ENDPOINT ?? `mailto:${SITE.email}`;
+const enctype = PUBLIC_FORM_ENDPOINT ? undefined : 'text/plain';
 ---
 
-<section id="contact" aria-label="Contact"></section>
+<section id="contact" aria-label={CONTACT.label}>
+  <div class="cl A spot">
+    <p class="mono">
+      <Tag>{CONTACT.intro.tag}</Tag> {CONTACT.intro.text}
+    </p>
+    <h2 id="ch" class="kt">
+      <span class="ln">
+        {headingLead} <span class="last">{headingLast}</span>
+      </span>
+    </h2>
+  </div>
+  <div class="cr2 B spot">
+    <Box as="form" id="f" shadow="var(--c3)" action={action} method="post" enctype={enctype}>
+      <div class="fld">
+        <input id="fn" name="name" autocomplete="name" placeholder=" " required />
+        <label for="fn">{fields.name.label}</label>
+        <span class="er" id="fn-er">
+          {fields.name.error}
+        </span>
+      </div>
+      <div class="fld">
+        <input id="fe" name="email" type="email" autocomplete="email" placeholder=" " required />
+        <label for="fe">{fields.email.label}</label>
+        <span class="er" id="fe-er">
+          {fields.email.error}
+        </span>
+      </div>
+      <div class="fld">
+        <select id="fp" name="type" required>
+          <option value="">&nbsp;</option>
+          {CONTACT.projectTypes.map(({ id, label }) => (
+            <option>{`${id} ${label}`}</option>
+          ))}
+        </select>
+        <label for="fp">{fields.type.label}</label>
+        <span class="er" id="fp-er">
+          {fields.type.error}
+        </span>
+      </div>
+      <div class="fld">
+        <textarea id="fm" name="message" rows="4" placeholder=" " required></textarea>
+        <label for="fm">{fields.message.label}</label>
+        <span class="er" id="fm-er">
+          {fields.message.error}
+        </span>
+      </div>
+      <Button type="submit">{CONTACT.submit}</Button>
+      <p class="ferr" id="ferr" role="alert" hidden>
+        {status.sendFailed.before}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        {status.sendFailed.after}
+      </p>
+      <div class="ok" id="ok" role="status" hidden>
+        <b>{status.received}</b>
+      </div>
+    </Box>
+    <div class="cinfo">
+      <p>
+        {info.emailLabel}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <p>
+        {info.whatsappLabel}: <span>{SITE.whatsapp}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+
+  .cl,
+  .cr2 {
+    padding: 14vh 5vw 12vh;
+    position: relative;
+    background: var(--bg);
+    color: var(--tx);
+  }
+
+  .cr2 {
+    border-left: var(--bw) solid var(--tx);
+  }
+
+  #ch {
+    font-size: clamp(56px, 8.4vw, 150px);
+    margin-top: 4vh;
+  }
+
+  #ch .last {
+    color: var(--a-accent);
+  }
+
+  form {
+    position: relative;
+    padding: 28px;
+    display: grid;
+    gap: 22px;
+    max-width: 560px;
+  }
+
+  .fld {
+    position: relative;
+  }
+
+  .fld input,
+  .fld select,
+  .fld textarea {
+    width: 100%;
+    font: 600 16px var(--s);
+    padding: 22px 12px 8px;
+    border: var(--bw) solid var(--tx);
+    background: var(--bg);
+    color: var(--tx);
+    border-radius: 0;
+    box-shadow: 0 0 0 var(--c1);
+    transition:
+      box-shadow 0.15s var(--pop),
+      translate 0.15s var(--pop);
+  }
+
+  /* focus lifts the field onto a hard shadow instead of drawing the outline ring */
+  .fld input:focus,
+  .fld select:focus,
+  .fld textarea:focus {
+    outline: none;
+    translate: -3px -3px;
+    box-shadow: 6px 6px 0 var(--c1);
+  }
+
+  .fld label {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    font: 700 11px var(--m);
+    text-transform: uppercase;
+    transition: transform 0.15s var(--snap);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  /* placeholder=" " lets :placeholder-shown tell an empty field from a filled one */
+  .fld input:focus + label,
+  .fld input:not(:placeholder-shown) + label,
+  .fld textarea:focus + label,
+  .fld textarea:not(:placeholder-shown) + label,
+  .fld select + label {
+    transform: translateY(-10px) scale(0.8);
+  }
+
+  .fld .er {
+    display: none;
+    font: 700 11px var(--m);
+    color: var(--tx);
+    margin-top: 6px;
+    padding-left: 8px;
+    border-left: 6px solid var(--c3);
+  }
+
+  .fld.bad .er {
+    display: block;
+  }
+
+  .fld.bad input,
+  .fld.bad select,
+  .fld.bad textarea {
+    border-color: var(--c3);
+    box-shadow: 6px 6px 0 var(--c3);
+  }
+
+  .ferr {
+    font: 700 12px var(--m);
+    color: var(--tx);
+    padding-left: 8px;
+    border-left: 6px solid var(--c3);
+  }
+
+  .ferr[hidden] {
+    display: none;
+  }
+
+  /* the result covers the form like a stamp; it only shows after a real send */
+  .ok {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--sf);
+    z-index: 5;
+  }
+
+  .ok[hidden] {
+    display: none;
+  }
+
+  .ok b {
+    border: 6px solid var(--c3);
+    color: var(--ink);
+    font: 900 clamp(40px, 8vw, 90px) var(--d);
+    padding: 8px 20px;
+    transform: rotate(-10deg);
+  }
+
+  .cinfo {
+    margin-top: 6vh;
+    font: 700 15px var(--m);
+  }
+
+  @media (width < 900px) {
+    #contact {
+      grid-template-columns: 1fr;
+    }
+
+    .cr2 {
+      border-left: 0;
+      border-top: var(--bw) solid var(--tx);
+    }
+  }
+</style>
