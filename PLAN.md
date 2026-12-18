@@ -18,7 +18,7 @@ Mengubah situs statis SideGency (`index.html`, `style.css`, `script.js`, `404.ht
 | Acuan | `archive/legacy/index.html`, `style.css`, `script.js`, `404.html`, `404.js` |
 | Arsip | `archive/legacy/` berisi enam file lama, termasuk `SideGency.html` (versi single-file lama, hanya arsip) |
 | Bahasa konten | Inggris (sesuai situs lama) |
-| Package manager | pnpm 9, Node 22 |
+| Package manager | pnpm 9, Node 24 (LTS aktif; Node 22 sudah maintenance) |
 | Deploy | Statis, output `dist/` (default Vercel; `dist/404.html` otomatis dipakai untuk halaman tidak ditemukan) |
 
 Versi yang terverifikasi di npm saat plan ditulis (2026-12-18): `astro` 7.5.2, `tailwindcss` / `@tailwindcss/vite` 4.3.5, `gsap` 3.15.1, `lenis` 1.3.31, `@astrojs/sitemap` 3.7.8, `vitest` 5.1.2, `@astrojs/check` 0.9.12, `@fontsource-variable/archivo` 5.3.1, `@fontsource/space-mono` 5.3.1.
@@ -227,11 +227,11 @@ Satu agen, berurutan, langsung di `main`. Tidak memindahkan konten atau gaya sec
 
 ### T0.2 Scaffold Astro dan tooling
 
-**Menulis:** `package.json`, `pnpm-lock.yaml`, `astro.config.mjs`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `.prettierignore`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.env.example`, `.nvmrc`, `src/env.d.ts`.
+**Menulis:** `package.json`, `pnpm-lock.yaml`, `astro.config.mjs`, `tsconfig.json`, `eslint.config.js`, `.prettierrc`, `.prettierignore`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.env.example`, `.nvmrc`, `.gitattributes`, `src/env.d.ts`.
 
 Scaffold dibuat **manual di root repo** (bukan `create-astro` ke subfolder, karena root tidak kosong).
 
-1. `package.json`: `"type": "module"`, `"packageManager": "pnpm@9.15.9"`, `"engines": { "node": ">=22" }`, dan script:
+1. `package.json`: `"type": "module"`, `"packageManager": "pnpm@9.15.9"`, `"engines": { "node": ">=24" }`, dan script:
 
    ```json
    {
@@ -293,7 +293,8 @@ Scaffold dibuat **manual di root repo** (bukan `create-astro` ke subfolder, kare
 8. `playwright.config.ts`: Chromium saja, `use.reducedMotion: 'reduce'`, `webServer` menjalankan `pnpm build && pnpm preview --port 4321`, `testDir: 'e2e'`.
 9. `.gitignore`: `node_modules/`, `dist/`, `.astro/`, `.env`, `.env.*` (kecuali `!.env.example`), `test-results/`, `playwright-report/`.
 10. `.env.example`: `PUBLIC_FORM_ENDPOINT=` dengan komentar bahwa kosong berarti form memakai `mailto:`.
-11. `.nvmrc`: `22`.
+11. `.nvmrc`: `24`.
+12. `.gitattributes`: `* text=auto eol=lf` (hindari diff CRLF lintas OS), file biner (`*.png`, `*.jpg`, `*.webp`, `*.ico`, `*.woff2`) ditandai `binary`, `pnpm-lock.yaml` ditandai `-diff linguist-generated`.
 
 **Commit:** `build: scaffold astro 7 with tailwind, gsap, lenis and tooling`
 
@@ -548,7 +549,7 @@ Aturan bersama untuk semua task Phase 2:
 
 **Menulis:** `README.md`, `CLAUDE.md` (project, di root repo).
 
-- `README.md`: deskripsi, stack, prasyarat (Node 22, pnpm 9), perintah (`dev`, `build`, `preview`, `check`, `lint`, `test`, `test:e2e`, `legacy`), env (`PUBLIC_FORM_ENDPOINT`), deploy (Vercel / Netlify / Cloudflare Pages: build `pnpm build`, output `dist`), struktur folder.
+- `README.md`: deskripsi, stack, prasyarat (Node 24, pnpm 9), perintah (`dev`, `build`, `preview`, `check`, `lint`, `test`, `test:e2e`, `legacy`), env (`PUBLIC_FORM_ENDPOINT`), deploy (Vercel / Netlify / Cloudflare Pages: build `pnpm build`, output `dist`), struktur folder.
 - `CLAUDE.md`: palet terkunci dan gaya neo-brutalist, arsitektur script (`main.ts` + `init*` + `MotionContext`), aturan scoped style vs elemen buatan JS, keputusan (Astro vs Next.js, GSAP + Lenis, Fontsource, faithful port) beserta alasannya, keputusan terbuka (`CODE_PRINCIPLES.md` §21), aturan pemakaian skill anti-slop (§2.5), dan cara verifikasi.
 
 **Commit:** `docs: readme and project claude.md`

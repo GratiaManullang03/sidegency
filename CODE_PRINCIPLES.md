@@ -94,7 +94,7 @@ Pengetahuan (palet, breakpoint, ID section, kurva easing, data brand) punya **sa
 | SEO | `@astrojs/sitemap`, meta di `Base.astro` | |
 | Test | Vitest (unit), Playwright (e2e + responsif) | |
 | Kualitas | `astro check`, ESLint (flat config), Prettier | |
-| Package manager | pnpm 9, Node 22 | Commit `pnpm-lock.yaml` |
+| Package manager | pnpm 9, Node 24 LTS | Commit `pnpm-lock.yaml` |
 | Deploy | Host statis (Vercel / Netlify / Cloudflare Pages); output `dist/` | |
 
 - **WAJIB:** tidak ada framework UI (React, Vue, Svelte, Solid). Komponen adalah `.astro`; interaktivitas memakai TypeScript vanilla + GSAP.
