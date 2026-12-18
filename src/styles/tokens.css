@@ -1,1 +1,71 @@
-/* Owner: T1.1. Palet mentah, role token per side (.A / .B), font, easing. */
+/* Owner: T1.1. Raw palette, per-side role tokens (.A / .B), fonts, easing.
+   Ported from archive/legacy/style.css lines 1–16.
+
+   BRAND PALETTE (locked, CODE_PRINCIPLES §6.1): only these ten colours are used.
+   Hex literals live here and in src/lib/palette.ts only; palette.test.ts keeps them in sync.
+
+   Contrast rules (WCAG AA):
+   - Small text only on: navy/surface (ice or accent), sand (charcoal or teal),
+     teal (sand or saffron), accent (navy), saffron (charcoal or navy).
+   - #5B5FFF and #D9593D are mid-tones: shadows, borders, art and huge type only. */
+
+:root {
+  /* Side A (Coolors) */
+  --a-bg: #0b1020;
+  --a-surface: #151b33;
+  --a-primary: #5b5fff;
+  --a-accent: #00e5c3;
+  --a-text: #f2f4ff;
+
+  /* Side B (Nusantara Warm) */
+  --b-teal: #0f3d3e;
+  --b-saffron: #f2a900;
+  --b-terracotta: #d9593d;
+  --b-sand: #f6ebdd;
+  --b-charcoal: #1f2326;
+
+  /* --d display, --s body, --m labels */
+  --d: 'Archivo Variable', 'Arial Black', sans-serif;
+  --s: 'Archivo Variable', system-ui, sans-serif;
+  --m: 'Space Mono', ui-monospace, monospace;
+
+  --snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --pop: cubic-bezier(0.34, 1.8, 0.64, 1);
+  --bw: 3px;
+}
+
+/* Role tokens:
+   --tx text, --bg ground, --sf card, --c1/--c2/--c3 brand, --on1 text on c1, --ctx text on c2,
+   --cta button fill, --ink coloured text safe on --bg, --big huge display colour, --fc focus ring,
+   --spc cursor spotlight tint */
+.A {
+  --bg: var(--a-bg);
+  --sf: var(--a-surface);
+  --tx: var(--a-text);
+  --c1: var(--a-primary);
+  --on1: var(--a-text);
+  --c2: var(--a-accent);
+  --c3: var(--a-primary);
+  --cta: var(--a-accent);
+  --ctx: var(--a-bg);
+  --ink: var(--a-accent);
+  --big: var(--a-accent);
+  --fc: var(--a-accent);
+  --spc: color-mix(in srgb, var(--a-primary) 30%, transparent);
+}
+
+.B {
+  --bg: var(--b-sand);
+  --sf: var(--b-sand);
+  --tx: var(--b-charcoal);
+  --c1: var(--b-teal);
+  --on1: var(--b-sand);
+  --c2: var(--b-saffron);
+  --c3: var(--b-terracotta);
+  --cta: var(--b-saffron);
+  --ctx: var(--b-charcoal);
+  --ink: var(--b-teal);
+  --big: var(--b-terracotta);
+  --fc: var(--b-teal);
+  --spc: color-mix(in srgb, var(--b-saffron) 34%, transparent);
+}

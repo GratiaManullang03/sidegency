@@ -1,1 +1,225 @@
-/* Owner: T1.1. Gaya bersama lintas section: .box, .btn, .tag, .stk, .reel, .stamp, .sh, .bar. */
+/* Owner: T1.1. Shared styles used across sections: .box, .lift, .btn, .tag, .stk, .reel,
+   .stamp, .sh, .bar. Imported into the `components` layer by global.css.
+   Ported from archive/legacy/style.css lines 33–41, 52–53, 81–82, 96–99, 116, 132–133, 260. */
+
+/* --o is the hard shadow offset. Every card uses it, so hover/press feel the same everywhere.
+   --sh is the coloured shadow under the ink outline; --h is the extra lift while hovered. */
+.box {
+  --o: 8px;
+  --h: 0px;
+  --k: calc(var(--o) + var(--h));
+  position: relative;
+  isolation: isolate;
+  border: var(--bw) solid var(--tx);
+  background: var(--sf);
+  box-shadow:
+    var(--k) var(--k) 0 0 var(--sh, var(--c1)),
+    var(--k) var(--k) 0 var(--bw) var(--tx);
+  transition:
+    box-shadow 0.18s var(--pop),
+    translate 0.18s var(--pop);
+}
+
+/* Hover lifts only where a pointer can hover: on touch, :hover sticks after a tap and would
+   leave the card or button floating. Press (:active) works everywhere. */
+@media (hover: hover) {
+  .lift:hover {
+    translate: -5px -5px;
+    --h: 5px;
+  }
+}
+
+.lift:active {
+  translate: 6px 6px;
+  --h: -6px;
+  transition-duration: 0.06s;
+}
+
+/* --p moves the face towards its shadow: negative lifts it, 7px presses it flat */
+.btn {
+  --p: 0px;
+  --k: calc(7px - var(--p));
+  display: inline-block;
+  position: relative;
+  font: 900 16px var(--d);
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  padding: 17px 28px;
+  border: var(--bw) solid var(--tx);
+  background: var(--cta);
+  color: var(--ctx);
+  cursor: pointer;
+  text-decoration: none;
+  transform: translate(var(--p), var(--p));
+  box-shadow:
+    var(--k) var(--k) 0 0 var(--bs, var(--tx)),
+    var(--k) var(--k) 0 var(--bw) var(--tx);
+  transition:
+    transform 0.12s var(--pop),
+    box-shadow 0.12s var(--pop);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    --p: -3px;
+  }
+}
+
+.btn:active {
+  --p: 7px;
+  transition-duration: 0.05s;
+}
+
+/* held down while the form is sending, so it reads as busy and cannot be lifted again */
+.btn:disabled {
+  --p: 7px;
+}
+
+.tag {
+  display: inline-block;
+  border: var(--bw) solid var(--tx);
+  padding: 3px 8px;
+  background: var(--c2);
+  color: var(--ctx);
+  box-shadow: 3px 3px 0 var(--tx);
+}
+
+/* section head: tag, label and track count on one wrapping row */
+.sh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sh .cnum {
+  font: 700 12px var(--m);
+  border: var(--bw) solid var(--tx);
+  padding: 3px 8px;
+}
+
+/* stickers: always charcoal-on-colour, whichever side they land on */
+.stk-w {
+  position: absolute;
+  z-index: 7;
+}
+
+.stk {
+  display: inline-block;
+  border: var(--bw) solid var(--b-charcoal);
+  padding: 9px 14px;
+  font: 900 clamp(14px, 1.3vw, 19px) var(--d);
+  font-stretch: 112%;
+  text-transform: uppercase;
+  cursor: grab;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 5px 5px 0 var(--b-charcoal);
+  touch-action: none;
+}
+
+.stk:active {
+  cursor: grabbing;
+}
+
+.stk.s1 {
+  background: var(--b-saffron);
+  color: var(--b-charcoal);
+  rotate: -7deg;
+}
+
+.stk.s2 {
+  background: var(--b-teal);
+  color: var(--b-sand);
+  rotate: 5deg;
+}
+
+.stk.s3 {
+  background: var(--a-accent);
+  color: var(--a-bg);
+  rotate: -4deg;
+}
+
+@media (width < 1024px) {
+  .stk {
+    font-size: 13px;
+  }
+}
+
+/* a spinning tape reel; steps() makes it tick like a mechanism instead of gliding */
+.reel {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid var(--b-charcoal);
+  background: repeating-conic-gradient(var(--b-charcoal) 0 20deg, transparent 20deg 90deg);
+  animation: spin 1s steps(8) infinite;
+  vertical-align: middle;
+  margin: 0 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* rubber stamp that slams down once per loop */
+.stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  border: 4px solid var(--c3);
+  color: var(--ink);
+  font: 900 22px var(--d);
+  font-stretch: 112%;
+  padding: 4px 10px;
+  transform: rotate(-12deg);
+  text-transform: uppercase;
+  animation: st 6s steps(1) infinite;
+  background: var(--bg);
+  z-index: 2;
+}
+
+@keyframes st {
+  0%,
+  62% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.5);
+  }
+
+  63% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1.12);
+  }
+
+  65%,
+  95% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* title bar of the mock windows (terminal, receipt, browser) */
+.bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 10px;
+  border-bottom: var(--bw) solid var(--tx);
+  background: var(--c2);
+  color: var(--ctx);
+}
+
+.bar i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ctx);
+  border-radius: 50%;
+}

@@ -1,11 +1,15 @@
 ---
-// TODO(T1.1): finalise markup and styles
+// Section head (tag + label + optional count) and the kinetic display title. The .ln mask
+// is rendered here so headings.ts only animates it and never has to build markup.
+import Tag from './Tag.astro';
+
 interface Props {
   tag: string;
   label: string;
   count?: string;
   title: string;
   id?: string;
+  /** Overrides the default .h2x size, e.g. 'clamp(40px,7vw,104px)'. */
   size?: string;
 }
 
@@ -13,7 +17,7 @@ const { tag, label, count, title, id, size } = Astro.props;
 ---
 
 <p class="mono sh">
-  <span class="tag">{tag}</span>
+  <Tag>{tag}</Tag>
   {label}
   {count && <span class="cnum">{count}</span>}
 </p>

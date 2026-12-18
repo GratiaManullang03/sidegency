@@ -1,4 +1,315 @@
-/* Owner: T1.1. Tailwind, reset, base, utilitas bersama, fallback no-js. */
+/* Owner: T1.1. Tailwind, reset, base, shared helpers, no-js fallback.
+   Ported from archive/legacy/style.css (base 17–31, cursor 42–46, no-js 225–226,
+   reduced motion 227, finish layer 230–232, spotlight 242–250, demos 298–299).
+
+   Layers: Tailwind declares `theme, base, components, utilities`. Element defaults sit in
+   `base`, shared classes in `components`, so a utility class can still override them. Section
+   styles (scoped <style> in .astro) are unlayered and therefore win over both, which keeps
+   the legacy order: shared components first, section rules after. */
+
 @import 'tailwindcss';
-@import './tokens.css';
-@import './components.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import 'lenis/dist/lenis.css' layer(base);
+@import './tokens.css' layer(base);
+@import './components.css' layer(components);
+
+/* Only brand tokens exist as utilities: default colours, breakpoints and fonts are removed so
+   `bg-red-500` or `md:` at Tailwind's own widths simply produce no CSS. Soft shadows, blur and
+   radius ramps go too (CODE_PRINCIPLES §6.2). */
+@theme inline {
+  --color-*: initial;
+  --color-a-bg: var(--a-bg);
+  --color-a-surface: var(--a-surface);
+  --color-a-primary: var(--a-primary);
+  --color-a-accent: var(--a-accent);
+  --color-a-text: var(--a-text);
+  --color-b-teal: var(--b-teal);
+  --color-b-saffron: var(--b-saffron);
+  --color-b-terracotta: var(--b-terracotta);
+  --color-b-sand: var(--b-sand);
+  --color-b-charcoal: var(--b-charcoal);
+
+  --color-bg: var(--bg);
+  --color-sf: var(--sf);
+  --color-tx: var(--tx);
+  --color-c1: var(--c1);
+  --color-on1: var(--on1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-cta: var(--cta);
+  --color-ctx: var(--ctx);
+  --color-ink: var(--ink);
+  --color-big: var(--big);
+  --color-fc: var(--fc);
+
+  /* canonical breakpoints, mirrored in src/lib/breakpoints.ts (CODE_PRINCIPLES §8.2) */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 900px;
+  --breakpoint-xl: 1024px;
+  --breakpoint-2xl: 1440px;
+
+  --font-*: initial;
+  --font-display: var(--d);
+  --font-sans: var(--s);
+  --font-mono: var(--m);
+
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--a-accent) var(--a-bg);
+  }
+
+  /* No overflow-x on body: elements that bleed past the edge (tapes, ghost type) clip
+     themselves, so a real overflow bug stays visible (CODE_PRINCIPLES §8.3). */
+  body {
+    font: 400 17px/1.5 var(--s);
+    background: var(--bg);
+    color: var(--tx);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .A,
+  .B {
+    background: var(--bg);
+    color: var(--tx);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--d);
+    font-weight: 900;
+    font-stretch: 112%;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 0.86;
+  }
+
+  /* Tailwind's preflight drops the browser underline; plain text links keep it, as on the
+     legacy site. Links that should not be underlined say so in their own rule. */
+  a {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--fc);
+    outline-offset: 3px;
+  }
+
+  section {
+    position: relative;
+    padding: 12vh 5vw;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--b-saffron);
+    color: var(--b-charcoal);
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--a-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--a-accent);
+    border: 3px solid var(--a-bg);
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--m);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* section display heading; skew from scroll velocity pivots on the left edge */
+  .h2x {
+    font-size: clamp(44px, 8.6vw, 136px);
+    margin-top: 14px;
+    transform-origin: left center;
+  }
+
+  /* split-text pieces (created by JS, so they must be global) */
+  .w {
+    display: inline-block;
+  }
+
+  .ch {
+    display: inline-block;
+    font-variation-settings: 'wdth' var(--w, 112);
+  }
+
+  /* the mask each kinetic line rises out of */
+  .kt .ln {
+    display: block;
+    overflow: hidden;
+    padding: 0.04em 0 0.02em;
+  }
+
+  /* custom cursor and tape counter */
+  .cur,
+  .cnt {
+    pointer-events: none;
+    position: fixed;
+    z-index: 95;
+  }
+
+  .cur {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--a-bg);
+    background: var(--a-accent);
+    left: 0;
+    top: 0;
+    display: none;
+    font: 700 11px var(--m);
+    color: var(--a-bg);
+    white-space: nowrap;
+    box-shadow: 0 0 0 2px var(--a-text);
+    transition:
+      width 0.12s var(--pop),
+      height 0.12s var(--pop);
+  }
+
+  .cur.l {
+    width: auto;
+    height: auto;
+    padding: 3px 7px;
+  }
+
+  .cur.dn {
+    width: 10px;
+    height: 10px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cur {
+      display: block;
+    }
+
+    body,
+    a,
+    button,
+    .stk,
+    input,
+    select,
+    textarea,
+    .tp2,
+    .knob,
+    .mxc {
+      cursor: none;
+    }
+  }
+
+  .cnt {
+    right: calc(14px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    background: var(--a-bg);
+    color: var(--a-accent);
+    border: 3px solid var(--a-text);
+    padding: 4px 8px;
+    z-index: 85;
+  }
+
+  /* Spotlight that follows the cursor across every section. Each .spot host gets the cursor
+     position relative to itself (effects.ts), so the circle continues over section edges
+     instead of being cut off. It sits under the host's content (z-index:-1 inside isolate). */
+  .spot {
+    isolation: isolate;
+  }
+
+  section.spot,
+  footer.spot,
+  .tapes.spot {
+    position: relative;
+  }
+
+  .spot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      520px circle at var(--mx, -9999px) var(--my, -9999px),
+      var(--spc),
+      transparent 65%
+    );
+    opacity: var(--sp, 0.7);
+    transition: opacity 0.3s;
+  }
+
+  html.spot-off .spot::before {
+    opacity: 0;
+  }
+
+  /* demos wait off-screen and start when scrolled into view (class set by reveal.ts;
+     without JS they just play) */
+  .wait,
+  .wait *,
+  .wait *::before,
+  .wait *::after {
+    animation-play-state: paused !important;
+  }
+
+  /* Without JS the custom cursor never moves, so give the native pointer back. The preloader
+     and the burger need JS to ever go away or do anything, so they are not shown at all.
+     !important because section styles are unlayered and would otherwise win. */
+  .no-js .cur,
+  .no-js #pre,
+  .no-js .burger {
+    display: none !important;
+  }
+
+  .no-js body,
+  .no-js .stk,
+  .no-js .tp2,
+  .no-js .knob,
+  .no-js .mxc {
+    cursor: auto !important;
+  }
+
+  .no-js a,
+  .no-js button {
+    cursor: pointer !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

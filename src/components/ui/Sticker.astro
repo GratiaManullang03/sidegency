@@ -1,9 +1,12 @@
 ---
-// TODO(T1.1): finalise markup and styles
+// Draggable hero sticker (.stk). The wrapper (.stk-w) carries position and parallax depth,
+// so dragging the sticker and parallaxing the wrapper never fight over the same transform.
 interface Props {
   text: string;
   variant: 's1' | 's2' | 's3';
+  /** Parallax strength read by hero.ts: 0 stays put, 1 moves the most. */
   depth: number;
+  /** Absolute position inside the hero, e.g. 'top:15%;left:39%'. */
   style?: string;
   class?: string;
 }
@@ -11,6 +14,6 @@ interface Props {
 const { text, variant, depth, style, class: className } = Astro.props;
 ---
 
-<span class:list={['stk-w', className]} data-depth={depth} style={style}>
+<span class:list={['stk-w', className]} data-depth={depth} style={style} aria-hidden="true">
   <span class:list={['stk', variant]}>{text}</span>
 </span>

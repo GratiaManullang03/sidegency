@@ -1,4 +1,6 @@
-// TODO(T1.1): add palette.test.ts that checks these against tokens.css
+// The ten locked brand colours (CODE_PRINCIPLES §6.1) for places CSS variables cannot reach:
+// GSAP tweens, the theme-color meta, favicon and OG image. Mirror of the raw tokens in
+// src/styles/tokens.css; palette.test.ts fails if the two drift apart.
 export const PALETTE = {
   aBg: '#0B1020',
   aSurface: '#151B33',
@@ -11,3 +13,5 @@ export const PALETTE = {
   bSand: '#F6EBDD',
   bCharcoal: '#1F2326',
 } as const;
+
+export type PaletteName = keyof typeof PALETTE;
