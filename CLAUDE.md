@@ -40,6 +40,14 @@ catatan historis migrasi (sudah selesai), bukan aturan aktif.
   import.
 - Breakpoint di JS dari `MQ` (`src/lib/breakpoints.ts`), dibungkus `gsap.matchMedia()`. Elemen DOM
   wajib lewat `mustGet()`, bukan `?.` atau `!`.
+- **Performa boot (jangan dibongkar tanpa ukur ulang Lighthouse):**
+  - Saat preloader tampil, `main.ts` menjalankan `initHero` dan tiap section di task sendiri
+    (`yieldToMain`), supaya TBT rendah. Saat reduced motion tidak ada preloader, jadi boot tetap
+    satu task: input selama boot mengantre, tidak hilang sebelum handler terpasang.
+  - Preset `drop`/`cut`/`kin` menaruh ScrollTrigger di timeline (diukur di tick berikutnya, satu
+    layout untuk seluruh halaman). Jangan kembali ke `scrollTrigger` di tween tunggal.
+  - Draggable stiker hero dibuat saat `pointerover` pertama, bukan saat boot. Parallax keluar hero
+    adalah satu timeline scrub.
 
 ## Gaya CSS
 
@@ -121,6 +129,12 @@ E2E_PORT=4321 pnpm test:e2e
 - Host deploy (default Vercel) dan analytics (default: tidak ada).
 - Logo raster untuk JSON-LD `Organization.logo`: sekarang `favicon.svg`; mesin pencari lebih
   menyukai PNG/JPG persegi.
+- Preloader vs skor Performance: Lighthouse mobile 88–90 (target 90). Sisa selisih ada di Speed
+  Index (~3,6 s) karena preloader menutupi layar ±1,1 s. Memendekkan atau melewati preloader untuk
+  kunjungan berulang adalah keputusan brand pemilik.
+- Advisori `pnpm audit`: 3 moderate di `css-what` (lewat `astro` → `svgo`, hanya saat build, tidak
+  menerima input luar). Diterima; hilang saat Astro memperbarui svgo.
+- Header keamanan (CSP, dll.) adalah konfigurasi host, belum ada di repo.
 - Copy baris tag/label untuk heading section Team, satu-satunya section tanpa baris itu (legacy
   juga tanpa; butuh copy baru, jangan dikarang).
 
