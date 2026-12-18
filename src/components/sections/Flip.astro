@@ -1,5 +1,142 @@
 ---
-// TODO(T2.3): port from archive/legacy/index.html
+// The flip between the two sides: venetian blinds cut from navy to sand while the cassette
+// turns over in stop-motion (flip.ts). Without motion it rests on Side A.
+import { FLIP } from '../../data/flip';
+
+const BLIND_COUNT = 8;
+const { label, front, back, cassette } = FLIP;
 ---
 
-<section id="flip" class="A spot" aria-label="Flip the tape from Side A to Side B"></section>
+<section id="flip" class="A spot" aria-label={label}>
+  <div class="fl fa">
+    <h2>{front}</h2>
+  </div>
+  <div class="blinds" aria-hidden="true">
+    {Array.from({ length: BLIND_COUNT }, () => (
+      <i />
+    ))}
+  </div>
+  <div class="fl fb B">
+    <h2>{back}</h2>
+  </div>
+  <div class="csw">
+    <div class="cs" id="cs">
+      <div class="face fA A">
+        {cassette.A.title}
+        <span class="lbl">{cassette.A.label}</span>
+      </div>
+      <div class="face fB B">
+        {cassette.B.title}
+        <span class="lbl">{cassette.B.label}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #flip {
+    padding: 0;
+    height: 100vh;
+    height: 100svh;
+    background: var(--a-bg);
+  }
+
+  .fl {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .fl.fa {
+    color: var(--a-text);
+  }
+
+  .fl.fb {
+    color: var(--b-charcoal);
+    z-index: 2;
+    opacity: 0;
+    background: none;
+  }
+
+  .fl h2 {
+    position: absolute;
+    top: 11%;
+    font-size: clamp(30px, 5.6vw, 84px);
+    text-align: center;
+    width: 100%;
+  }
+
+  .blinds {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 1;
+  }
+
+  .blinds i {
+    flex: 1;
+    background: var(--b-sand);
+    transform: scaleY(0);
+    transform-origin: top;
+    border-right: var(--bw) solid var(--b-charcoal);
+  }
+
+  .blinds i:nth-child(even) {
+    transform-origin: bottom;
+  }
+
+  .csw {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    perspective: 1400px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* the height cap keeps the tape clear of the heading on short landscape phones */
+  .cs {
+    width: min(72vw, 540px, 90svh);
+    aspect-ratio: 1.6;
+    position: relative;
+    transform-style: preserve-3d;
+    margin-top: 7vh;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: 6px solid var(--tx);
+    background: var(--c2);
+    color: var(--ctx);
+    display: grid;
+    place-items: center;
+    font: 900 clamp(52px, 11vw, 150px) / 0.85 var(--d);
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 14px 14px 0 var(--c1);
+  }
+
+  .face.fB {
+    transform: rotateY(180deg);
+  }
+
+  .face .lbl {
+    position: absolute;
+    bottom: 9%;
+    font: 700 12px var(--m);
+    letter-spacing: 0.08em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blinds {
+      display: none;
+    }
+  }
+</style>

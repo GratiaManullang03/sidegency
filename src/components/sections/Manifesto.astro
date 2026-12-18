@@ -1,5 +1,174 @@
 ---
-// TODO(T2.3): port from archive/legacy/index.html
+// The manifesto: one statement that cuts on word by word, with two highlighted words, an
+// outlined ghost word drifting behind it and a seal that turns like a reel while you scroll.
+import { MANIFESTO } from '../../data/manifesto';
+import type { RichText } from '../../data/types';
+
+const { ghost, seal } = MANIFESTO;
+// widened so every segment exposes the optional `emphasis` field
+const statement: RichText = MANIFESTO.statement;
 ---
 
-<section id="man" class="A spot"></section>
+<section id="man" class="A spot">
+  <div class="ghost" aria-hidden="true">
+    {ghost}
+  </div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <path id="sealp" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"></path>
+      </defs>
+      <text>
+        <textPath href="#sealp" textLength="470" lengthAdjust="spacing">
+          {seal.ring}
+        </textPath>
+      </text>
+    </svg>
+    <div class="core">{seal.core}</div>
+  </div>
+  <p class="big" id="mp">
+    {statement.map((segment) =>
+      segment.emphasis === 'highlight' ? (
+        <mark class="hl">
+          <i />
+          {segment.text}
+        </mark>
+      ) : segment.emphasis === 'strong' ? (
+        <b>{segment.text}</b>
+      ) : (
+        segment.text
+      ),
+    )}
+  </p>
+</section>
+
+<style>
+  #man {
+    /* the manifesto keeps a resting spotlight on touch screens */
+    --mx: 70%;
+    --my: 40%;
+    padding: 22vh 5vw;
+    background: var(--bg);
+    /* print texture: a dot grid that fades in below the section top */
+    background-image:
+      linear-gradient(var(--a-bg), transparent 22%),
+      radial-gradient(color-mix(in srgb, var(--a-text) 9%, transparent) 1.5px, transparent 1.7px);
+    background-size:
+      auto,
+      28px 28px;
+  }
+
+  .ghost {
+    position: absolute;
+    left: 0;
+    top: 8%;
+    font: 900 28vw/1 var(--d);
+    font-stretch: 125%;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--a-primary);
+    opacity: 0.55;
+    white-space: nowrap;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .seal {
+    position: absolute;
+    right: 6vw;
+    bottom: 9vh;
+    width: clamp(120px, 15vw, 210px);
+    aspect-ratio: 1;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .seal svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .seal text {
+    font: 700 12.5px var(--m);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--a-accent);
+  }
+
+  .seal .core {
+    position: absolute;
+    inset: 27%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--b-saffron);
+    color: var(--b-charcoal);
+    border: 4px solid var(--b-charcoal);
+    box-shadow: 5px 5px 0 var(--a-primary);
+    font: 900 clamp(16px, 2.2vw, 30px) var(--d);
+    font-stretch: 125%;
+    rotate: -8deg;
+  }
+
+  .big {
+    position: relative;
+    font: 900 clamp(34px, 6.6vw, 108px) / 1.02 var(--d);
+    font-stretch: 100%;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    max-width: 15em;
+  }
+
+  /* words wait dimmed until the scroll cuts them on (spans come from split-text) */
+  .big :global(.w) {
+    opacity: 0.14;
+  }
+
+  .hl {
+    position: relative;
+    display: inline-block;
+    background: none;
+    color: var(--tx);
+    isolation: isolate;
+    padding: 0 0.08em;
+  }
+
+  .hl i {
+    position: absolute;
+    inset: 0.02em -0.04em -0.02em;
+    background: var(--c2);
+    border: var(--bw) solid var(--tx);
+    box-shadow: 6px 6px 0 var(--c1);
+    z-index: -1;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* no JS or reduced motion (.nm, set by core/context.ts): show the finished highlights */
+  :global(.no-js) .hl i,
+  :global(.nm) .hl i {
+    transform: none;
+  }
+
+  :global(.no-js) .hl,
+  :global(.nm) .hl {
+    color: var(--ctx);
+  }
+
+  :global(.nm) .big :global(.w) {
+    opacity: 1;
+  }
+
+  @media (width < 900px) {
+    .ghost {
+      font-size: 40vw;
+    }
+  }
+
+  @media (width < 760px) {
+    .seal {
+      right: 4vw;
+      bottom: 5vh;
+      opacity: 0.9;
+    }
+  }
+</style>

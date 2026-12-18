@@ -1,5 +1,291 @@
 ---
-// TODO(T2.3): port from archive/legacy/index.html
+// Side A tracklist: three J-cards, each with a looping demo (layout, sprint board, chatbot).
+// On wide screens tracks-a.ts pins the section and drops the cards onto one stack.
+import SectionHeading from '../ui/SectionHeading.astro';
+import Stamp from '../ui/Stamp.astro';
+import TrackCard from './TrackCard.astro';
+import { TRACKLISTS, TRACKS_A, type SideATrack } from '../../data/tracks';
+
+const { spine, ...heading } = TRACKLISTS.A;
+// widened so optional mock fields (`isMoving`) are visible on every card
+const tracks: readonly SideATrack[] = TRACKS_A;
 ---
 
-<section id="tA" class="A spot"></section>
+<section id="tA" class="A spot">
+  <SectionHeading {...heading} />
+  <div class="stack" id="stA">
+    {tracks.map((track) => (
+      <TrackCard track={track} spine={spine}>
+        <div class="mock">
+          <div class="bar mono">
+            <i />
+            <i />
+            <i /> {track.mock.title}
+          </div>
+          {track.mock.kind === 'layout' && (
+            <>
+              <div class="ld" />
+              {track.mock.layers.map((layer, i) => (
+                <div class={`lay l${i + 1}`} data-fill={layer.fill}>
+                  {layer.label}
+                </div>
+              ))}
+            </>
+          )}
+          {track.mock.kind === 'board' && (
+            <>
+              <div class="brd">
+                {track.mock.columns.map((column) => (
+                  <div class="col">
+                    <span class="mono">{column.label}</span>
+                    {column.cards.map((card) => (
+                      <div class:list={['cd', { mv: card.isMoving }]}>{card.text}</div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <Stamp>{track.mock.stamp}</Stamp>
+            </>
+          )}
+          {track.mock.kind === 'chat' && (
+            <div class="chat">
+              <div class="msg u">{track.mock.question}</div>
+              <div class="msg bt">
+                <span class="typ">{track.mock.answer}</span>
+                <span class="src">{track.mock.source}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </TrackCard>
+    ))}
+  </div>
+</section>
+
+<style>
+  #tA {
+    /* print texture: a faint square grid */
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--a-text) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--a-text) 4%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .stack {
+    position: relative;
+  }
+
+  .pinned .stack {
+    height: 78vh;
+    margin-top: 6vh;
+  }
+
+  .mock {
+    border: var(--bw) solid var(--tx);
+    background: var(--bg);
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  /* A1: a page loads, then its layout layers jitter into place */
+  .ld {
+    height: 16px;
+    border: var(--bw) solid var(--tx);
+    margin: 12px;
+    position: relative;
+  }
+
+  .ld::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--c2);
+    transform-origin: left;
+    animation: ld 3s steps(10) both;
+  }
+
+  @keyframes ld {
+    0% {
+      transform: scaleX(0);
+    }
+
+    50%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .lay {
+    position: absolute;
+    border: var(--bw) solid var(--tx);
+    font: 900 20px var(--d);
+    font-stretch: 112%;
+    padding: 10px;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--tx);
+    animation: jit 2.4s steps(1) 2;
+  }
+
+  /* where each layer sits in the mock window, offset in time so they never jump together */
+  .l1 {
+    left: 12%;
+    top: 70px;
+  }
+
+  .l2 {
+    left: 38%;
+    top: 122px;
+    animation-delay: -0.8s;
+  }
+
+  .l3 {
+    left: 20%;
+    top: 186px;
+    animation-delay: -1.6s;
+  }
+
+  .lay[data-fill='c1'] {
+    background: var(--c1);
+    color: var(--on1);
+  }
+
+  .lay[data-fill='c2'] {
+    background: var(--c2);
+    color: var(--ctx);
+  }
+
+  .lay[data-fill='sf'] {
+    background: var(--sf);
+  }
+
+  @keyframes jit {
+    0% {
+      translate: 0 0;
+    }
+
+    33% {
+      translate: 0 -6px;
+    }
+
+    66% {
+      translate: 3px -2px;
+    }
+  }
+
+  /* A2: a ticket slides across the sprint board, then the stamp slams down */
+  .brd {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .col {
+    border: 2px dashed var(--tx);
+    min-height: 210px;
+    padding: 6px;
+    position: relative;
+  }
+
+  .cd {
+    border: var(--bw) solid var(--tx);
+    background: var(--sf);
+    padding: 6px;
+    margin: 6px 0;
+    font: 700 11px var(--m);
+  }
+
+  .cd.mv {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 34px;
+    margin: 0;
+    background: var(--c2);
+    color: var(--ctx);
+    box-shadow: 4px 4px 0 var(--tx);
+    animation: mv 6s var(--snap) both;
+  }
+
+  @keyframes mv {
+    0%,
+    24% {
+      transform: translateX(0);
+    }
+
+    30%,
+    56% {
+      transform: translateX(calc(100% + 18px));
+    }
+
+    62%,
+    100% {
+      transform: translateX(calc(200% + 36px));
+    }
+  }
+
+  /* A3: the bot types its answer and cites the file it came from */
+  .chat {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .msg {
+    border: var(--bw) solid var(--tx);
+    padding: 8px 10px;
+    max-width: 84%;
+  }
+
+  .msg.u {
+    align-self: flex-end;
+    background: var(--c2);
+    color: var(--ctx);
+    box-shadow: 4px 4px 0 var(--tx);
+  }
+
+  .msg.bt {
+    white-space: normal;
+  }
+
+  /* typed out with a stepped wipe; clip-path instead of the legacy width tween keeps the
+     bubble's layout still and leaves the full answer visible when animations are off */
+  .typ {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: ty 7s steps(36) both;
+    display: block;
+  }
+
+  @keyframes ty {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    55%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+
+  /* on phones (and with motion off) the answer is wider than its bubble: let it wrap so it is
+     never cut off mid-word; the wipe then reveals both lines together */
+  @media (width < 480px), (prefers-reduced-motion: reduce) {
+    .typ {
+      white-space: normal;
+    }
+  }
+
+  .src {
+    display: inline-block;
+    margin-top: 6px;
+    border: 2px solid var(--c2);
+    padding: 2px 6px;
+    font: 700 11px var(--m);
+    background: var(--bg);
+    color: var(--ink);
+  }
+</style>
