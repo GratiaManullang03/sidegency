@@ -1,0 +1,9 @@
+archive/
+dist/
+.astro/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+# dokumen rencana ditulis tangan; jangan diformat ulang
+PLAN.md
+CODE_PRINCIPLES.md
