@@ -1,7 +1,10 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Tape counter in the corner: scroll progress as `TAPE 000`–`TAPE 100` (progress.ts).
+// Styles live in global.css next to the cursor they share a layer with.
+import { TAPE_COUNTER } from '../../data/shell';
+import { padCounter } from '../../lib/format';
 ---
 
 <div class="cnt mono" aria-hidden="true">
-  TAPE <span id="cn">000</span>
+  {TAPE_COUNTER.label} <span id="cn">{padCounter(0)}</span>
 </div>

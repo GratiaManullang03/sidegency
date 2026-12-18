@@ -1,5 +1,22 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Reading progress bar along the top edge; progress.ts scales it with the scroll position.
+// Source: archive/legacy/index.html 23, style.css 234.
 ---
 
 <div id="sp" aria-hidden="true"></div>
+
+<style>
+  #sp {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    z-index: 75;
+    background: var(--a-accent);
+    border-bottom: 2px solid var(--b-charcoal);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+</style>

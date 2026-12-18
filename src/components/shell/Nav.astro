@@ -1,5 +1,195 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Fixed top nav. `home` is the full homepage nav (section links, A/B switch, CTA, burger;
+// wired by nav.ts). `page` is the compact nav for other pages (404): it links back into the
+// homepage and has no script. Below xl the links collapse: into the burger menu on `home`,
+// and on `page` the page's own actions take over.
+// Source: archive/legacy/index.html 28–33, 404.html 21–23, style.css 54–62, 221.
+// Needs <LogoSymbol /> on the page for the <use href="#logo">.
+import Button from '../ui/Button.astro';
+import { NAV, NAV_CTA, NAV_LINKS, NOT_FOUND_LINKS } from '../../data/nav';
+
+interface Props {
+  variant?: 'home' | 'page';
+}
+
+const { variant = 'home' } = Astro.props;
+const isHome = variant === 'home';
+const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
 ---
 
-<nav class="A" id="nav"></nav>
+<nav class="A" id={isHome ? 'nav' : undefined}>
+  <a class="home" href={isHome ? '#hero' : '/'} aria-label={NAV.homeLabel}>
+    <svg class="logo" aria-hidden="true">
+      <use href="#logo"></use>
+    </svg>
+  </a>
+  <div class="links mono">
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+  </div>
+  {isHome && (
+    <div class="ab" role="group" aria-label={NAV.sideSwitch.groupLabel}>
+      {NAV.sideSwitch.sides.map((side, i) => (
+        <button
+          type="button"
+          id={side.id}
+          class:list={{ on: i === 0 }}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {side.label}
+        </button>
+      ))}
+    </div>
+  )}
+  <Button class="cta" href={isHome ? NAV_CTA.href : `/${NAV_CTA.href}`}>
+    {NAV_CTA.label}
+  </Button>
+  {isHome && (
+    <button
+      type="button"
+      class="burger"
+      id="bg"
+      aria-label={NAV.burgerLabel}
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <i />
+      <i />
+    </button>
+  )}
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    /* legacy spacing from ~1220px up; tightens towards 1024px so the full nav fits on one
+       line where legacy (max-width: 1024px) still showed the burger */
+    gap: clamp(10px, 4vw - 30px, 18px);
+    padding: calc(12px + env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) 12px
+      max(4vw, env(safe-area-inset-left));
+    background: var(--bg);
+    color: var(--tx);
+    border-bottom: var(--bw) solid var(--tx);
+    transition: transform 0.35s var(--snap);
+  }
+
+  nav.hide {
+    transform: translateY(-110%);
+  }
+
+  .logo {
+    display: block;
+    width: 150px;
+    height: 42px;
+    rotate: -2deg;
+    transition: rotate 0.2s var(--pop);
+  }
+
+  .home:hover .logo {
+    rotate: 2deg;
+  }
+
+  .links {
+    display: flex;
+    gap: clamp(0px, 3vw - 30px, 6px);
+    margin-left: auto;
+  }
+
+  .links a {
+    text-decoration: none;
+    padding: 4px 7px;
+    border: var(--bw) solid transparent;
+  }
+
+  .links a:hover {
+    background: var(--c2);
+    color: var(--ctx);
+    border-color: var(--tx);
+  }
+
+  .cta {
+    white-space: nowrap;
+    padding-inline: clamp(18px, 5vw - 33px, 28px);
+  }
+
+  .ab {
+    display: flex;
+    border: var(--bw) solid var(--tx);
+  }
+
+  .ab button {
+    font: 900 14px var(--d);
+    padding: 6px 12px;
+    background: none;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .ab button.on {
+    background: var(--c2);
+    color: var(--ctx);
+  }
+
+  /* hover had no feedback in legacy; a hard bar under the letter, in the side's accent */
+  .ab button:not(.on):hover {
+    box-shadow: inset 0 -4px 0 var(--c2);
+  }
+
+  /* 44px tall (legacy 40px) so the burger meets the touch-target minimum; the bars stay
+     centred: inner height 38px, bars 4px tall at 11px and 23px, crossing at 19px */
+  .burger {
+    display: none;
+    width: 46px;
+    height: 44px;
+    border: var(--bw) solid var(--tx);
+    background: var(--sf);
+    position: relative;
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .burger i {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    background: var(--tx);
+    transition: transform 0.2s var(--pop);
+  }
+
+  .burger i:nth-child(1) {
+    top: 11px;
+  }
+
+  .burger i:nth-child(2) {
+    top: 23px;
+  }
+
+  .burger[aria-expanded='true'] i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .burger[aria-expanded='true'] i:nth-child(2) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (width < 1024px) {
+    .links,
+    .ab,
+    .cta {
+      display: none;
+    }
+
+    .burger {
+      display: block;
+    }
+  }
+</style>

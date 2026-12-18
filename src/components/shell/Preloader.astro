@@ -1,5 +1,66 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Preloader: the split screen, closed. Side A on the left, Side B on the right, and a
+// saffron card counting 000–100 while the tape goes in (preloader.ts opens it).
+// Source: archive/legacy/index.html 26, style.css 47–51.
+// Hidden without JS (global.css) and for reduced motion (below), because only the script
+// can ever open it.
+import Reel from '../ui/Reel.astro';
+import { PRELOADER } from '../../data/shell';
+import { padCounter } from '../../lib/format';
 ---
 
-<div id="pre" role="status"></div>
+<div id="pre" role="status">
+  <div class="pa"></div>
+  <div class="pb"></div>
+  <div class="pc">
+    <!-- the live region announces the status line once, not every counter tick -->
+    <div class="n" id="pn" aria-hidden="true">
+      {padCounter(0)}
+    </div>
+    <!-- prettier-ignore -->
+    <p class="mono"><Reel />{PRELOADER.status}<Reel /></p>
+  </div>
+</div>
+
+<style>
+  #pre {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pa {
+    background: var(--a-bg);
+  }
+
+  .pb {
+    background: var(--b-sand);
+  }
+
+  .pc {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--b-saffron);
+    color: var(--b-charcoal);
+    border: 4px solid var(--b-charcoal);
+    box-shadow: 10px 10px 0 var(--b-charcoal);
+    padding: 18px 26px;
+    text-align: center;
+  }
+
+  .n {
+    font: 900 88px/0.9 var(--d);
+    font-stretch: 125%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pre {
+      display: none;
+    }
+  }
+</style>

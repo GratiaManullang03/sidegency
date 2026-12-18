@@ -1,5 +1,53 @@
 ---
-// TODO(T2.1): port from archive/legacy/index.html
+// Full-screen menu behind the burger (below xl). Closed until nav.ts adds `.open`; it sits
+// under the nav so the burger stays on top to close it again.
+// Source: archive/legacy/index.html 34, style.css 63–64.
+import { NAV_LINKS } from '../../data/nav';
 ---
 
-<div id="menu" class="A"></div>
+<div id="menu" class="A">
+  {NAV_LINKS.map((link) => (
+    <a href={link.href}>{link.label}</a>
+  ))}
+</div>
+
+<style>
+  /* top padding clears the fixed nav, so on a short landscape phone the first link is
+     never drawn under it */
+  #menu {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: calc(72px + env(safe-area-inset-top)) 8vw 16px;
+    background: var(--a-bg);
+    color: var(--a-text);
+    overflow: hidden;
+  }
+
+  #menu.open {
+    display: flex;
+  }
+
+  a {
+    font: 900 min(11vw, 10svh) / 1 var(--d);
+    font-stretch: 112%;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: -0.04em;
+  }
+
+  a:nth-child(even) {
+    color: var(--a-accent);
+  }
+
+  /* a narrow desktop window can hover too; saffron keeps contrast on navy at this size */
+  @media (hover: hover) {
+    a:hover {
+      color: var(--b-saffron);
+    }
+  }
+</style>
