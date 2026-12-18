@@ -1,9 +1,531 @@
 ---
-// TODO(T2.2): port from archive/legacy/index.html
+// One screen, two sides, a seam you can drag. Source: archive/legacy/index.html 37–66,
+// style.css 65–100, 224, 235–237. Behaviour lives in src/scripts/sections/hero.ts.
+import Box from '../ui/Box.astro';
+import Button from '../ui/Button.astro';
+import Stamp from '../ui/Stamp.astro';
+import Sticker from '../ui/Sticker.astro';
+import Tag from '../ui/Tag.astro';
+import { HERO } from '../../data/hero';
+import type { RichText } from '../../data/types';
+import { SEAM_MAX_PCT, SEAM_MIN_PCT, seamValueText } from '../../lib/seam';
+
+/** Where the seam rests without JS and where hero.ts returns it to. */
+const SEAM_REST_PCT = 50;
+
+const { layers, terminal, receipt, seam, ctas } = HERO;
+// widened to RichText so every segment exposes the optional `emphasis`
+const sub: RichText = HERO.sub;
+const termLines: readonly RichText[] = terminal.lines;
+const lastLine = termLines.length - 1;
+const stickerStyle = (position: Record<string, string>) =>
+  Object.entries(position)
+    .map(([side, value]) => `${side}:${value}`)
+    .join(';');
 ---
 
 <section id="hero" aria-labelledby="h1">
   <h1 id="h1" class="sr">
-    Build it. Sell it.
+    {HERO.heading}
   </h1>
+  <p class="sr">{HERO.summary}</p>
+
+  <!-- Layer A (navy) is full width -->
+  <div class="hz hA A spot" aria-hidden="true">
+    <p class="hx-eye mono">
+      {layers.A.eyebrow.map((part) =>
+        part.kind === 'tag' ? (
+          <Tag>
+            {part.icon ? `${part.text} ` : part.text}
+            {part.icon && <i>{part.icon}</i>}
+          </Tag>
+        ) : (
+          <span class="mono-x">{part.text}</span>
+        ),
+      )}
+    </p>
+    <div class="hx-word kt">
+      {layers.A.word.map((line) => (
+        <span class="ln">{line}</span>
+      ))}
+    </div>
+    <Box class="term">
+      <div class="bar mono">
+        <i></i>
+        <i></i>
+        <i></i> {terminal.title}
+      </div>
+      <div class="code">
+        {termLines.map((line, i) => (
+          <span class="cl">
+            {line.map((seg) => (seg.emphasis === 'strong' ? <b>{seg.text}</b> : seg.text))}
+            {i === lastLine && (
+              <>
+                {' '}
+                <span class="cur2" />
+              </>
+            )}
+          </span>
+        ))}
+      </div>
+    </Box>
+    <p class="hx-sub">
+      {sub.map((seg) => (seg.emphasis === 'strong' ? <b>{seg.text}</b> : seg.text))}
+    </p>
+  </div>
+
+  <!-- Layer B (sand) sits on top, clipped from the seam (--x) to the right edge -->
+  <div class="hz hB B spot" aria-hidden="true">
+    <p class="hx-eye mono">
+      {layers.B.eyebrow.map((part) =>
+        part.kind === 'tag' ? <Tag>{part.text}</Tag> : <span class="mono-x">{part.text}</span>,
+      )}
+    </p>
+    <div class="hx-word kt">
+      {layers.B.word.map((line) => (
+        <span class="ln">{line}</span>
+      ))}
+    </div>
+    <Box class="rcpt">
+      <div class="bar mono">{receipt.title}</div>
+      <ul>
+        {receipt.lines.map((line) => (
+          <li>
+            <span>{line.label}</span>
+            <span>{line.value}</span>
+          </li>
+        ))}
+        <li class="t">
+          <span>{receipt.total.label}</span>
+          <span>{receipt.total.value}</span>
+        </li>
+      </ul>
+      <Stamp>{receipt.stamp}</Stamp>
+    </Box>
+    <p class="hx-sub">
+      {sub.map((seg) => (seg.emphasis === 'strong' ? <b>{seg.text}</b> : seg.text))}
+    </p>
+  </div>
+
+  <div class="seam" id="seam">
+    <button
+      class="knob mono"
+      id="knob"
+      type="button"
+      role="slider"
+      aria-label={seam.label}
+      aria-valuemin={SEAM_MIN_PCT}
+      aria-valuemax={SEAM_MAX_PCT}
+      aria-valuenow={SEAM_REST_PCT}
+      aria-valuetext={seamValueText(SEAM_REST_PCT)}
+    >
+      <span>
+        <b>{seam.mark}</b>
+        {seam.hint}
+      </span>
+    </button>
+  </div>
+
+  <p class="hx-sub2" aria-hidden="true">
+    {sub.map((seg) => (seg.emphasis === 'strong' ? <b>{seg.text}</b> : seg.text))}
+  </p>
+  <div class="hx-cta">
+    <a class="tlink" href={ctas.tracklist.href}>
+      {ctas.tracklist.label}
+    </a>
+    <Button href={ctas.start.href}>{ctas.start.label}</Button>
+  </div>
+
+  {HERO.stickers.map((s, i) => (
+    <Sticker
+      text={s.text}
+      variant={s.variant}
+      depth={s.depth}
+      class={`w${i + 1}`}
+      style={stickerStyle(s.position)}
+    />
+  ))}
+  <p class="hint mono" aria-hidden="true">
+    {HERO.hint}
+  </p>
 </section>
+
+<style>
+  #hero {
+    --x: 50%;
+    --hs: clamp(64px, min(12.6vw, 23vh), 236px);
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    padding: 0;
+    background: var(--a-bg);
+  }
+
+  .hz {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    color: var(--tx);
+    overflow: hidden;
+  }
+
+  /* flat ground with print texture that fades into the tapes; the only light is the cursor
+     spotlight */
+  .hA {
+    background-image:
+      linear-gradient(transparent 72%, var(--a-bg)),
+      linear-gradient(color-mix(in srgb, var(--a-text) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--a-text) 5%, transparent) 1px, transparent 1px);
+    background-size:
+      auto,
+      56px 56px,
+      56px 56px;
+  }
+
+  .hB {
+    clip-path: inset(0 0 0 var(--x));
+    z-index: 2;
+    background-image:
+      linear-gradient(transparent 72%, var(--b-sand)),
+      radial-gradient(
+        color-mix(in srgb, var(--b-charcoal) 16%, transparent) 1.4px,
+        transparent 1.6px
+      );
+    background-size:
+      auto,
+      16px 16px;
+  }
+
+  .hx-eye {
+    position: absolute;
+    top: 100px;
+    left: 4vw;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .hB .hx-eye {
+    left: auto;
+    right: 4vw;
+  }
+
+  .hx-eye :global(.tag) i {
+    font-style: normal;
+    display: inline-block;
+  }
+
+  .hx-word {
+    position: absolute;
+    top: calc(100px + 5vh);
+    left: 3.4vw;
+    font: 900 var(--hs) / 0.84 var(--d);
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+  }
+
+  .hB .hx-word {
+    left: auto;
+    right: 3.4vw;
+    text-align: right;
+  }
+
+  .hx-word .ln ~ .ln {
+    color: var(--big);
+  }
+
+  .hx-sub {
+    position: absolute;
+    left: 4vw;
+    bottom: 8vh;
+    max-width: min(40vw, 600px);
+    font: 600 clamp(18px, 1.55vw, 24px) / 1.3 var(--s);
+  }
+
+  /* the mock windows sit under the giant word: a terminal for A, a sales receipt for B */
+  #hero :global(.term),
+  #hero :global(.rcpt) {
+    position: absolute;
+    top: max(44vh, calc(110px + var(--hs) * 1.75));
+    --o: 10px;
+  }
+
+  #hero :global(.term) {
+    left: 25vw;
+    width: min(23vw, 360px);
+    --sh: var(--a-primary);
+  }
+
+  #hero :global(.rcpt) {
+    right: 25vw;
+    width: min(23vw, 340px);
+    --sh: var(--b-terracotta);
+  }
+
+  .code {
+    font: 400 13px/1.75 var(--m);
+    padding: 12px 14px;
+    color: var(--tx);
+  }
+
+  .cl {
+    display: block;
+  }
+
+  .code b {
+    color: var(--a-accent);
+    font-weight: 700;
+  }
+
+  .cur2 {
+    display: inline-block;
+    width: 9px;
+    height: 17px;
+    background: var(--a-accent);
+    vertical-align: -3px;
+    animation: rec 1s steps(2) infinite;
+  }
+
+  @keyframes rec {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 8px 14px 14px;
+    font: 400 13px/1.4 var(--m);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 2px dashed var(--tx);
+  }
+
+  li.t {
+    border: 0;
+    font-weight: 700;
+    font-size: 16px;
+    padding-top: 12px;
+  }
+
+  /* stamped once by the intro, not on the loop the other mocks use */
+  #hero :global(.rcpt .stamp) {
+    right: 16px;
+    bottom: -22px;
+    animation: none;
+  }
+
+  .seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 0;
+    z-index: 5;
+  }
+
+  .seam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -7px;
+    /* 14px of saffron plus the borders, matching .tx-seam in the tapes below (the legacy reset
+       left pseudo-elements content-box; Tailwind's preflight does not) */
+    box-sizing: content-box;
+    width: 14px;
+    background: var(--b-saffron);
+    border-inline: var(--bw) solid var(--b-charcoal);
+  }
+
+  .knob {
+    all: unset;
+    box-sizing: border-box;
+    position: absolute;
+    top: 56%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    width: 72px;
+    height: 72px;
+    background: var(--b-saffron);
+    border: 4px solid var(--b-charcoal);
+    box-shadow: 6px 6px 0 var(--b-charcoal);
+    display: grid;
+    place-items: center;
+    font: 700 13px/1 var(--m);
+    color: var(--b-charcoal);
+    cursor: ew-resize;
+    touch-action: none;
+    text-align: center;
+    transition:
+      box-shadow 0.12s var(--pop),
+      transform 0.12s var(--pop);
+  }
+
+  .knob:active,
+  .knob.drag {
+    transform: translate(calc(-50% + 4px), calc(-50% + 4px));
+    box-shadow: 2px 2px 0 var(--b-charcoal);
+  }
+
+  .knob b {
+    display: block;
+    font: 900 22px/1 var(--d);
+    font-stretch: 125%;
+  }
+
+  .knob:focus-visible {
+    outline: 4px solid var(--a-accent);
+    outline-offset: 4px;
+  }
+
+  .hx-cta {
+    position: absolute;
+    right: 4vw;
+    bottom: 8vh;
+    z-index: 6;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hx-sub2 {
+    display: none;
+  }
+
+  /* the hero button is Side B saffron whichever side the seam shows behind it */
+  .hx-cta :global(.btn) {
+    --cta: var(--b-saffron);
+    --ctx: var(--b-charcoal);
+    --tx: var(--b-charcoal);
+    --bs: var(--b-terracotta);
+    font-size: 18px;
+    padding: 20px 32px;
+  }
+
+  .tlink {
+    font: 700 13px var(--m);
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--b-sand);
+    color: var(--b-charcoal);
+    border: var(--bw) solid var(--b-charcoal);
+    /* 12px block padding keeps the link a 44px touch target on touch laptops and tablets */
+    padding: 12px;
+    transition: background-color 0.1s;
+  }
+
+  .tlink:hover {
+    background: var(--a-accent);
+    color: var(--a-bg);
+  }
+
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 2.4vh;
+    transform: translateX(-50%);
+    z-index: 6;
+    background: var(--a-bg);
+    color: var(--a-text);
+    border: var(--bw) solid var(--a-text);
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  /* compact screens: no mocks, one shared subline card, the knob moves up out of the word */
+  @media (width < 1024px) {
+    #hero {
+      --hs: min(12.4vw, 16vh);
+    }
+
+    #hero :global(.term),
+    #hero :global(.rcpt) {
+      display: none;
+    }
+
+    .hx-eye {
+      top: 84px;
+    }
+
+    .hx-eye .mono-x {
+      display: none;
+    }
+
+    .hx-word {
+      top: 150px;
+    }
+
+    .hz .hx-sub {
+      display: none;
+    }
+
+    .hx-sub2 {
+      display: block;
+      position: absolute;
+      left: 4vw;
+      right: 4vw;
+      bottom: calc(8vh + 92px);
+      z-index: 6;
+      background: var(--a-bg);
+      color: var(--a-text);
+      border: var(--bw) solid var(--a-text);
+      box-shadow: 6px 6px 0 var(--a-accent);
+      padding: 12px 14px;
+      font: 600 16px/1.35 var(--s);
+    }
+
+    .hx-cta {
+      left: 4vw;
+      right: auto;
+      bottom: 8vh;
+      flex-wrap: wrap;
+    }
+
+    .tlink {
+      display: none;
+    }
+
+    .knob {
+      top: 38%;
+      width: 62px;
+      height: 62px;
+    }
+
+    .hint {
+      display: none;
+    }
+
+    /* !important: the desktop position is an inline style from the data. Percent of the hero,
+       not vh: in landscape the hero keeps its 640px floor and vh would drop the stickers onto
+       the giant word and the subline card */
+    #hero :global(.stk-w.w2) {
+      right: 4vw !important;
+      left: auto !important;
+      top: auto !important;
+      bottom: 38% !important;
+    }
+
+    #hero :global(.stk-w.w1) {
+      top: 54% !important;
+      left: 6vw !important;
+    }
+
+    #hero :global(.stk-w.w3) {
+      display: none;
+    }
+  }
+
+  /* narrow phones: the two stickers are wider than half the screen, so lift the first one
+     into the gap under the knob instead of stacking it onto the second */
+  @media (width < 480px) {
+    #hero :global(.stk-w.w1) {
+      top: 46% !important;
+    }
+  }
+</style>

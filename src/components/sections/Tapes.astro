@@ -1,10 +1,138 @@
 ---
-// TODO(T2.2): port tape strips from archive/legacy/index.html
+// Crossing tape strips: two under the hero (`start`), one before the footer (`end`).
+// Source: archive/legacy/index.html 67 and 137, style.css 101–107, 223, 263–273.
+import { TAPES } from '../../data/tapes';
+
 interface Props {
   variant: 'start' | 'end';
 }
 
 const { variant } = Astro.props;
+const isStart = variant === 'start';
+const strips = TAPES[variant];
+const copies = Array.from({ length: TAPES.repeat });
 ---
 
-<div class:list={['tapes', { 'tapes-end': variant === 'end' }, 'spot']} aria-hidden="true"></div>
+<div class:list={['tapes', { 'tapes-end': !isStart }, 'spot']} aria-hidden="true">
+  <i class="tx-sand B spot"></i>
+  {isStart && <i class="tx-seam" />}
+  {strips.map((text, i) => (
+    <div class:list={['tape', `t${i + 1}`]}>
+      <div class="mq">
+        {copies.map(() => (
+          <span>{text}</span>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  /* no edge lines: the tapes run past the strip and lie over the neighbouring sections, only
+     the sides are clipped */
+  .tapes {
+    position: relative;
+    z-index: 3;
+    height: 170px;
+    background: var(--a-bg);
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  /* before .tapes-end so the end strip keeps its own height on small screens */
+  @media (width < 900px) {
+    .tapes {
+      height: 140px;
+    }
+  }
+
+  .tape {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    border-block: var(--bw) solid var(--b-charcoal);
+    overflow: hidden;
+  }
+
+  .tape.t1 {
+    top: 34px;
+    rotate: -3deg;
+    background: var(--a-accent);
+    color: var(--a-bg);
+    border-color: var(--a-text);
+  }
+
+  .tape.t2 {
+    top: 78px;
+    rotate: 2.5deg;
+    background: var(--b-saffron);
+    color: var(--b-charcoal);
+  }
+
+  .mq {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    font: 900 24px/54px var(--d);
+    font-stretch: 125%;
+    text-transform: uppercase;
+  }
+
+  .mq span {
+    padding-right: 1.4em;
+  }
+
+  /* end of the page: one tape strip bookends the one under the hero */
+  .tapes-end {
+    height: 110px;
+  }
+
+  .tapes-end .t1 {
+    top: 26px;
+    rotate: 2deg;
+  }
+
+  /* The light side (and the hero seam) run on behind the ribbons and stop on the top ribbon's
+     centre line, so the dark/light change is always hidden under tape. --yl/--yr: that line's
+     height at the left/right edge of the sand block (tape centre y + offset from the strip
+     centre * tan(tape angle)). --x/--xn come from the hero seam (hero.ts). */
+  .tx-sand {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: var(--x, 50%);
+    clip-path: polygon(0 0, 100% 0, 100% var(--yr), 0 var(--yl));
+  }
+
+  .tx-seam {
+    position: absolute;
+    top: 0;
+    left: var(--x, 50%);
+    box-sizing: content-box;
+    width: 14px;
+    margin-left: -7px;
+    height: var(--yl);
+    background: var(--b-saffron);
+    border-inline: var(--bw) solid var(--b-charcoal);
+  }
+
+  .tapes:not(.tapes-end) {
+    --yl: calc(108px + (var(--xn, 50) - 50) * 0.04366vw);
+    --yr: calc(108px + 2.183vw);
+  }
+
+  .tapes-end .tx-sand {
+    --yl: 56px;
+    --yr: calc(56px + 1.746vw);
+    border-left: var(--bw) solid var(--b-charcoal);
+  }
+
+  @media (width < 900px) {
+    .tapes-end .tx-sand {
+      left: 0;
+      border-left: 0;
+      --yl: calc(56px - 1.746vw);
+    }
+  }
+</style>
