@@ -73,7 +73,8 @@ const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 14vh 5vw 10vh;
+    /* 96px floor: on landscape phones 14vh is ~52px and the fixed nav covered the eyebrow */
+    padding: max(14vh, 96px) 5vw 10vh;
   }
 
   .err-b {
@@ -134,7 +135,9 @@ const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
   }
 
   .err-label b {
-    font: 900 clamp(34px, 4vw, 54px) / 0.85 var(--d);
+    /* 26px floor + nowrap keeps "SIDE C" on one line at 320px (legacy broke it in two) */
+    font: 900 clamp(26px, 4vw, 54px) / 0.85 var(--d);
+    white-space: nowrap;
     font-stretch: 125%;
     text-transform: uppercase;
     letter-spacing: -0.04em;
