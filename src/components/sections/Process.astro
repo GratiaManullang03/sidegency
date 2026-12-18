@@ -1,5 +1,142 @@
 ---
-// TODO(T2.4): port from archive/legacy/index.html
+// Four steps on a teal band. On desktop process.ts pins the section and scrolls the track
+// sideways; below 900px or with reduced motion it stacks vertically (`.mob` on body).
+// Ported from archive/legacy/index.html 100-105 and style.css 177-184.
+import Box from '../ui/Box.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { PROCESS } from '../../data/process';
+import { padCounter } from '../../lib/format';
 ---
 
-<section id="proc" class="B spot"></section>
+<section id="proc" class="B spot">
+  <div class="ph">
+    <SectionHeading {...PROCESS.heading} size="clamp(40px,7vw,104px)" />
+  </div>
+  <div class="trk" id="trk">
+    <svg class="tl" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        id="tp"
+        d="M0 15 L1000 15"
+        stroke-width="8"
+        stroke-dasharray="1000"
+        fill="none"
+        vector-effect="non-scaling-stroke"
+      ></path>
+    </svg>
+    {PROCESS.steps.map((step) => (
+      <Box as="article" class="st">
+        <div class="n" data-n={step.n}>
+          {padCounter(step.n, 2)}
+        </div>
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </Box>
+    ))}
+  </div>
+</section>
+
+<style>
+  #proc {
+    padding: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--b-teal);
+    color: var(--b-sand);
+  }
+
+  /* SectionHeading is a child component; its tag and count sit on teal, not sand */
+  .ph :global(.tag),
+  .ph :global(.cnum) {
+    border-color: var(--b-sand);
+  }
+
+  .ph {
+    padding: 0 5vw 4vh;
+  }
+
+  .trk {
+    display: flex;
+    gap: 4vw;
+    padding: 0 5vw;
+    width: max-content;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Box is a child component, so its root needs :global() to be reached from here */
+  .trk > :global(.st) {
+    width: min(78vw, 380px);
+    padding: 26px;
+    min-height: 300px;
+    color: var(--b-charcoal);
+    --sh: var(--b-saffron);
+  }
+
+  .trk > :global(.st:nth-child(odd)) {
+    rotate: -2deg;
+  }
+
+  .trk > :global(.st:nth-child(even)) {
+    rotate: 1.5deg;
+    margin-top: 40px;
+    --sh: var(--b-terracotta);
+  }
+
+  .n {
+    font: 900 100px/0.8 var(--d);
+    font-stretch: 125%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    font-size: 36px;
+    margin: 12px 0;
+  }
+
+  /* the tape line behind the cards; drawn by process.ts as the track scrolls */
+  .tl {
+    position: absolute;
+    left: 5vw;
+    top: 50%;
+    height: 30px;
+    width: calc(100% - 10vw);
+    z-index: -1;
+    overflow: visible;
+  }
+
+  /* always saffron: the line belongs to the teal band, not to the side's role colours */
+  #tp {
+    stroke: var(--b-saffron);
+  }
+
+  /* Compact layout: set by process.ts below 900px or with reduced motion. Without JS the
+     track can never scroll sideways, so it stacks too and every step stays readable. */
+  :global(.mob) #proc,
+  :global(.no-js) #proc {
+    height: auto;
+    padding: 12vh 5vw;
+  }
+
+  :global(.mob) .trk,
+  :global(.no-js) .trk {
+    flex-direction: column;
+    width: auto;
+    padding: 0;
+    gap: max(4vw, 32px);
+  }
+
+  :global(.mob) .trk > :global(.st),
+  :global(.no-js) .trk > :global(.st) {
+    width: 100%;
+    rotate: 0deg;
+    margin-top: 0;
+  }
+
+  :global(.mob) .tl,
+  :global(.no-js) .tl {
+    display: none;
+  }
+</style>
