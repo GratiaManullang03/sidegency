@@ -235,7 +235,14 @@ function stretchLettersNearCursor(
 
 function makeStickersDraggable({ gsap, Draggable }: MotionContext, hero: HTMLElement): void {
   const shadow = (px: number) => `${px}px ${px}px 0 ${PALETTE.bCharcoal}`;
+  // Draggable measures the page when it is created, so build each one the first time a pointer
+  // reaches its sticker instead of during boot. pointerover always fires before pointerdown, for
+  // mouse and touch alike, so the very first drag still works.
   for (const sticker of $$('.stk', hero)) {
+    sticker.addEventListener('pointerover', () => createStickerDrag(sticker), { once: true });
+  }
+
+  function createStickerDrag(sticker: HTMLElement): void {
     Draggable.create(sticker, {
       type: 'x,y',
       bounds: hero,
@@ -260,24 +267,33 @@ function makeStickersDraggable({ gsap, Draggable }: MotionContext, hero: HTMLEle
 
 // scroll out: the two halves split apart vertically and the stickers float off
 function splitOnScroll({ gsap }: MotionContext, hero: HTMLElement): void {
-  const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: M.scrub };
+  // Every piece shares one scroll range, so one scrubbed timeline drives them all. Its trigger
+  // measures on the next tick, together with the rest of the page, not during hero boot.
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: hero,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: M.scrub,
+      invalidateOnRefresh: true,
+    },
+  });
   // move the contents, not the layers, so the textured ground never opens a gap
   const split = (layer: string, sign: number) =>
-    gsap.to($$(`${layer} > *`, hero), {
-      y: () => sign * innerHeight * SCROLL_SPLIT_VH,
-      ease: 'none',
-      scrollTrigger: { ...st, invalidateOnRefresh: true },
-    });
+    tl.to(
+      $$(`${layer} > *`, hero),
+      { y: () => sign * innerHeight * SCROLL_SPLIT_VH, ease: 'none' },
+      0,
+    );
   split('.hA', -1);
   split('.hB', 1);
   for (const wrap of $$('.stk-w', hero)) {
     const depth = Number(wrap.dataset.depth);
-    gsap.to(wrap, {
-      y: -STICKER_RISE_PX * INT * depth,
-      rotate: depth * STICKER_TILT_DEG,
-      ease: 'none',
-      scrollTrigger: st,
-    });
+    tl.to(
+      wrap,
+      { y: -STICKER_RISE_PX * INT * depth, rotate: depth * STICKER_TILT_DEG, ease: 'none' },
+      0,
+    );
   }
 }
 

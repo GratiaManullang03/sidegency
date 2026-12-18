@@ -39,6 +39,31 @@ export function once(trigger: gsap.DOMTarget, start = 'top 82%'): ScrollTrigger.
   return { trigger, start, once: true };
 }
 
+/**
+ * A timeline that owns the ScrollTrigger. A trigger attached to a plain tween measures the page as
+ * soon as it is created, right after the tween wrote its start state, so every preset forced its
+ * own layout during boot. A timeline's trigger measures on the next tick, after all start states
+ * are written: one layout for the whole page instead of one per heading or card group.
+ */
+function onceTimeline(trigger: gsap.DOMTarget, start?: string): gsap.core.Timeline {
+  return gsap.timeline({ scrollTrigger: once(trigger, start) });
+}
+
+/**
+ * A staggered fromTo renders its start state target by target, each read right after the previous
+ * write. One `set` reads every target first and then writes them all; the stagger then starts from
+ * that state without rendering it again.
+ */
+function staggerFromTo(
+  tl: gsap.core.Timeline,
+  targets: gsap.TweenTarget,
+  from: gsap.TweenVars,
+  to: gsap.TweenVars,
+): void {
+  gsap.set(targets, from);
+  tl.fromTo(targets, from, { ...to, immediateRender: false });
+}
+
 /** DROP: cards fall in tilted and their hard shadow lands with them. */
 export function drop(
   targets: gsap.DOMTarget,
@@ -46,7 +71,8 @@ export function drop(
   vars: gsap.TweenVars = {},
 ): void {
   if (isReducedMotion()) return;
-  gsap.fromTo(
+  staggerFromTo(
+    onceTimeline(trigger ?? targets),
     targets,
     {
       y: -DROP_FALL_PX * INT,
@@ -63,7 +89,6 @@ export function drop(
       ease: M.drop,
       stagger: DROP_STAGGER_S,
       ...vars,
-      scrollTrigger: once(trigger ?? targets),
       onComplete() {
         // hand the shadow and transform back to CSS so hover/press states work again
         for (const el of gsap.utils.toArray<HTMLElement>(targets)) {
@@ -78,12 +103,11 @@ export function drop(
 /** CUT: a stepped left-to-right wipe, like a tape counter. */
 export function cut(targets: gsap.DOMTarget, trigger?: gsap.DOMTarget): void {
   if (isReducedMotion()) return;
-  gsap.from(targets, {
+  onceTimeline(trigger ?? targets).from(targets, {
     clipPath: 'inset(0 100% 0 0)',
     ease: M.cut(CUT_STEPS),
     duration: CUT_S,
     stagger: CUT_STAGGER_S,
-    scrollTrigger: once(trigger ?? targets),
   });
 }
 
@@ -94,7 +118,8 @@ export function cut(targets: gsap.DOMTarget, trigger?: gsap.DOMTarget): void {
 export function kin(el: HTMLElement, trigger?: gsap.DOMTarget, start = 'top 85%'): HTMLElement[] {
   const chars = splitText(el, 'char');
   if (isReducedMotion()) return chars;
-  gsap.fromTo(
+  staggerFromTo(
+    onceTimeline(trigger ?? el, start),
     chars,
     { yPercent: KIN_RISE_PCT, '--w': KIN_WIDTH_FROM },
     {
@@ -103,7 +128,6 @@ export function kin(el: HTMLElement, trigger?: gsap.DOMTarget, start = 'top 85%'
       duration: KIN_S,
       ease: M.snap,
       stagger: KIN_STAGGER_S,
-      scrollTrigger: once(trigger ?? el, start),
     },
   );
   return chars;
