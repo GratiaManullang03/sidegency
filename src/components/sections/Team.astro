@@ -1,5 +1,152 @@
 ---
-// TODO(T2.5): port from archive/legacy/index.html
+// The two sides: one panel per side; the chosen one widens (.big2, set by team.ts).
+// Ported from archive/legacy/index.html 113–116 and style.css 190–196.
+// Legacy has no tag/label line here, so the heading is rendered directly instead of through
+// SectionHeading; the .ln mask is still in the markup for headings.ts.
+import Tag from '../ui/Tag.astro';
+import { TEAM } from '../../data/team';
 ---
 
-<section id="team" class="B spot"></section>
+<section id="team" class="B spot">
+  <h2 class="h2x kt">
+    <span class="ln">{TEAM.heading.title}</span>
+  </h2>
+  <div class="tm">
+    {TEAM.members.map((member) => (
+      <article
+        class:list={['tp2', member.side, 'spot']}
+        tabindex="0"
+        aria-labelledby={`team-${member.side}`}
+      >
+        <p class="mono">
+          <Tag>{member.tag}</Tag> {member.role}
+        </p>
+        <div class="ava" aria-hidden="true" />
+        <h3 class="nm2" id={`team-${member.side}`}>
+          {member.name}
+        </h3>
+        <p>{member.bio}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  #team {
+    padding-inline: 0;
+  }
+
+  #team .h2x {
+    padding: 0 5vw 6vh;
+  }
+
+  .tm {
+    display: flex;
+    flex-direction: column;
+    min-height: 70vh;
+    border-block: var(--bw) solid var(--tx);
+  }
+
+  .tp2 {
+    flex: 1;
+    padding: 4vw;
+    transition: flex-grow 0.35s var(--snap);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    background: var(--bg);
+    color: var(--tx);
+  }
+
+  /* the panel clips its own content, so the ring is drawn inside the edge */
+  .tp2:focus-visible {
+    outline-offset: -7px;
+  }
+
+  .tp2.B {
+    border-top: var(--bw) solid var(--tx);
+  }
+
+  .tp2.big2 {
+    flex-grow: 1.8;
+  }
+
+  /* on touch a tap already sets .big2; a sticky :hover would leave a second panel wide */
+  @media (hover: hover) {
+    .tp2:hover {
+      flex-grow: 1.8;
+    }
+  }
+
+  .tp2 h3 {
+    font-size: clamp(44px, 7vw, 120px);
+    margin: 16px 0;
+  }
+
+  .tp2 p {
+    max-width: 26em;
+  }
+
+  /* avatar placeholder: head and shoulders drawn from two circles */
+  .ava {
+    width: 150px;
+    height: 150px;
+    margin-top: 18px;
+    border-radius: 50%;
+    border: 4px solid var(--tx);
+    background: var(--c2);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--c1);
+  }
+
+  /* the legacy reset left pseudo-elements content-box: the 4px border sits outside the size */
+  .ava::before,
+  .ava::after {
+    box-sizing: content-box;
+  }
+
+  .ava::before {
+    content: '';
+    position: absolute;
+    left: 46px;
+    top: 30px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 4px solid var(--tx);
+  }
+
+  .ava::after {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 92px;
+    width: 104px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--c1);
+    border: 4px solid var(--tx);
+  }
+
+  .tp2.B .ava {
+    box-shadow: 8px 8px 0 var(--c3);
+  }
+
+  .tp2.B .ava::after {
+    background: var(--c3);
+  }
+
+  @media (width >= 900px) {
+    .tm {
+      flex-direction: row;
+    }
+
+    .tp2.B {
+      border-top: 0;
+      border-left: var(--bw) solid var(--tx);
+    }
+  }
+</style>

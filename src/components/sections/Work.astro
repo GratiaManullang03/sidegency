@@ -1,5 +1,139 @@
 ---
-// TODO(T2.5): port from archive/legacy/index.html
+// Selected work: three case-study posters pinned to a dotted wall.
+// Ported from archive/legacy/index.html 107–111 and style.css 185–189, 241 (#work), 259.
+import Box from '../ui/Box.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { WORK } from '../../data/work';
 ---
 
-<section id="work" class="B spot"></section>
+<section id="work" class="B spot">
+  <SectionHeading {...WORK.heading} />
+  <div class="wall">
+    {WORK.cases.map((item) => (
+      <Box as="article" lift class="pos">
+        <div>
+          <p class="mono">{item.label}</p>
+          <h3>{item.client}</h3>
+        </div>
+        <div class="art">
+          <b>{item.art}</b>
+        </div>
+        <div>
+          <p>{item.summary}</p>
+          <div class="met">{item.metric}</div>
+        </div>
+      </Box>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* printed-dot texture shared with #bt and #mix (each section owns its copy) */
+  #work {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--b-charcoal) 13%, transparent) 1.3px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+
+  .wall {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4vw;
+    margin-top: 8vh;
+    align-items: start;
+  }
+
+  /* posters hang slightly crooked (`rotate`) and lift on hover (`translate`); the pointer tilt
+     from work.ts arrives as two unitless degree variables in `transform`, so none of the three
+     overwrite each other */
+  .pos {
+    transform: perspective(900px) rotateX(calc(var(--tilt-x, 0) * 1deg))
+      rotateY(calc(var(--tilt-y, 0) * 1deg));
+    padding: 20px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pos:nth-child(1) {
+    rotate: -2deg;
+  }
+
+  .pos:nth-child(2) {
+    rotate: 1.5deg;
+    --sh: var(--c3);
+  }
+
+  .pos:nth-child(3) {
+    rotate: -1deg;
+    --sh: var(--c2);
+  }
+
+  .pos h3 {
+    font-size: 42px;
+  }
+
+  .art {
+    height: 150px;
+    border: var(--bw) solid var(--tx);
+    background: var(--c1);
+    position: relative;
+    margin: 14px 0;
+    overflow: hidden;
+  }
+
+  .art b {
+    position: absolute;
+    font: 900 50px var(--d);
+    font-stretch: 125%;
+    color: var(--on1);
+    left: 10px;
+    bottom: 4px;
+    transition: transform 0.2s var(--pop);
+  }
+
+  /* hover only where a pointer hovers: on touch, :hover sticks after a tap (as in .lift) */
+  @media (hover: hover) {
+    .pos:hover .art b {
+      transform: translate(6px, -6px) rotate(-4deg);
+    }
+  }
+
+  .pos:nth-child(2) .art {
+    background: var(--c3);
+  }
+
+  .pos:nth-child(2) .art b {
+    color: var(--b-sand);
+  }
+
+  .pos:nth-child(3) .art {
+    background: var(--c2);
+  }
+
+  .pos:nth-child(3) .art b {
+    color: var(--ctx);
+  }
+
+  .met {
+    font: 900 34px var(--d);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (width >= 900px) {
+    .wall {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pos:nth-child(2) {
+      margin-top: 8vh;
+    }
+
+    .pos:nth-child(3) {
+      margin-top: 3vh;
+    }
+  }
+</style>
