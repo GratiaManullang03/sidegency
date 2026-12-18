@@ -62,9 +62,11 @@ import { FAQ } from '../../data/faq';
     cursor: pointer;
   }
 
+  /* inside the card: the button fills it edge to edge, so a ring outside would sit on the
+     card's own ink border and teal shadow and read as no change at all */
   .fi button:focus-visible {
     outline: 4px solid var(--fc);
-    outline-offset: 3px;
+    outline-offset: -10px;
   }
 
   /* plus that turns into a minus: the vertical bar rotates flat */
