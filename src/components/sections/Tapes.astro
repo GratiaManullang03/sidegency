@@ -1,0 +1,10 @@
+---
+// TODO(T2.2): port tape strips from archive/legacy/index.html
+interface Props {
+  variant: 'start' | 'end';
+}
+
+const { variant } = Astro.props;
+---
+
+<div class:list={['tapes', { 'tapes-end': variant === 'end' }, 'spot']} aria-hidden="true"></div>

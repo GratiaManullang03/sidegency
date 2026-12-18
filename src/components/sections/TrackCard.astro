@@ -1,0 +1,15 @@
+---
+// TODO(T2.3): port .tk card (spine, number, copy, mock slot) from archive/legacy/index.html
+import type { TrackId } from '../../data/tracks';
+
+interface Props {
+  id: TrackId;
+  shadow?: string;
+}
+
+const { id, shadow } = Astro.props;
+---
+
+<article class="tk box" data-track={id} style={shadow ? `--sh:${shadow}` : undefined}>
+  <slot />
+</article>

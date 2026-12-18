@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ScrollProgress from '../components/shell/ScrollProgress.astro';
+import Cursor from '../components/shell/Cursor.astro';
+import TapeCounter from '../components/shell/TapeCounter.astro';
+import LogoSymbol from '../components/svg/LogoSymbol.astro';
+import Preloader from '../components/shell/Preloader.astro';
+import Nav from '../components/shell/Nav.astro';
+import MobileMenu from '../components/shell/MobileMenu.astro';
+import Hero from '../components/sections/Hero.astro';
+import Tapes from '../components/sections/Tapes.astro';
+import Manifesto from '../components/sections/Manifesto.astro';
+import TracksA from '../components/sections/TracksA.astro';
+import Flip from '../components/sections/Flip.astro';
+import TracksB from '../components/sections/TracksB.astro';
+import Mixtapes from '../components/sections/Mixtapes.astro';
+import Process from '../components/sections/Process.astro';
+import Work from '../components/sections/Work.astro';
+import Team from '../components/sections/Team.astro';
+import Faq from '../components/sections/Faq.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/shell/Footer.astro';
+import { SITE } from '../data/site';
+---
+
+<Base title={SITE.title} description={SITE.description} bodyClass="A">
+  <LogoSymbol />
+  <ScrollProgress />
+  <Cursor />
+  <TapeCounter />
+  <Preloader />
+  <Nav />
+  <MobileMenu />
+  <main>
+    <Hero />
+    <Tapes variant="start" />
+    <Manifesto />
+    <TracksA />
+    <Flip />
+    <TracksB />
+    <Mixtapes />
+    <Process />
+    <Work />
+    <Team />
+    <Faq />
+    <Contact />
+  </main>
+  <Tapes variant="end" />
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

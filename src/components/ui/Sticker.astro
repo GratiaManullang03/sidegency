@@ -1,0 +1,16 @@
+---
+// TODO(T1.1): finalise markup and styles
+interface Props {
+  text: string;
+  variant: 's1' | 's2' | 's3';
+  depth: number;
+  style?: string;
+  class?: string;
+}
+
+const { text, variant, depth, style, class: className } = Astro.props;
+---
+
+<span class:list={['stk-w', className]} data-depth={depth} style={style}>
+  <span class:list={['stk', variant]}>{text}</span>
+</span>

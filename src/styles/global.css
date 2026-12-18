@@ -1,0 +1,4 @@
+/* Owner: T1.1. Tailwind, reset, base, utilitas bersama, fallback no-js. */
+@import 'tailwindcss';
+@import './tokens.css';
+@import './components.css';

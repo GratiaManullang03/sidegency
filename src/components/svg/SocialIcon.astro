@@ -1,0 +1,10 @@
+---
+// TODO(T1.1): port social icon paths from archive/legacy/index.html lines 140-142
+interface Props {
+  name: 'instagram' | 'linkedin' | 'github';
+}
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" data-icon={name} aria-hidden="true"></svg>
