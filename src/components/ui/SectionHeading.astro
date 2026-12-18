@@ -17,9 +17,13 @@ const { tag, label, count, title, id, size } = Astro.props;
 ---
 
 <p class="mono sh">
-  <Tag>{tag}</Tag>
-  {label}
-  {count && <span class="cnum">{count}</span>}
+  <Tag>{tag}</Tag> {label}
+  {count && (
+    <>
+      {' '}
+      <span class="cnum">{count}</span>
+    </>
+  )}
 </p>
 <h2 class="h2x kt" id={id} style={size ? `font-size:${size}` : undefined}>
   <span class="ln">{title}</span>

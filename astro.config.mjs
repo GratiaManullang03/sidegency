@@ -1,9 +1,11 @@
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { SITE } from './src/data/site.ts';
 
 export default defineConfig({
-  site: 'https://sidegency.example', // PLACEHOLDER: domain produksi (CODE_PRINCIPLES §21)
+  // PLACEHOLDER: domain produksi lives in SITE.url (CODE_PRINCIPLES §21)
+  site: SITE.url,
   output: 'static',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   vite: { plugins: [tailwindcss()] },

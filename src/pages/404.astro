@@ -105,25 +105,6 @@ const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
     margin-top: 5vh;
   }
 
-  /* Same text link as the hero's "see the tracklist" (Hero.astro owns that copy); see the
-     CONTRACT-REQUEST to move .tlink into components.css */
-  .tlink {
-    display: inline-block;
-    font: 700 13px var(--m);
-    text-transform: uppercase;
-    text-decoration: none;
-    background: var(--b-sand);
-    color: var(--b-charcoal);
-    border: var(--bw) solid var(--b-charcoal);
-    padding: 10px 12px;
-    transition: background-color 0.1s;
-  }
-
-  .tlink:hover {
-    background: var(--a-accent);
-    color: var(--a-bg);
-  }
-
   /* the cassette: a J-card with a window and two reels that spin on nothing */
   .err-tape {
     width: min(calc(100% - 24px), 460px);

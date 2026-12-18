@@ -1,5 +1,5 @@
 /* Owner: T1.1. Shared styles used across sections: .box, .lift, .btn, .tag, .stk, .reel,
-   .stamp, .sh, .bar. Imported into the `components` layer by global.css.
+   .stamp, .sh, .bar, .tlink. Imported into the `components` layer by global.css.
    Ported from archive/legacy/style.css lines 33–41, 52–53, 81–82, 96–99, 116, 132–133, 260. */
 
 /* --o is the hard shadow offset. Every card uses it, so hover/press feel the same everywhere.
@@ -222,4 +222,25 @@
   height: 11px;
   border: 2px solid var(--ctx);
   border-radius: 50%;
+}
+
+/* text link next to a .btn ("See the tracklist", 404 "Tell us what broke").
+   12px padding keeps it a 44px touch target. */
+.tlink {
+  display: inline-block;
+  font: 700 13px var(--m);
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--b-sand);
+  color: var(--b-charcoal);
+  border: var(--bw) solid var(--b-charcoal);
+  padding: 12px;
+  transition: background-color 0.1s;
+}
+
+@media (hover: hover) {
+  .tlink:hover {
+    background: var(--a-accent);
+    color: var(--a-bg);
+  }
 }
