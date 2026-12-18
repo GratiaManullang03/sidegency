@@ -1,5 +1,6 @@
 ---
-// TODO(T1.1): finalise markup and styles
+// The site's one call-to-action shape (.btn in components.css). A link when it navigates,
+// a <button> when it acts (CODE_PRINCIPLES §10).
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'type' | 'href'> {
@@ -16,7 +17,7 @@ const { href, type = 'button', class: className, ...rest } = Astro.props;
     <slot />
   </a>
 ) : (
-  <button class:list={['btn', className]} type={type}>
+  <button class:list={['btn', className]} type={type} {...rest}>
     <slot />
   </button>
 )}

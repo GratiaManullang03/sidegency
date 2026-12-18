@@ -1,20 +1,20 @@
 ---
-// TODO(T1.1): finalise markup and styles
-interface Props {
+// Card with an ink outline and a hard offset shadow (.box in components.css).
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'form'>, 'style'> {
   as?: 'div' | 'article' | 'form';
+  /** Colour of the offset shadow, e.g. 'var(--c3)'. Defaults to --c1. */
   shadow?: string;
+  /** Lifts on hover and presses on click; only for cards that respond to the pointer. */
   lift?: boolean;
-  class?: string;
-  [attr: string]: unknown;
+  style?: string;
 }
 
-const { as: Tag = 'div', shadow, lift = false, class: className, ...rest } = Astro.props;
+const { as: Tag = 'div', shadow, lift = false, class: className, style, ...rest } = Astro.props;
+const inlineStyle = [shadow && `--sh:${shadow}`, style].filter(Boolean).join(';') || undefined;
 ---
 
-<Tag
-  class:list={['box', { lift }, className]}
-  style={shadow ? `--sh:${shadow}` : undefined}
-  {...rest}
->
+<Tag class:list={['box', { lift }, className]} style={inlineStyle} {...rest}>
   <slot />
 </Tag>
