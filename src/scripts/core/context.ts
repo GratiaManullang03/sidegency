@@ -27,6 +27,8 @@ export function createMotionContext(): MotionContext {
   gsap.defaults({ duration: M.dur, ease: M.snap });
 
   const reduced = isReducedMotion();
+  // `.nm` lets CSS show final states (e.g. manifesto highlights) that motion would otherwise reveal
+  document.documentElement.classList.toggle('nm', reduced);
   const lenis = new Lenis({ lerp: reduced ? 1 : LENIS_LERP, smoothWheel: !reduced });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
