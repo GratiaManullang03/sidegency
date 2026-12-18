@@ -1,4 +1,7 @@
-// TODO(T1.3): NAV_LINKS, FOOTER_LINKS, NOT_FOUND_LINKS
+// Section IDs and every link set that points at them. Source: archive/legacy/index.html 29-34,
+// 139 (footer) and 404.html 24-26.
+import { SITE } from './site';
+
 export const SECTION_IDS = [
   'hero',
   'man',
@@ -20,5 +23,56 @@ export interface NavLink {
   href: `#${SectionId}`;
 }
 
-export const NAV_LINKS: readonly NavLink[] = [];
-export const FOOTER_LINKS: readonly NavLink[] = [];
+/** Link from another page (404) back into a homepage section. */
+export interface PageLink {
+  label: string;
+  href: `/#${SectionId}`;
+}
+
+/** Top nav and mobile menu, in legacy order. */
+export const NAV_LINKS = [
+  { label: 'Services', href: '#tA' },
+  { label: 'Mixtapes', href: '#mix' },
+  { label: 'Process', href: '#proc' },
+  { label: 'Work', href: '#work' },
+  { label: 'Team', href: '#team' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
+] as const satisfies readonly NavLink[];
+
+export const FOOTER_LINKS = [
+  { label: 'Services', href: '#tA' },
+  { label: 'Mixtapes', href: '#mix' },
+  { label: 'Work', href: '#work' },
+  { label: 'Contact', href: '#contact' },
+] as const satisfies readonly NavLink[];
+
+/** Compact nav on the 404 page. */
+export const NOT_FOUND_LINKS = [
+  { label: 'Services', href: '/#tA' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Contact', href: '/#contact' },
+] as const satisfies readonly PageLink[];
+
+/** "Start a project" button in the nav; the 404 nav prefixes the href with `/`. */
+export const NAV_CTA = { label: 'Start a project', href: '#contact' } as const satisfies NavLink;
+
+export const NAV = {
+  /** aria-label of the logo link. */
+  homeLabel: `${SITE.name} home`,
+  sideSwitch: {
+    groupLabel: 'Jump to side',
+    sides: [
+      { id: 'goA', label: 'A', href: '#hero' },
+      { id: 'goB', label: 'B', href: '#bt' },
+    ],
+  },
+  burgerLabel: 'Open menu',
+} as const satisfies {
+  homeLabel: string;
+  sideSwitch: {
+    groupLabel: string;
+    sides: readonly { id: 'goA' | 'goB'; label: string; href: NavLink['href'] }[];
+  };
+  burgerLabel: string;
+};
