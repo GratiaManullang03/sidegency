@@ -1,5 +1,153 @@
 ---
-// TODO(T2.4): port from archive/legacy/index.html
+// Two bundles. Every card lists all five tracks; hovering, focusing or tapping a card lights
+// up the ones it includes (mixtapes.ts reads `data-t`) and spins its reels.
+// Ported from archive/legacy/index.html 96-98 and style.css 169-176, 261-262.
+import Box from '../ui/Box.astro';
+import Reel from '../ui/Reel.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { MIXTAPES } from '../../data/mixtapes';
+import { TRACKS } from '../../data/tracks';
 ---
 
-<section id="mix" class="B spot"></section>
+<section id="mix" class="B spot">
+  <SectionHeading {...MIXTAPES.heading} />
+  <div class="mxg">
+    {MIXTAPES.items.map((mix) => (
+      <Box
+        as="article"
+        class="mxc"
+        lift
+        shadow={`var(--${mix.accent})`}
+        data-t={mix.tracks.join(' ')}
+        tabindex="0"
+      >
+        <p class="mono">{mix.label}</p>
+        <h3>{mix.title}</h3>
+        <ul>
+          {TRACKS.map((t) => (
+            <li data-t={t.id}>
+              <b>{t.id}</b> {t.shortTitle}
+            </li>
+          ))}
+        </ul>
+        <div class="rl mono">
+          <span>{mix.formula}</span>
+          <span>
+            <Reel />
+            <Reel />
+          </span>
+        </div>
+      </Box>
+    ))}
+  </div>
+</section>
+
+<style>
+  #mix {
+    padding-bottom: 16vh;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--b-charcoal) 13%, transparent) 1.3px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+
+  .mxg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    margin-top: 6vh;
+  }
+
+  /* Box is a child component, so its root needs :global() to be reached from here */
+  .mxg > :global(.mxc) {
+    padding: 28px;
+    min-height: 360px;
+  }
+
+  .mxg > :global(.mxc:nth-child(1)) {
+    rotate: -1deg;
+  }
+
+  .mxg > :global(.mxc:nth-child(2)) {
+    rotate: 1.2deg;
+    margin-top: 6vh;
+  }
+
+  h3 {
+    font-size: clamp(28px, 3.6vw, 52px);
+    margin: 8px 0 14px;
+  }
+
+  ul {
+    list-style: none;
+    border: var(--bw) solid var(--tx);
+    background: var(--bg);
+  }
+
+  li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: var(--bw) solid var(--tx);
+    transition:
+      transform 0.2s var(--pop),
+      opacity 0.2s;
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+
+  li b {
+    font-family: var(--m);
+  }
+
+  /* `.on` / `.off` are toggled by mixtapes.ts */
+  li:global(.on) {
+    background: var(--c2);
+    color: var(--ctx);
+    font-weight: 700;
+  }
+
+  li:global(.off) {
+    opacity: 0.5;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .mxg > :global(.mxc:hover) li:global(.on) {
+    transform: translateX(6px);
+  }
+
+  .rl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+  }
+
+  /* reels rest until the card is active (Reel is a child component) */
+  .rl :global(.reel) {
+    border-color: var(--tx);
+    background: repeating-conic-gradient(var(--tx) 0 20deg, transparent 20deg 90deg);
+    animation-play-state: paused;
+  }
+
+  .mxg > :global(.mxc:hover) .rl :global(.reel),
+  .mxg > :global(.mxc:focus-within) .rl :global(.reel) {
+    animation-play-state: running;
+  }
+
+  /* stacked cards keep room for their 8px hard shadow */
+  @media (width < 900px) {
+    .mxg {
+      grid-template-columns: 1fr;
+      gap: max(5vw, 32px);
+    }
+
+    .mxg > :global(.mxc:nth-child(2)) {
+      margin-top: 0;
+    }
+  }
+</style>
