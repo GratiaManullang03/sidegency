@@ -15,6 +15,8 @@ const WIDTHS = [640, 960, 1364];
 const artwork = Object.fromEntries(
   await Promise.all(
     Object.entries(ARTWORK).map(async ([name, src]) => {
+      // `astro dev` makes every picture again on every visit, and an AVIF takes seconds
+      if (import.meta.env.DEV) return [name, [src.src, src.src]] as const;
       const avif = await getImage({ src, format: 'avif', quality: 62 });
       return [name, [avif.src, src.src]] as const;
     }),

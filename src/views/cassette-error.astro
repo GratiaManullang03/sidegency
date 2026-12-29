@@ -13,7 +13,7 @@ import { errorCodeOf, ERROR_LABELS, ERRORS, errorTitle } from '../data/errors';
 import { SITE } from '../data/site';
 import { stylePath } from '../data/styles';
 
-const code = errorCodeOf(Astro.url.pathname);
+const code = errorCodeOf(Astro.routePattern);
 const { text, lead, action, tape } = ERRORS[code];
 const home = stylePath('cassette');
 // an empty href loads the current address again

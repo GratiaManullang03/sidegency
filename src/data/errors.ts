@@ -54,14 +54,12 @@ export const ERRORS = {
   },
 } as const satisfies Record<ErrorCode, CassetteError>;
 
-/** The code an error page file is for, read from its own path (`/404`, `/medieval/404/`). */
-export function errorCodeOf(pathname: string): ErrorCode {
-  const code = ERROR_CODES.find((c) =>
-    pathname
-      .replace(/\.html$/, '')
-      .split('/')
-      .includes(c),
-  );
-  if (!code) throw new Error(`No error page for ${pathname}`);
+/**
+ * The code an error page is for, read from its route (`/404`, `/medieval/404`). Not from the address:
+ * `astro dev` shows the 404 page at the address that was not found.
+ */
+export function errorCodeOf(route: string): ErrorCode {
+  const code = ERROR_CODES.find((c) => route.split('/').includes(c));
+  if (!code) throw new Error(`No error page for ${route}`);
   return code;
 }

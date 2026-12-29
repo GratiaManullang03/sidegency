@@ -62,6 +62,7 @@ Cara kerja halaman medieval:
 - Scene baru dimuat saat section-nya kurang lebih dua setengah layar lagi (`core/scene-queue.ts`), dan
   3D baru mulai setelah halaman selesai dimuat. Jangan muat gambar atau shader di awal tanpa alasan.
 - Gambar scene didaftarkan di `data/medieval/artwork.ts`; build membuat AVIF-nya, WebP jadi cadangan.
+  `pnpm dev` memakai WebP langsung, karena dev server mengompres ulang gambar di setiap kunjungan.
 - Semua objek WebGL dibuat lewat `engine` (`program`, `grid`, `mesh`, `texture`, `load`) supaya bisa
   dibuat ulang kalau browser mengambil context-nya. `MIN_QUALITY` di `gl/scene.ts` jangan diturunkan:
   di bawah itu dinding batu dekat gerbang jadi buram.

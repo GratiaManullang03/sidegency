@@ -31,7 +31,7 @@ const ROOMS: Record<ErrorCode, Room> = {
   '503': { picture: harbour, light: [60, 30] },
 };
 
-const code = errorCodeOf(Astro.url.pathname);
+const code = errorCodeOf(Astro.routePattern);
 const { title, lead } = MEDIEVAL_ERRORS[code];
 const { action } = ERRORS[code];
 const { picture, light, isMirrored = false } = ROOMS[code];
