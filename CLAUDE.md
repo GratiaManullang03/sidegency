@@ -1,14 +1,60 @@
 # SideGency: instruksi project
 
-Situs statis Astro 7 (landing page + company profile), tema kaset neo-brutalist: Side A membangun,
-Side B menjual. Hasil _faithful port_ dari `archive/legacy/`.
+Situs statis Astro 7 (landing page + company profile) dengan **dua gaya**: kaset neo-brutalist
+(Side A membangun, Side B menjual; _faithful port_ dari `archive/legacy/`) dan medieval (lihat
+"Dua gaya"). Bagian lain file ini berlaku untuk gaya kaset kecuali disebut lain.
 
 **Baca dulu [`docs/CODE_PRINCIPLES.md`](docs/CODE_PRINCIPLES.md)** (standar lengkap). File ini hanya memuat
 keputusan, pengecualian, dan hal yang mudah terlewat. Urutan prioritas: `CLAUDE.md` >
 `CODE_PRINCIPLES.md` > konvensi resmi Astro/GSAP/Lenis/Tailwind. [`docs/PLAN.md`](docs/PLAN.md) adalah
 catatan historis migrasi (sudah selesai), bukan aturan aktif.
 
+## Dua gaya
+
+Diminta pemilik (2026-12-29): gaya kaset tetap ada, gaya medieval ditambahkan, dan pengunjung bisa
+berpindah di keduanya. Ini mengalahkan larangan theme switcher dan kunci neo-brutalist di
+`docs/CODE_PRINCIPLES.md`.
+
+- **Satu halaman per gaya**, bukan satu halaman yang berganti kulit: isi, layout, dan script-nya
+  berbeda. Tombol ganti gaya adalah link biasa (header dan footer), jadi jalan tanpa JS.
+- `src/data/styles.ts` adalah satu-satunya sumber: `DEFAULT_STYLE` menentukan gaya di `/`, gaya lain
+  otomatis di `/<id>/`. Route di-inject `astro.config.mjs`, maka halamannya ada di `src/views/`,
+  bukan `src/pages/`. Link ke gaya lain selalu lewat `stylePath()`. 404 memakai gaya kaset.
+- Gaya kaset tidak boleh meng-import apa pun dari `medieval/`, dan sebaliknya. Yang dipakai bersama:
+  `data/site.ts`, `data/styles.ts`, `lib/`, `scripts/core/`, `Seo.astro`, `StyleIcon.astro`,
+  `styles/tokens.css`.
+
+Pengecualian dari `docs/CODE_PRINCIPLES.md`, **hanya untuk gaya medieval**:
+
+| Aturan                                 | Di gaya medieval                                                                                                                                                                                                        |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sepuluh warna saja (§6.1)              | Lima warna Side B + turunan langit malam, tinta, kertas, dan benang. Hex hanya di `styles/medieval/tokens.css` (`--m-*`) dan `MEDIEVAL_THREADS` (`lib/palette.ts`); shader menerima warna lewat uniform atau konstanta. |
+| Gaya neo-brutalist, tanpa gradient     | Seni ukir bergaya grafir; gradient dipakai untuk keterbacaan teks di atas gambar; segel surat bulat.                                                                                                                    |
+| Font Archivo dan Space Mono            | Jacquard 24 (judul) dan Schibsted Grotesk (teks), self-host di `src/assets/fonts/`.                                                                                                                                     |
+| Konten bahasa Inggris saja             | Inggris dan Indonesia (`data/medieval/copy.ts`). HTML dirender Inggris; `core/language.ts` menukar teks `data-i`. Dua bahasa wajib punya key yang sama (dijaga tipe).                                                   |
+| `<style>` scoped di komponen (§5.3)    | Satu file per section di `styles/medieval/`, karena banyak elemen dibuat atau diubah script dan status `.anim` ada di `<html>`.                                                                                         |
+| Script inline satu baris (§5.2)        | Script inline juga memasang class `anim`, supaya layout tidak melompat setelah render pertama.                                                                                                                          |
+| JS <= 100 KB                           | Terlampaui: engine WebGL2 dan semua scene, di atas GSAP + Lenis.                                                                                                                                                        |
+| Preset motion dan easing (`M`, `drop`) | Gerakan 3D mengikuti scroll dengan easing sendiri. Tetap: satu animasi kuat per section, tidak lebih (keputusan pemilik: terlalu ramai terlihat murahan).                                                               |
+
+Cara kerja halaman medieval:
+
+- **Dua versi:** CSS polos adalah halaman diam (reduced motion, tanpa JS, tanpa WebGL2); `html.anim`
+  adalah versi bergerak. Aturan versi bergerak selalu berawalan `.anim`.
+- Satu engine WebGL2 tersembunyi menggambar semua scene, lalu hasilnya disalin ke canvas 2D tiap
+  section. Jangan membuat context WebGL kedua. Shader ada di `gl/shaders/*.glsl`.
+- Pantangan pemilik: kastel tetap diam dan pengunjung yang berjalan; tidak ada layar putih polos di
+  pintu; cakar sayap naga tidak boleh terdistorsi; awan tidak terpotong; naga tidak keluar dari
+  lukisan; tidak ada naga di surat; tidak ada kembang api atau matahari di footer.
+- Email, WhatsApp, dan akun sosial yang masih placeholder **disembunyikan** (`lib/channels.ts`);
+  mengisi `data/site.ts` langsung memunculkan tombolnya. Selama kosong, surat hanya bisa disalin.
+  Form ini tidak memakai `PUBLIC_FORM_ENDPOINT`.
+- Skill `hallmark`, `unslop`, dan `security-audit` (§6.3) tidak dijalankan untuk gaya ini: tidak
+  tersedia di lingkungan yang membuatnya.
+
 ## Brand terkunci (tidak bisa ditawar)
+
+Berlaku untuk gaya kaset dan 404.
 
 - **Sepuluh warna saja**, tidak boleh diubah/ditambah. Side A: `#0B1020` `#151B33` `#5B5FFF`
   `#00E5C3` `#F2F4FF`. Side B: `#0F3D3E` `#F2A900` `#D9593D` `#F6EBDD` `#1F2326`. Literal hex hanya di
@@ -26,7 +72,7 @@ catatan historis migrasi (sudah selesai), bukan aturan aktif.
 
 ## Arsitektur script
 
-- Satu entry per halaman: `src/scripts/main.ts` (index), `src/scripts/not-found.ts` (404, tanpa
+- Satu entry per halaman: `src/scripts/main.ts` (kaset), `src/scripts/medieval/main.ts` (medieval), `src/scripts/not-found.ts` (404, tanpa
   GSAP/Lenis, hanya cursor + spotlight). `Base.astro` tidak meng-import script perilaku.
 - `main.ts`: `createMotionContext()` → `initNav` → `wireAnchors` → `initHero` → `init*()` lain
   **berurutan sesuai urutan section** (pin ScrollTrigger harus dibuat dari atas ke bawah) →
@@ -101,7 +147,7 @@ E2E_PORT=4321 pnpm test:e2e
 # bandingkan visual: pnpm dev (4321) vs pnpm legacy (4322) di matriks §8.1
 ```
 
-- `pnpm format:check` juga memeriksa `.md` (kecuali `PLAN.md` dan `CODE_PRINCIPLES.md`).
+- `pnpm format:check` juga memeriksa `.md` (kecuali dua dokumen di `docs/`).
 - Di luar CI, Playwright memakai ulang server yang sudah hidup di `E2E_PORT`; matikan server
   basi dulu agar tidak menguji build lama.
 - Pekerjaan UI: cek seluruh matriks §8.1 (320×640 sampai 2560×1440, termasuk 667×375), tanpa
@@ -142,4 +188,4 @@ E2E_PORT=4321 pnpm test:e2e
 
 - E2E hanya Chromium; perilaku sentuh nyata (iOS Safari, Android Chrome) diuji manual.
 - `pnpm legacy` butuh internet (legacy memuat font Google dan GSAP/Lenis dari CDN).
-- `set:html` hanya dipakai untuk JSON-LD dari konstanta sendiri (`Base.astro`).
+- `set:html` hanya dipakai untuk JSON-LD dari konstanta sendiri (`Seo.astro`).
