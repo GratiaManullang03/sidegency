@@ -145,9 +145,9 @@ tools/og-image.ts    generates public/og.png
 
 ## Contributing
 
-Read [`CODE_PRINCIPLES.md`](CODE_PRINCIPLES.md) (the coding standard) and
+Read [`docs/CODE_PRINCIPLES.md`](docs/CODE_PRINCIPLES.md) (the coding standard) and
 [`CLAUDE.md`](CLAUDE.md) (project decisions and rules for agents) first. Both are in Indonesian;
-code, comments and site copy are in English. [`PLAN.md`](PLAN.md) records how the migration from
+code, comments and site copy are in English. [`docs/PLAN.md`](docs/PLAN.md) records how the migration from
 the legacy site was split up and built.
 
 Key rules: the ten-colour palette and the neo-brutalist style are locked, all copy lives in

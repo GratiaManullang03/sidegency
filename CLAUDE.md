@@ -3,9 +3,9 @@
 Situs statis Astro 7 (landing page + company profile), tema kaset neo-brutalist: Side A membangun,
 Side B menjual. Hasil _faithful port_ dari `archive/legacy/`.
 
-**Baca dulu [`CODE_PRINCIPLES.md`](CODE_PRINCIPLES.md)** (standar lengkap). File ini hanya memuat
+**Baca dulu [`docs/CODE_PRINCIPLES.md`](docs/CODE_PRINCIPLES.md)** (standar lengkap). File ini hanya memuat
 keputusan, pengecualian, dan hal yang mudah terlewat. Urutan prioritas: `CLAUDE.md` >
-`CODE_PRINCIPLES.md` > konvensi resmi Astro/GSAP/Lenis/Tailwind. [`PLAN.md`](PLAN.md) adalah
+`CODE_PRINCIPLES.md` > konvensi resmi Astro/GSAP/Lenis/Tailwind. [`docs/PLAN.md`](docs/PLAN.md) adalah
 catatan historis migrasi (sudah selesai), bukan aturan aktif.
 
 ## Brand terkunci (tidak bisa ditawar)
