@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CASSETTE } from './paths';
 
 /** Outline or box-shadow drawn on the focused element: what makes focus visible here. */
 const focusMark = (page: Page) =>
@@ -14,7 +15,7 @@ test.describe('keyboard on desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('Tab reaches the form and every stop shows focus', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     const MAX_PRESSES = 120;
     let presses = 0;
     while (presses < MAX_PRESSES) {
@@ -33,7 +34,7 @@ test.describe('keyboard on desktop', () => {
   });
 
   test('the seam knob answers arrows, Home and End', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     const knob = page.locator('#knob');
     await knob.focus();
     const start = Number(await knob.getAttribute('aria-valuenow'));
@@ -56,7 +57,7 @@ test.describe('keyboard on desktop', () => {
   });
 
   test('FAQ opens from the keyboard', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     const question = page.locator('#faq .fi button').first();
     await question.focus();
     await page.keyboard.press('Enter');
@@ -66,7 +67,7 @@ test.describe('keyboard on desktop', () => {
   });
 
   test('empty submit shows four errors tied to their fields', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     await page.locator('#f button[type="submit"]').click();
     for (const id of ['fn', 'fe', 'fp', 'fm']) {
       const control = page.locator(`#${id}`);
@@ -79,7 +80,7 @@ test.describe('keyboard on desktop', () => {
   });
 
   test('one h1 and no skipped heading levels', async ({ page }) => {
-    for (const path of ['/', '/404']) {
+    for (const path of [CASSETTE, '/404']) {
       await page.goto(path);
       const levels = await page
         .locator('h1, h2, h3, h4, h5, h6')
@@ -100,7 +101,7 @@ test.describe('mobile menu', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('Escape closes the menu and returns focus to the burger', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     const burger = page.locator('#bg');
     await burger.focus();
     await page.keyboard.press('Enter');
@@ -121,7 +122,7 @@ test.describe('mobile menu', () => {
   });
 
   test('a menu link closes the menu and lands on its section', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     await page.locator('#bg').click();
     await page.locator('#menu a[href="#faq"]').click();
     await expect(page.locator('#menu')).toBeHidden();
@@ -131,7 +132,7 @@ test.describe('mobile menu', () => {
 
 test.describe('reduced motion', () => {
   test('no preloader, no running animation', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     await expect(page.locator('html')).toHaveClass(/\bnm\b/);
     await expect(page.locator('#pre')).toBeHidden();
     // poll: reduced motion keeps 0.01ms transitions, and a busy runner can catch one mid-frame
@@ -156,7 +157,7 @@ test.describe('with motion', () => {
   test.use({ reducedMotion: 'no-preference' });
 
   test('the preloader plays and hands the page back', async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
     await expect(page.locator('html')).not.toHaveClass(/\bnm\b/);
     await expect(page.locator('#pre')).toBeHidden({ timeout: 10_000 });
     await expect(page.locator('#hero .hx-cta .btn')).toBeVisible();
