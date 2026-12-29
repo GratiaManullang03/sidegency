@@ -14,8 +14,8 @@ const CARD_STEPS = 5;
 const COUNT_S = 0.4;
 const COUNT_DIGITS = 2;
 
-const PINNED = `${MQ.desktop} and (prefers-reduced-motion: no-preference)`;
-const COMPACT = `${MQ.compact}, ${MQ.reducedMotion}`;
+const PINNED = `${MQ.pinnable} and (prefers-reduced-motion: no-preference)`;
+const COMPACT = `${MQ.unpinnable}, ${MQ.reducedMotion}`;
 
 /** Process: pinned horizontal track on desktop, a plain vertical stack elsewhere. */
 export function initProcess(ctx: MotionContext): void {

@@ -28,6 +28,7 @@ interface ContactForm {
   failure: HTMLElement;
   result: HTMLElement;
   stamp: HTMLElement;
+  back: HTMLButtonElement;
   fields: Field[];
 }
 
@@ -40,6 +41,7 @@ function getForm(): ContactForm {
     failure: mustGet('#ferr'),
     result,
     stamp: mustGet('b', result),
+    back: mustGet<HTMLButtonElement>('button', result),
     fields: $$('.fld', form).map((wrap) => ({
       wrap,
       control: mustGet<FormControl>('input, select, textarea', wrap),
@@ -112,6 +114,8 @@ export function initContact(ctx: MotionContext): void {
   const showResult = (text: string) => {
     ui.stamp.textContent = text;
     ui.result.hidden = false;
+    // the form underneath is covered, so the keyboard must not reach it
+    ui.back.focus({ preventScroll: true });
     if (isReducedMotion) return;
     gsap.fromTo(
       ui.stamp,
@@ -120,6 +124,10 @@ export function initContact(ctx: MotionContext): void {
     );
   };
 
+  ui.back.addEventListener('click', () => {
+    ui.result.hidden = true;
+    ui.fields[0]?.control.focus({ preventScroll: true });
+  });
   ui.form.addEventListener('input', () => clearFixedErrors(ui));
   ui.form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -147,6 +155,8 @@ export function initContact(ctx: MotionContext): void {
       });
       // success only after a real send; the status code is never shown to the visitor
       if (!response.ok) throw new Error(`Form endpoint answered ${response.status}`);
+      // an empty form cannot be sent twice by accident
+      ui.form.reset();
       showResult(CONTACT.status.received);
     } catch (error) {
       if (import.meta.env.DEV) console.error('[contact]', error);

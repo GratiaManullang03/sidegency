@@ -22,8 +22,8 @@ export function initTracksA(ctx: MotionContext): void {
   playWhenVisible('.tk .mock');
 
   const mm = ctx.gsap.matchMedia();
-  mm.add(`${MQ.desktop} and (prefers-reduced-motion: no-preference)`, () => pinStack(ctx));
-  mm.add(MQ.compact, () => drop('#stA .tk', '#stA'));
+  mm.add(`${MQ.pinnable} and (prefers-reduced-motion: no-preference)`, () => pinStack(ctx));
+  mm.add(MQ.unpinnable, () => drop('#stA .tk', '#stA'));
 }
 
 function pinStack({ gsap }: MotionContext): () => void {

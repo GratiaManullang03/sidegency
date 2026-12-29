@@ -1,22 +1,23 @@
 ---
-// Fixed top nav. `home` is the full homepage nav (section links, A/B switch, CTA, burger;
-// wired by nav.ts). `page` is the compact nav for the error pages: it links back into the
-// homepage and has no script. Below xl the links collapse: into the burger menu on `home`,
-// and on `page` the page's own actions take over.
+// Fixed top nav. On the homepage: section links, A/B switch, CTA, burger (wired by nav.ts). On the
+// error pages: compact, links back into the homepage, no script. Below xl the links collapse: into
+// the burger menu on the homepage, and elsewhere the page's own actions take over.
 // Source: archive/legacy/index.html 28–33, 404.html 21–23, style.css 54–62, 221.
 import { Image } from 'astro:assets';
 import logo from '../../assets/logo/cream.png';
 import Button from '../ui/Button.astro';
 import StyleIcon from '../svg/StyleIcon.astro';
 import { NAV, NAV_CTA, NAV_LINKS, ERROR_LINKS } from '../../data/nav';
-import { stylePath, switchHereHref, switchHref, TO_MEDIEVAL } from '../../data/styles';
+import type { ErrorCode } from '../../data/errors';
+import { stylePath, switchErrorHref, switchHref, TO_MEDIEVAL } from '../../data/styles';
 
 interface Props {
-  variant?: 'home' | 'page';
+  /** Set on the error pages. */
+  errorCode?: ErrorCode;
 }
 
-const { variant = 'home' } = Astro.props;
-const isHome = variant === 'home';
+const { errorCode } = Astro.props;
+const isHome = !errorCode;
 const LOGO_WIDTH = 368;
 const links = isHome ? NAV_LINKS : ERROR_LINKS;
 ---
@@ -46,7 +47,7 @@ const links = isHome ? NAV_LINKS : ERROR_LINKS;
   )}
   <a
     class="style-switch mono"
-    href={isHome ? switchHref('medieval') : switchHereHref('medieval')}
+    href={errorCode ? switchErrorHref(errorCode, 'medieval') : switchHref('medieval')}
     aria-label={TO_MEDIEVAL.name}
   >
     <StyleIcon name="medieval" />

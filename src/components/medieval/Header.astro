@@ -1,24 +1,26 @@
 ---
 // Fixed header: logo, section links, language and the switch to the cassette style. Below lg the
-// links and the language move into a full-screen menu (sections/header.ts). `page` is the header of
-// the error pages: it links back into the landing page and has no menu.
+// links and the language move into a full-screen menu (sections/header.ts). On the error
+// pages it links back into the landing page and has no menu.
 import '../../styles/medieval/header.css';
 import { Image } from 'astro:assets';
 import logoCream from '../../assets/logo/cream.png';
 import logoGreen from '../../assets/logo/green.png';
+import type { ErrorCode } from '../../data/errors';
 import { COPY } from '../../data/medieval/copy';
 import { MEDIEVAL_NAV } from '../../data/medieval/nav';
 import { SITE } from '../../data/site';
-import { stylePath, switchHereHref, switchHref } from '../../data/styles';
+import { stylePath, switchErrorHref, switchHref } from '../../data/styles';
 import StyleIcon from '../svg/StyleIcon.astro';
 import Text from './Text.astro';
 
 interface Props {
-  variant?: 'home' | 'page';
+  /** Set on the error pages. */
+  errorCode?: ErrorCode;
 }
 
-const { variant = 'home' } = Astro.props;
-const isHome = variant === 'home';
+const { errorCode } = Astro.props;
+const isHome = !errorCode;
 const home = isHome ? '' : stylePath('medieval');
 const LOGO_WIDTH = 368;
 ---
@@ -43,7 +45,7 @@ const LOGO_WIDTH = 368;
   </nav>
   <a
     class="style-switch"
-    href={isHome ? switchHref('cassette') : switchHereHref('cassette')}
+    href={errorCode ? switchErrorHref(errorCode, 'cassette') : switchHref('cassette')}
     aria-label={COPY.en.toCassetteName}
     data-il="toCassetteName"
   >

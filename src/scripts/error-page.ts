@@ -2,6 +2,7 @@
    needs the full page). Source: archive/legacy/404.js. */
 import { MQ } from '../lib/breakpoints';
 import { mustGet } from './core/dom';
+import { keepAddress } from './core/style-link';
 import { CURSOR_OFFSET_PX, wireCursorStates } from './sections/cursor';
 import { wireSpotlight } from './sections/effects';
 
@@ -31,4 +32,5 @@ function initErrorPage(): void {
   if (!matchMedia(MQ.reducedMotion).matches) wireSpotlight();
 }
 
+keepAddress('medieval');
 initErrorPage();

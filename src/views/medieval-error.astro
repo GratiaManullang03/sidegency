@@ -39,7 +39,7 @@ const home = stylePath('medieval');
 ---
 
 <Medieval title={errorTitle(code)} page={code}>
-  <Header variant="page" />
+  <Header errorCode={code} />
   <main class="lost" data-tone="dark">
     <div class="hall" style={`--at-x:${light[0]}%;--at-y:${light[1]}%`} aria-hidden="true">
       <Image

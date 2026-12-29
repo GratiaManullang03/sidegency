@@ -1,6 +1,7 @@
 // Entry of the medieval error pages: the language, and a torch that follows the pointer or finger.
 // No GSAP, Lenis or WebGL: the landing page loads those.
 import { mustGet } from '../core/dom';
+import { keepAddress } from '../core/style-link';
 import { createLanguage, preferredLang } from './core/language';
 import { initLanguageSwitch } from './sections/language-switch';
 
@@ -31,3 +32,4 @@ const language = createLanguage();
 language.set(preferredLang());
 initLanguageSwitch({ language });
 initTorch();
+keepAddress('cassette');

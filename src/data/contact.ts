@@ -43,6 +43,8 @@ export const CONTACT = {
     received: 'Received',
     /** Shown after the mailto: link opens (no endpoint configured). */
     mailReady: 'Mail ready',
+    /** Button under both: uncovers the form again. */
+    back: 'Back to the form',
     /** `#ferr` text is `${before}${SITE.email}${after}`. */
     sendFailed: { before: "That didn't send. Email us at ", after: ' instead.' },
   },
@@ -60,7 +62,12 @@ export const CONTACT = {
   fields: Record<ContactFieldName, ContactFieldCopy>;
   projectTypes: readonly ProjectTypeOption[];
   submit: string;
-  status: { received: string; mailReady: string; sendFailed: { before: string; after: string } };
+  status: {
+    received: string;
+    mailReady: string;
+    back: string;
+    sendFailed: { before: string; after: string };
+  };
   mailto: {
     subjectPrefix: string;
     bodyLabels: Record<Exclude<ContactFieldName, 'message'>, string>;

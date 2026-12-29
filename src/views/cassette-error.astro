@@ -22,7 +22,7 @@ const href = action === 'home' ? home : '';
 
 <Base title={errorTitle(code)} description={SITE.description} page={code} bodyClass="A err-page">
   <Cursor />
-  <Nav variant="page" />
+  <Nav errorCode={code} />
   <main class="err">
     <section class="err-a A spot" aria-labelledby="eh">
       <p class="mono">

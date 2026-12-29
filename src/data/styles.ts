@@ -55,9 +55,12 @@ export function switchHref(id: StyleId, defaultStyle: StyleId = DEFAULT_STYLE): 
   return id === defaultStyle ? `/?${STYLE_PARAM}=${id}` : stylePath(id, defaultStyle);
 }
 
-/** Link that switches the style of the page the visitor is on, at the same address. */
-export function switchHereHref(id: StyleId): string {
-  return `?${STYLE_PARAM}=${id}`;
+/**
+ * Link that switches an error page to a style. Without JavaScript it opens the other file;
+ * keepAddress() in scripts/core/style-link.ts makes it stay at the address that failed.
+ */
+export function switchErrorHref(code: ErrorCode, id: StyleId): string {
+  return `${errorPath(code, id)}?${STYLE_PARAM}=${id}`;
 }
 
 /** Button in the cassette site that opens the medieval one. The other way: medieval/copy.ts. */
