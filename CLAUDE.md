@@ -24,7 +24,7 @@ berpindah di keduanya. Ini mengalahkan larangan theme switcher dan kunci neo-bru
   berisi `/`. Ditolak: SSR/middleware (terikat satu host), satu HTML berisi dua halaman (CSS dan id
   bentrok, unduhan dobel).
 - Route di-inject `astro.config.mjs`, maka halamannya ada di `src/views/`, bukan `src/pages/`. Tombol
-  ganti gaya memakai `switchHref()` di landing page dan `switchHereHref()` di halaman error; link lain
+  ganti gaya memakai `switchHref()` di landing page dan `switchErrorHref()` di halaman error; link lain
   memakai `stylePath()`.
 - **Halaman error** (403, 404, 500, 503) ada di kedua gaya dan mengikuti gaya pengunjung. Kode baru =
   tambah di `data/errors.ts` dan `data/medieval/errors.ts`, plus ruangannya di `medieval-error.astro`.
@@ -59,6 +59,12 @@ Cara kerja halaman medieval:
 - Email, WhatsApp, dan akun sosial yang masih placeholder **disembunyikan** (`lib/channels.ts`);
   mengisi `data/site.ts` langsung memunculkan tombolnya. Selama kosong, surat hanya bisa disalin.
   Form ini tidak memakai `PUBLIC_FORM_ENDPOINT`.
+- Scene baru dimuat saat section-nya kurang lebih dua setengah layar lagi (`core/scene-queue.ts`), dan
+  3D baru mulai setelah halaman selesai dimuat. Jangan muat gambar atau shader di awal tanpa alasan.
+- Gambar scene didaftarkan di `data/medieval/artwork.ts`; build membuat AVIF-nya, WebP jadi cadangan.
+- Semua objek WebGL dibuat lewat `engine` (`program`, `grid`, `mesh`, `texture`, `load`) supaya bisa
+  dibuat ulang kalau browser mengambil context-nya. `MIN_QUALITY` di `gl/scene.ts` jangan diturunkan:
+  di bawah itu dinding batu dekat gerbang jadi buram.
 - Skill `hallmark`, `unslop`, dan `security-audit` (§6.3) tidak dijalankan untuk gaya ini: tidak
   tersedia di lingkungan yang membuatnya.
 

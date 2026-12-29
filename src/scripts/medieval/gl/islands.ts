@@ -43,7 +43,7 @@ const CORNERS = [
   [1, 1],
 ] as const;
 
-export function createIslands({ gl }: Engine, map: LandGrid): Islands {
+export function createIslands({ gl, mesh }: Engine, map: LandGrid): Islands {
   const vertices: number[] = [];
   const indices: number[] = [];
   for (const [origin, u, v] of FACES) {
@@ -66,8 +66,6 @@ export function createIslands({ gl }: Engine, map: LandGrid): Islands {
     squares.push(i % map.width, Math.floor(i / map.width), random);
   }
 
-  const vao = gl.createVertexArray();
-  gl.bindVertexArray(vao);
   const attribute = (location: number, data: number[], divisor: number) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
@@ -75,9 +73,11 @@ export function createIslands({ gl }: Engine, map: LandGrid): Islands {
     gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 0, 0);
     gl.vertexAttribDivisor(location, divisor);
   };
-  attribute(0, vertices, 0);
-  attribute(1, squares, 1);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
-  return { mesh: { vao, indexCount: indices.length }, count: squares.length / 3 };
+  const blocks = mesh(indices.length, () => {
+    attribute(0, vertices, 0);
+    attribute(1, squares, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+  });
+  return { mesh: blocks, count: squares.length / 3 };
 }

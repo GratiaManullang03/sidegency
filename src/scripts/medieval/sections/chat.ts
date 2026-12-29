@@ -111,7 +111,7 @@ export function initChat({ language, scenes, motion }: MedievalContext): void {
     void ask(match?.[1] ?? 'unknown', question);
   });
 
-  scenes.add('library', (tools) => {
+  scenes.add('library', section, (tools) => {
     const canvas = mustGet<HTMLCanvasElement>('.back canvas', section);
     const scene = createLibraryScene(tools, canvas, section);
     ({ setGlowing } = scene);

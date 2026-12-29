@@ -1,34 +1,26 @@
-// Artwork used as WebGL textures. Vite gives every file a hashed URL.
-import banner1 from '../../../assets/medieval/banner-1.webp?url';
-import banner2 from '../../../assets/medieval/banner-2.webp?url';
-import castle from '../../../assets/medieval/castle.webp?url';
-import cloud1 from '../../../assets/medieval/cloud-1.webp?url';
-import cloud2 from '../../../assets/medieval/cloud-2.webp?url';
-import cloud3 from '../../../assets/medieval/cloud-3.webp?url';
-import dragonBody from '../../../assets/medieval/dragon-body.webp?url';
-import dragonWing from '../../../assets/medieval/dragon-wing.webp?url';
-import harbour from '../../../assets/medieval/harbour.webp?url';
-import mountains from '../../../assets/medieval/mountains.webp?url';
-import painting from '../../../assets/medieval/painting.webp?url';
-import ship from '../../../assets/medieval/ship.webp?url';
-import sky from '../../../assets/medieval/sky.webp?url';
-import workshop from '../../../assets/medieval/workshop.webp?url';
+// Downloads and decodes the artwork for WebGL. The URLs come from the page (data/medieval/artwork.ts).
+import type { ArtworkUrls } from '../../../data/medieval/artwork';
+import { mustGet } from '../../core/dom';
 
-export const TEXTURE_URLS = {
-  banner1,
-  banner2,
-  castle,
-  cloud1,
-  cloud2,
-  cloud3,
-  dragonBody,
-  dragonWing,
-  harbour,
-  mountains,
-  painting,
-  ship,
-  sky,
-  workshop,
-} as const;
+export type { ArtworkUrls, TextureName } from '../../../data/medieval/artwork';
 
-export type TextureName = keyof typeof TEXTURE_URLS;
+export function readArtwork(): ArtworkUrls {
+  // written by our own build, from the same type
+  return JSON.parse(mustGet('.world').dataset.artwork ?? '{}') as ArtworkUrls;
+}
+
+async function decode(url: string): Promise<ImageBitmap> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+  // decoded off the main thread; the engine expects colours multiplied by their opacity
+  return createImageBitmap(await response.blob(), { premultiplyAlpha: 'premultiply' });
+}
+
+export async function loadPicture([avif, webp]: readonly [string, string]): Promise<ImageBitmap> {
+  try {
+    return await decode(avif);
+  } catch {
+    // no AVIF in this browser
+    return decode(webp);
+  }
+}

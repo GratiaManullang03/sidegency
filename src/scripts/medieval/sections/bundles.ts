@@ -74,7 +74,7 @@ export function initBundles({ gsap, ScrollTrigger, scenes, motion }: MedievalCon
     onUpdate: (self) => walk.set(self.progress),
     onRefresh: (self) => walk.set(self.progress),
   });
-  scenes.add('great hall', (tools) => {
+  scenes.add('great hall', section, (tools) => {
     const scene = createGreatHallScene(tools, canvas);
     walk.attach(scene.setProgress);
     showScene(canvas, scene.frame);

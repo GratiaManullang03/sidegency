@@ -33,7 +33,7 @@ export function initTrade({ ScrollTrigger, scenes, motion }: MedievalContext): v
     onUpdate: (self) => update(self.progress),
     onRefresh: (self) => update(self.progress),
   });
-  scenes.add('voyage', async (tools) => {
+  scenes.add('voyage', section, async (tools) => {
     const scene = await createVoyageScene(tools, sea);
     voyage.attach(scene.setProgress);
     sea.addEventListener('pointermove', scene.pointAt);

@@ -40,7 +40,11 @@ export function initLoom(ctx: MedievalContext): void {
 
   mustGet('#reweave').addEventListener('click', () => {
     // the painting covers the cloth, so go back to where it has not started yet
-    if (painting.value > 0.01) ctx.go(section.getBoundingClientRect().top + scrollY);
+    if (painting.value > 0.01) {
+      // weave on arrival: on the way there the painting still finishes the cloth
+      ctx.go(section.getBoundingClientRect().top + scrollY, tapestry.reweave);
+      return;
+    }
     tapestry.reweave();
   });
 
@@ -56,7 +60,7 @@ export function initLoom(ctx: MedievalContext): void {
     onRefresh: (self) => update(self.progress),
   });
 
-  scenes.add('tapestry wall', (tools) => {
+  scenes.add('tapestry wall', section, (tools) => {
     const scene = createTapestryWallScene(tools, wall);
     const placeLights = () => {
       if (compact.matches) {
@@ -72,7 +76,7 @@ export function initLoom(ctx: MedievalContext): void {
     placeLights();
     showScene(wall, scene.frame);
   });
-  scenes.add('painting', async (tools) => {
+  scenes.add('painting', section, async (tools) => {
     const scene = await createPaintingScene(tools, canvas);
     painting.attach(scene.setProgress);
     showScene(canvas, scene.frame);

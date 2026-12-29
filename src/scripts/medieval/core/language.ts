@@ -44,7 +44,10 @@ export function preferredLang(): Lang {
 
 function translate(copy: Copy): void {
   for (const el of $$('[data-i]')) {
-    if (isCopyKey(el.dataset.i)) el.textContent = copy[el.dataset.i];
+    if (!isCopyKey(el.dataset.i)) continue;
+    const text = copy[el.dataset.i];
+    // the page arrives in English; writing it again would only paint everything twice
+    if (el.textContent !== text) el.textContent = text;
   }
   for (const el of $$<HTMLInputElement>('[data-ip]')) {
     if (isCopyKey(el.dataset.ip)) el.placeholder = copy[el.dataset.ip];

@@ -190,7 +190,7 @@ export function initSampleApp(ctx: MedievalContext): void {
     onUpdate: (self) => drawing.set(self.progress),
     onRefresh: (self) => drawing.set(self.progress),
   });
-  scenes.add('blueprint', (tools) => {
+  scenes.add('blueprint', section, (tools) => {
     const scene = createBlueprintScene(tools, canvas);
     drawing.attach(scene.setProgress);
     showScene(canvas, scene.frame);

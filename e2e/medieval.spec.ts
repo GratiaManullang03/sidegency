@@ -161,6 +161,9 @@ test.describe('medieval with motion', () => {
   test('starts without errors, moving or still', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (response) => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
     await page.goto(MEDIEVAL);
     await expect(page.locator('h1')).toBeVisible();
     await page.locator('#contact').scrollIntoViewIfNeeded();

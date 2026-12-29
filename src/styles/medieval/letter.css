@@ -133,7 +133,7 @@
   top: 23px;
   width: 46px;
   height: 86px;
-  background: url('../../assets/medieval/logo-cream.png') -174px -2px / 428px auto no-repeat;
+  background: var(--logo) -174px -2px / 428px auto no-repeat;
 }
 
 /* ---------- moving version: letter and footer share the scene at the gate ---------- */

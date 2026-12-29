@@ -2,12 +2,16 @@
 // Contact form written as a letter (sections/letter.ts). A channel only gets a button once its
 // real address is in data/site.ts.
 import '../../styles/medieval/letter.css';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/logo/cream.png';
 import { COPY } from '../../data/medieval/copy';
 import { TOPIC_IDS, TOPICS } from '../../data/medieval/letter';
 import { SITE } from '../../data/site';
 import { realEmail, realWhatsapp } from '../../lib/channels';
 import Text from './Text.astro';
 
+/** Twice the width at which letter.css shows it. */
+const sealLogo = await getImage({ src: logo, width: 856, format: 'webp' });
 const copy = COPY.en;
 const email = realEmail(SITE.email);
 const whatsapp = realWhatsapp(SITE.whatsapp);
@@ -87,7 +91,7 @@ const fallback = email ? { action: `mailto:${email}`, method: 'post', enctype: '
       />
     </div>
     <p class="ok" id="ok" role="status"></p>
-    <i class="seal" aria-hidden="true">
+    <i class="seal" style={`--logo:url(${sealLogo.src})`} aria-hidden="true">
       <b></b>
     </i>
   </form>

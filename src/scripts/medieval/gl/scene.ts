@@ -26,12 +26,16 @@ export interface SceneOptions {
 
 const DEFAULT_PIXEL_RATIO = 1.6;
 const MAX_SIDE_PX = 4096;
-/** After this many slow frames in a row the scene is drawn at a lower resolution. */
-const SLOW_FRAMES = 45;
+/** After this much time in slow frames the scene is drawn at a lower resolution. */
+const SLOW_TOTAL_S = 1.2;
 const SLOW_FRAME_S = 0.03;
-const PAUSE_S = 0.2;
+/** A longer gap means that the scene was off screen. */
+const PAUSE_S = 1;
 const QUALITY_STEP = 0.86;
+/** Any lower, and the shaders leave out the drawn stone and wood: they need the pixels. */
 const MIN_QUALITY = 0.75;
+/** Drawing that takes longer than this rests just as long, so that scrolling and clicks get a turn. */
+const HEAVY_DRAW_S = 0.02;
 
 /** Limits drawing to one rectangle, measured from the bottom left. */
 export function setView(engine: Engine, x: number, y: number, width: number, height: number): void {
@@ -49,8 +53,9 @@ export function createScene(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('2D canvas is not available');
   let quality = 1;
-  let slowFrames = 0;
+  let slowTime = 0;
   let lastTime = 0;
+  let restUntil = 0;
   let width = 0;
   let height = 0;
 
@@ -69,15 +74,16 @@ export function createScene(
 
   const watchSpeed = (gap: number) => {
     const isSlow = gap > SLOW_FRAME_S && gap < PAUSE_S;
-    slowFrames = isSlow ? slowFrames + 1 : Math.max(0, slowFrames - 0.5);
-    if (slowFrames <= SLOW_FRAMES || quality <= MIN_QUALITY) return;
+    slowTime = isSlow ? slowTime + gap : Math.max(0, slowTime - gap / 2);
+    if (slowTime <= SLOW_TOTAL_S || quality <= MIN_QUALITY) return;
     quality *= QUALITY_STEP;
-    slowFrames = 0;
+    slowTime = 0;
     resize();
   };
 
   return (time) => {
-    if (engine.isLost() || !canvas.clientWidth) return;
+    if (engine.isLost() || !canvas.clientWidth || time < restUntil) return;
+    const startedAt = performance.now();
     const gap = time - lastTime;
     lastTime = time;
     watchSpeed(gap);
@@ -107,5 +113,7 @@ export function createScene(
     const top = engine.canvas.height - height;
     ctx.drawImage(engine.canvas, 0, top, width, height, 0, 0, width, height);
     overlay?.(ctx, frame);
+    const cost = (performance.now() - startedAt) / 1000;
+    restUntil = cost > HEAVY_DRAW_S ? time + cost * 2 : 0;
   };
 }

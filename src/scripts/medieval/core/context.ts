@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { clamp } from '../../../lib/math';
 import { createEngine, type Engine } from '../gl/engine';
+import { readArtwork } from '../gl/textures';
 import { createLanguage, type Language } from './language';
 import { createSceneQueue, type SceneQueue } from './scene-queue';
 
@@ -24,16 +25,16 @@ export interface MedievalContext {
   scenes: SceneQueue;
   /** The moving 3D version. Null in the still version: reduced motion, or no WebGL2. */
   motion: { engine: Engine; lenis: Lenis } | null;
-  /** Scrolls to a position in the page. */
-  go: (top: number) => void;
+  /** Scrolls to a position in the page; `onArrive` is skipped when the visitor interrupts. */
+  go: (top: number, onArrive?: () => void) => void;
 }
 
 function createMotion(): MedievalContext['motion'] {
   const root = document.documentElement;
   if (!root.classList.contains(MOTION_CLASS)) return null;
   try {
-    const engine = createEngine();
-    const lenis = new Lenis({ lerp: LENIS_LERP, anchors: false });
+    const engine = createEngine(readArtwork());
+    const lenis = new Lenis({ lerp: LENIS_LERP, anchors: false, allowNestedScroll: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -56,13 +57,17 @@ export function createMedievalContext(): MedievalContext {
     language: createLanguage(),
     scenes: createSceneQueue(),
     motion,
-    go: (top) => {
+    go: (top, onArrive) => {
       if (!motion) {
         scrollTo({ top });
+        onArrive?.();
         return;
       }
       const travel = (Math.abs(top - scrollY) / innerHeight) * TRAVEL_S_PER_SCREEN;
-      motion.lenis.scrollTo(top, { duration: clamp(travel, MIN_TRAVEL_S, MAX_TRAVEL_S) });
+      motion.lenis.scrollTo(top, {
+        duration: clamp(travel, MIN_TRAVEL_S, MAX_TRAVEL_S),
+        ...(onArrive && { onComplete: onArrive }),
+      });
     },
   };
 }

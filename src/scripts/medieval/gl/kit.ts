@@ -165,6 +165,8 @@ export async function createKit(engine: Engine): Promise<Kit> {
   const drawDot = engine.program(dotShader);
   const drawFlag = engine.program(hallFlagShader);
 
+  const dragon = createDragon(engine);
+
   const { bTeal, bTerracotta, bSaffron, bSand } = PALETTE;
   const flagColours = [
     [bTeal, bSaffron],
@@ -176,6 +178,9 @@ export async function createKit(engine: Engine): Promise<Kit> {
   const flags = flagColours.map(([ground, ink], i) =>
     engine.texture(drawHallFlag(HALL_FLAG_NUMERALS[i] ?? '', ground, ink)),
   );
+
+  // a program that is used while it still compiles holds up the page
+  await engine.compiled();
 
   const cutout: Kit['cutout'] = (
     m,
@@ -226,7 +231,7 @@ export async function createKit(engine: Engine): Promise<Kit> {
       if (!flag) return;
       drawFlag({ m, r: [...at, 1], sd: side, t: time }, strip, flag);
     },
-    dragon: createDragon(engine),
+    dragon,
   };
 }
 

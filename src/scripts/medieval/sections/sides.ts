@@ -32,7 +32,7 @@ export function initSides(
     onUpdate: (self) => update(self.progress),
     onRefresh: (self) => update(self.progress),
   });
-  scenes.add('sides', async (tools) => {
+  scenes.add('sides', section, async (tools) => {
     const scene = await createArchWindowScene(tools, canvas, mustGet('.side.a', section));
     opening.attach(scene.setProgress);
     showScene(canvas, scene.frame);

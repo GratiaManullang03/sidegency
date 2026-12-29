@@ -67,13 +67,6 @@ export function initMedievalHero(ctx: MedievalContext, header: Header): Hero {
     if (isRebuild) ScrollTrigger.refresh();
   };
 
-  const playIntro = () => {
-    gsap
-      .timeline({ defaults: { ease: 'power3.out' } })
-      .from('h1 .l > span', { yPercent: 115, duration: 1.1, stagger: 0.12 }, 0.15)
-      .from('.sub, .hero-copy .acts', { y: 26, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.65);
-  };
-
   const wireDragon = (dragon: HeroScene) => {
     let calmDown = 0;
     const breatheFire = () => {
@@ -98,7 +91,6 @@ export function initMedievalHero(ctx: MedievalContext, header: Header): Hero {
   if (ctx.motion) {
     language.onChange(buildWalk);
     compact.addEventListener('change', buildWalk);
-    playIntro();
   }
 
   return {

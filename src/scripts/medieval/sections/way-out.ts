@@ -38,7 +38,7 @@ export function initWayOut({ gsap, ScrollTrigger, scenes, motion }: MedievalCont
       scrollTrigger: { trigger: footer, start: 'top -35%', end: 'bottom bottom', scrub: 0.6 },
     },
   );
-  scenes.add('way out', (tools) => {
+  scenes.add('way out', section, (tools) => {
     const scene = createWayOutScene(tools, canvas);
     doors.attach(scene.setLetter);
     outside.attach(scene.setFooter);
