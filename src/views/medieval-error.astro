@@ -1,0 +1,77 @@
+---
+// Error pages of the medieval style, one per code in data/errors.ts. Each is a dark room of the
+// castle: one light burns in it, the rest shows when the visitor's own torch comes near
+// (scripts/medieval/error-page.ts).
+import '../styles/medieval/error.css';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import harbour from '../assets/medieval/harbour.webp';
+import painting from '../assets/medieval/painting.webp';
+import hall from '../assets/medieval/throne-hall.webp';
+import workshop from '../assets/medieval/workshop.webp';
+import Header from '../components/medieval/Header.astro';
+import Text from '../components/medieval/Text.astro';
+import { errorCodeOf, ERRORS, errorTitle, type ErrorCode } from '../data/errors';
+import { MEDIEVAL_ERRORS } from '../data/medieval/errors';
+import { stylePath } from '../data/styles';
+import Medieval from '../layouts/Medieval.astro';
+
+interface Room {
+  readonly picture: ImageMetadata;
+  /** Point of the screen that is lit, in % from the left and the top. */
+  readonly light: readonly [x: number, y: number];
+  /** Mirrored, to keep the busy half of the picture away from the text. */
+  readonly isMirrored?: boolean;
+}
+
+const ROOMS: Record<ErrorCode, Room> = {
+  '403': { picture: painting, light: [70, 40], isMirrored: true },
+  '404': { picture: hall, light: [78, 66] },
+  '500': { picture: workshop, light: [60, 40] },
+  '503': { picture: harbour, light: [60, 30] },
+};
+
+const code = errorCodeOf(Astro.url.pathname);
+const { title, lead } = MEDIEVAL_ERRORS[code];
+const { action } = ERRORS[code];
+const { picture, light, isMirrored = false } = ROOMS[code];
+const home = stylePath('medieval');
+---
+
+<Medieval title={errorTitle(code)} page={code}>
+  <Header variant="page" />
+  <main class="lost" data-tone="dark">
+    <div class="hall" style={`--at-x:${light[0]}%;--at-y:${light[1]}%`} aria-hidden="true">
+      <Image
+        class:list={{ mirrored: isMirrored }}
+        src={picture}
+        alt=""
+        widths={[768, 1152, 1536]}
+        sizes="max(100vw, 150vh)"
+        loading="eager"
+      />
+      <div class="dark"></div>
+    </div>
+    <div class="txt">
+      <h1>
+        <b>{code}</b>
+        <Text as="span" copy={title} />
+      </h1>
+      <Text as="p" copy={lead} />
+      <p class="acts">
+        {/* an empty href loads the current address again */}
+        <Text
+          as="a"
+          class="btn"
+          href={action === 'home' ? home : ''}
+          copy={action === 'home' ? 'errorHome' : 'errorRetry'}
+        />
+        <Text as="a" class="link" href={`${home}#contact`} copy="errorReport" />
+      </p>
+    </div>
+  </main>
+</Medieval>
+
+<script>
+  import '../scripts/medieval/error-page.ts';
+</script>

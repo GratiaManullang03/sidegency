@@ -15,6 +15,11 @@ for (const [width, height] of VIEWPORTS) {
 
       // below xl the burger replaces the full nav
       await expect(page.locator('#bg, #nav .cta').filter({ visible: true })).toHaveCount(1);
+      // the nav is fixed, so what sticks out of it does not make the page wider
+      const navEnds = await page
+        .locator('#nav > *')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().right));
+      expect(Math.max(...navEnds)).toBeLessThanOrEqual(width - 8);
       await expect(page.locator('#hero .hx-cta .btn')).toBeVisible();
       await page.locator('#hero .hx-cta .btn').scrollIntoViewIfNeeded();
       await expect(page.locator('#hero .hx-cta .btn')).toBeInViewport();

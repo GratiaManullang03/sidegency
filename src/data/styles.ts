@@ -1,30 +1,70 @@
-// The two looks of the site. Each one is a complete landing page of its own; visitors switch with
-// a plain link, so it works without JavaScript.
+// The two looks of the site. Each one is a complete landing page of its own, with its own error pages.
+//
+// Visitors see one address for both: `/`. The default style is the file that lives there. The other
+// style is a separate file at `/<id>/`; StyleMemory.astro remembers the visitor's choice, opens
+// that file and puts the public address back in the address bar.
+
+import type { ErrorCode } from './errors';
 
 export type StyleId = 'cassette' | 'medieval';
 
-/** The style that opens at `/`. Change this one word to swap them; the other moves to `/<id>/`. */
+/** The style a new visitor sees. Change this one word to swap them. */
 export const DEFAULT_STYLE: StyleId = 'cassette';
+
+/** Query parameter that asks for a style: `/?style=medieval`. Also handy in ads and messages. */
+export const STYLE_PARAM = 'style';
 
 export interface SiteStyle {
   readonly id: StyleId;
-  /** Route entry, injected by astro.config.mjs. */
-  readonly entrypoint: string;
+  /** Route entries, injected by astro.config.mjs. */
+  readonly home: string;
+  /** Rendered once for every code in errors.ts. */
+  readonly error: string;
 }
 
 export const STYLES = [
-  { id: 'cassette', entrypoint: './src/views/cassette.astro' },
-  { id: 'medieval', entrypoint: './src/views/medieval.astro' },
+  {
+    id: 'cassette',
+    home: './src/views/cassette.astro',
+    error: './src/views/cassette-error.astro',
+  },
+  {
+    id: 'medieval',
+    home: './src/views/medieval.astro',
+    error: './src/views/medieval-error.astro',
+  },
 ] as const satisfies readonly SiteStyle[];
 
-/** URL path of a style, always with a trailing slash. */
+/** Path of a style's landing page file, always with a trailing slash. */
 export function stylePath(id: StyleId, defaultStyle: StyleId = DEFAULT_STYLE): string {
   return id === defaultStyle ? '/' : `/${id}/`;
 }
 
-/** Link in the cassette site that opens the medieval one. The medieval label is in medieval/copy.ts. */
+/** Path of a style's error page file. Hosts serve `/404` for every unknown address. */
+export function errorPath(
+  code: ErrorCode,
+  id: StyleId,
+  defaultStyle: StyleId = DEFAULT_STYLE,
+): string {
+  return id === defaultStyle ? `/${code}` : `/${id}/${code}/`;
+}
+
+/** Link that switches the landing page to a style. Works without JavaScript too. */
+export function switchHref(id: StyleId, defaultStyle: StyleId = DEFAULT_STYLE): string {
+  // `/` alone would open the remembered style again, so the default one has to be asked for
+  return id === defaultStyle ? `/?${STYLE_PARAM}=${id}` : stylePath(id, defaultStyle);
+}
+
+/** Link that switches the style of the page the visitor is on, at the same address. */
+export function switchHereHref(id: StyleId): string {
+  return `?${STYLE_PARAM}=${id}`;
+}
+
+/** Button in the cassette site that opens the medieval one. The other way: medieval/copy.ts. */
 export const TO_MEDIEVAL = {
   label: 'Medieval style',
+  /** Where the nav is short of room. */
+  short: 'Medieval',
   /** Starts with the same words as `label`, so voice control finds it. */
   name: 'Medieval style: switch the look of this site',
 } as const;

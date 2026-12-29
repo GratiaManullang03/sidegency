@@ -6,16 +6,24 @@ between the two sides, scroll through services, process, work, team and FAQ, and
 form.
 
 The same site also comes in a second look: a **medieval** page (animated websites, web apps, AI
-assistants, selling in Indonesia) with a 3D walk to a castle. Every page has a link that switches
-to the other style.
+assistants, selling in Indonesia) with a 3D walk to a castle. Every page has a button that
+switches to the other style.
 
-| Style    | Path         | Page                       |
-| -------- | ------------ | -------------------------- |
-| Cassette | `/`          | `src/views/cassette.astro` |
-| Medieval | `/medieval/` | `src/views/medieval.astro` |
+Visitors see **one address, `/`, for both styles**. New visitors get the cassette; after that the
+site remembers the style they picked, also on the error pages. `/?style=medieval` opens a style
+directly, for example from an ad.
 
-To open the medieval style first, change `DEFAULT_STYLE` in `src/data/styles.ts` to `'medieval'`;
-the cassette page then moves to `/cassette/` and every link follows.
+| Style    | Landing page               | Error pages                      |
+| -------- | -------------------------- | -------------------------------- |
+| Cassette | `src/views/cassette.astro` | `src/views/cassette-error.astro` |
+| Medieval | `src/views/medieval.astro` | `src/views/medieval-error.astro` |
+
+To show new visitors the medieval style first, change `DEFAULT_STYLE` in `src/data/styles.ts` to
+`'medieval'`.
+
+The build still writes one file per style (`/index.html` and `/medieval/index.html`). A short script
+at the top of every page (`src/components/head/StyleMemory.astro`) opens the right file and keeps
+`/` in the address bar, so the site stays static and works on any host.
 
 It is a static [Astro](https://astro.build) site. The cassette style is a faithful port of the original hand-written
 HTML/CSS/JS site that now lives in [`archive/legacy/`](archive/README.md). Same look, same
@@ -128,6 +136,12 @@ The build is plain static files, so any static host works.
 - **Netlify** and **Cloudflare Pages**: set the build command and output directory above. Both
   also serve `404.html` for unknown paths.
 
+### Error pages
+
+Both styles have pages for 403, 404, 500 and 503. Hosts serve `404.html` for unknown addresses by
+themselves. A static host rarely sends the other three; where it can, point its settings at
+`/403/index.html`, `/500.html` and `/503/index.html`. The visitor's style follows by itself.
+
 Before the first real deploy, set the production domain in `SITE.url` (`src/data/site.ts`). It is
 still the placeholder `https://sidegency.example`, and canonical URLs, the sitemap, Open Graph and
 `robots.txt` are built from it.
@@ -139,17 +153,17 @@ archive/legacy/      original static site, read-only; the visual and behaviour r
 docs/                CODE_PRINCIPLES.md (coding standard), PLAN.md (migration history)
 public/              copied as-is: favicon.svg, og.png
 src/
-├── views/           cassette.astro and medieval.astro: section order of each style
-├── pages/           404.astro, robots.txt.ts
-├── layouts/         Base.astro (cassette, 404) and Medieval.astro: <html>, <head>, fonts
-├── assets/          pictures and fonts of the medieval style
+├── views/           landing page and error page of each style
+├── pages/           robots.txt.ts
+├── layouts/         Base.astro (cassette) and Medieval.astro: <html>, <head>, fonts
+├── assets/          logo; pictures and fonts of the medieval style
 ├── components/
-│   ├── head/        Seo: title, description, Open Graph, structured data (both styles)
+│   ├── head/        StyleMemory: one address for both styles; Seo: title, description, Open Graph, structured data (both styles)
 │   ├── shell/       Nav, MobileMenu, Preloader, Cursor, TapeCounter, ScrollProgress, Footer
 │   ├── sections/    Hero, Tapes, Manifesto, TracksA, Flip, TracksB, Mixtapes, Process, Work,
 │   │                Team, Faq, Contact (+ TrackCard)
 │   ├── ui/          Button, Box, Tag, SectionHeading, Sticker, Reel, Stamp
-│   ├── svg/         LogoSymbol, SocialIcon, StyleIcon
+│   ├── svg/         SocialIcon, StyleIcon
 │   └── medieval/    one component per section of the medieval page
 ├── data/            all visible copy and brand data, typed `as const` modules
 │   ├── styles.ts    the two styles, their paths and which one opens first
@@ -157,7 +171,7 @@ src/
 ├── lib/             pure functions without DOM: palette, breakpoints, format, contact, math, …
 ├── scripts/
 │   ├── main.ts      cassette entry: creates the motion context, runs every init*() in page order
-│   ├── not-found.ts 404 entry: cursor and spotlight, no GSAP
+│   ├── error-page.ts error pages: cursor and spotlight, no GSAP
 │   ├── core/        motion context (GSAP + Lenis), presets, split text, DOM helpers
 │   ├── sections/    one module per section or shell part
 │   └── medieval/    main.ts (entry), core/, sections/, gl/ (engine, shaders, one file per scene)

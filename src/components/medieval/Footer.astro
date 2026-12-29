@@ -2,9 +2,9 @@
 // Footer. It shares its 3D scene with the letter, so the walk goes on from the gate to outside.
 import '../../styles/medieval/footer.css';
 import { Image } from 'astro:assets';
-import logoCream from '../../assets/medieval/logo-cream.png';
+import logoCream from '../../assets/logo/cream.png';
 import { SITE } from '../../data/site';
-import { stylePath } from '../../data/styles';
+import { switchHref } from '../../data/styles';
 import { realLinks } from '../../lib/channels';
 import Text from './Text.astro';
 
@@ -27,7 +27,7 @@ const buildYear = new Date().getFullYear();
           ))}
         </ul>
       )}
-      <Text as="a" href={stylePath('cassette')} copy="toCassette" />
+      <Text as="a" href={switchHref('cassette')} copy="toCassette" />
       <p>
         © <span id="yr">{buildYear}</span> {SITE.name}
       </p>

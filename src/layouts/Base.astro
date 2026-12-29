@@ -5,23 +5,26 @@ import '../styles/global.css';
 // one hashed asset and the preload below matches the @font-face URL (a mismatch downloads twice).
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Seo from '../components/head/Seo.astro';
+import StyleMemory from '../components/head/StyleMemory.astro';
+import type { ErrorCode } from '../data/errors';
 import { SITE } from '../data/site';
 import { PALETTE } from '../lib/palette';
 
 interface Props {
   title: string;
   description: string;
-  noindex?: boolean;
+  page?: 'home' | ErrorCode;
   bodyClass?: string;
 }
 
-const { title, description, noindex = false, bodyClass } = Astro.props;
+const { title, description, page = 'home', bodyClass } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={SITE.locale} class="no-js">
   <head>
     <meta charset="utf-8" />
+    <StyleMemory style="cassette" {page} />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js');
@@ -33,7 +36,7 @@ const { title, description, noindex = false, bodyClass } = Astro.props;
       ogDescription={SITE.ogDescription}
       claudeSearch={SITE.claudeSearch}
       themeColor={PALETTE.aBg}
-      {noindex}
+      noindex={page !== 'home'}
     />
   </head>
   <body class={bodyClass}>

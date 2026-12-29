@@ -140,31 +140,58 @@
   display: none;
 }
 
+/* wears the colours of the style it opens, so it stands out on every ground */
 .style-switch {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-width: 44px;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
   min-height: 44px;
-  padding: 0 14px;
-  border: 2px dashed currentColor;
-  font-size: 1rem;
-  font-weight: 600;
+  padding: 0 12px;
+  border: 3px solid var(--a-bg);
+  background: var(--a-accent);
+  color: var(--a-bg);
+  box-shadow: 4px 4px 0 var(--a-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
   transition:
-    background-color 0.25s,
-    color 0.25s;
+    translate 0.15s,
+    box-shadow 0.15s;
 }
 
 .style-switch svg {
   flex: none;
 }
 
-.style-switch:hover {
-  background: var(--b-saffron);
-  border-color: var(--b-saffron);
-  color: var(--b-charcoal);
+.style-switch .short {
+  display: none;
+}
+
+/* two nudges once the visitor has seen the castle, then it stays still */
+.anim .style-switch {
+  animation: nudge 0.5s 4s 2;
+}
+
+@keyframes nudge {
+  25% {
+    rotate: -4deg;
+  }
+
+  75% {
+    rotate: 4deg;
+  }
+}
+
+@media (hover: hover) {
+  .style-switch:hover {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 var(--a-primary);
+  }
 }
 
 .burger {
@@ -183,7 +210,7 @@
     display: block;
   }
 
-  .top nav {
+  .top .menu {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -201,16 +228,16 @@
       visibility 0s 0.55s;
   }
 
-  .top nav a {
+  .top .menu a {
     font: 400 min(3.4rem, 13svh) / 1.1 var(--blackletter);
     padding: 4px 0;
   }
 
-  .top nav .lang {
+  .top .menu .lang {
     margin-left: -10px;
   }
 
-  .open .top nav {
+  .open .top .menu {
     visibility: visible;
     clip-path: inset(0);
     transition: clip-path 0.55s var(--glide);
@@ -232,7 +259,7 @@
 
 /* a short landscape phone: the links in two columns */
 @media (width < 900px) and (height < 480px) {
-  .top nav {
+  .top .menu {
     display: grid;
     grid-template-columns: repeat(2, max-content);
     column-gap: 12vw;
@@ -240,18 +267,45 @@
   }
 }
 
-/* narrow phones: the icon alone; its name is still read out */
-@media (width < 480px) {
+/* other pages have no menu: the links go, the language stays */
+@media (width < 900px) {
+  .top .plain > a {
+    display: none;
+  }
+}
+
+@media (width < 600px) {
   .top {
     gap: 12px;
   }
 
-  .style-switch {
-    padding: 0;
-    justify-content: center;
+  .top .logo {
+    width: clamp(104px, 34vw, 140px);
   }
 
-  .style-switch span {
+  .style-switch {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .style-switch .long {
+    display: none;
+  }
+
+  .style-switch .short {
+    display: inline;
+  }
+}
+
+/* the smallest phones: the word says more than the icon */
+@media (width < 360px) {
+  .style-switch svg {
+    display: none;
+  }
+
+  /* no menu to hold both languages: show the one to switch to */
+  .plain .lang [aria-pressed='true'] {
     display: none;
   }
 }

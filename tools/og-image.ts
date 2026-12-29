@@ -22,6 +22,8 @@ function fontDataUri(specifier: string): string {
   return `data:font/woff2;base64,${bytes.toString('base64')}`;
 }
 
+const LOGO_FILE = new URL('../src/assets/logo/green.png', import.meta.url);
+const LOGO = `data:image/png;base64,${readFileSync(LOGO_FILE).toString('base64')}`;
 const ARCHIVO = fontDataUri('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2');
 const MONO_400 = fontDataUri('@fontsource/space-mono/files/space-mono-latin-400-normal.woff2');
 const MONO_700 = fontDataUri('@fontsource/space-mono/files/space-mono-latin-700-normal.woff2');
@@ -104,11 +106,8 @@ body { width: ${OG_WIDTH_PX}px; height: ${OG_HEIGHT_PX}px; background: var(--a-b
   border: var(--bw) solid var(--b-charcoal);
   box-shadow: 12px 12px 0 var(--b-saffron);
 }
-.mark {
-  font-family: var(--d); font-weight: 900; font-stretch: 112%; font-size: 64px; line-height: 1;
-  letter-spacing: -0.03em; text-align: center;
-}
-.mark b { color: var(--b-saffron); -webkit-text-stroke: 2px var(--b-charcoal); font-weight: inherit; }
+.mark { line-height: 0; text-align: center; }
+.mark img { height: 84px; }
 .line { grid-column: 1 / -1; font: 400 19px/1.35 var(--m); text-align: center; }
 .reel {
   width: 52px; height: 52px; border-radius: 50%;
@@ -129,7 +128,7 @@ const html = `<!doctype html>
   <div class="seam" aria-hidden="true"><span class="knob"><i></i><i></i><i></i></span></div>
   <div class="tape">
     <span class="reel" aria-hidden="true"></span>
-    <h1 class="mark">Side<b>G</b>ency</h1>
+    <h1 class="mark"><img src="${LOGO}" alt="${SITE.name}"></h1>
     <span class="reel" aria-hidden="true"></span>
     <p class="line">${SITE.ogDescription}</p>
   </div>

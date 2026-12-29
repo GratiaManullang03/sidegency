@@ -24,7 +24,8 @@ const {
 // Canonical, og:url and og:image must be absolute, so a missing `site` is a build error.
 const site = Astro.site;
 if (!site) throw new Error('Seo.astro needs `site` in astro.config.mjs');
-const canonical = new URL(Astro.url.pathname, site).href;
+// both styles share one public address, so both name it
+const canonical = site.href;
 
 /** public/og.png, built by tools/og-image.ts. */
 const OG_IMAGE = {

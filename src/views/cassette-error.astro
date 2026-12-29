@@ -1,38 +1,41 @@
 ---
-// Not-found page: Side A says what happened and offers a way back, Side B shows the cassette
-// side that does not exist. Copy this page for another error: change the data in
-// not-found.ts. Source: archive/legacy/404.html, style.css 277–296.
+// Error pages, one per code in data/errors.ts: Side A says what happened and offers a way on,
+// Side B shows the tape that will not play. The medieval ones are in medieval-error.astro.
+//Source: archive/legacy/404.html, style.css 277–296.
 import Base from '../layouts/Base.astro';
 import Cursor from '../components/shell/Cursor.astro';
 import Nav from '../components/shell/Nav.astro';
-import LogoSymbol from '../components/svg/LogoSymbol.astro';
 import Box from '../components/ui/Box.astro';
 import Button from '../components/ui/Button.astro';
 import Reel from '../components/ui/Reel.astro';
 import Tag from '../components/ui/Tag.astro';
-import { NOT_FOUND } from '../data/not-found';
+import { errorCodeOf, ERROR_LABELS, ERRORS, errorTitle } from '../data/errors';
 import { SITE } from '../data/site';
+import { stylePath } from '../data/styles';
 
-const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
+const code = errorCodeOf(Astro.url.pathname);
+const { text, lead, action, tape } = ERRORS[code];
+const home = stylePath('cassette');
+// an empty href loads the current address again
+const href = action === 'home' ? home : '';
 ---
 
-<Base title={NOT_FOUND.title} description={SITE.description} noindex bodyClass="A err-page">
-  <LogoSymbol />
+<Base title={errorTitle(code)} description={SITE.description} page={code} bodyClass="A err-page">
   <Cursor />
   <Nav variant="page" />
   <main class="err">
     <section class="err-a A spot" aria-labelledby="eh">
       <p class="mono">
-        <Tag>{eyebrow.tag}</Tag> {eyebrow.text}
+        <Tag>{ERROR_LABELS.tag(code)}</Tag> {text}
       </p>
       <h1 id="eh" class="err-code">
         {code}
       </h1>
       <p class="err-lead">{lead}</p>
       <div class="err-act">
-        <Button href={actions.rewind.href}>{actions.rewind.label}</Button>
-        <a class="tlink" href={actions.report.href}>
-          {actions.report.label}
+        <Button {href}>{ERROR_LABELS[action]}</Button>
+        <a class="tlink" href={`${home}#contact`}>
+          {ERROR_LABELS.report}
         </a>
       </div>
     </section>
@@ -48,7 +51,7 @@ const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
           <Reel />
         </div>
         <p class="mono err-foot">
-          {tape.footer.map((part) => (
+          {ERROR_LABELS.tapeFooter.map((part) => (
             <span>{part}</span>
           ))}
         </p>
@@ -58,7 +61,7 @@ const { eyebrow, code, lead, actions, tape } = NOT_FOUND;
 </Base>
 
 <script>
-  import '../scripts/not-found.ts';
+  import '../scripts/error-page.ts';
 </script>
 
 <style>

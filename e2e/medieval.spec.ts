@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { CHAT } from '../src/data/medieval/chat';
 import { COPY } from '../src/data/medieval/copy';
 import { MEDIEVAL_SECTION_IDS } from '../src/data/medieval/nav';
-import { CASSETTE, MEDIEVAL } from './paths';
+import { MEDIEVAL } from './paths';
 import { horizontalOverflow, MIN_TARGET_PX, VIEWPORTS } from './viewports';
 
 const LANGUAGES = [
@@ -66,24 +66,6 @@ for (const [width, height] of VIEWPORTS) {
     });
   }
 }
-
-test.describe('switching styles', () => {
-  for (const [width, height] of [
-    [390, 844],
-    [1440, 900],
-  ] as const) {
-    test(`goes there and back from the header at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await page.goto(CASSETTE);
-      await page.locator('#nav .style-switch').click();
-      await expect(page).toHaveURL(MEDIEVAL);
-      await expect(page.locator('h1')).toContainText(COPY.en.heroLine1);
-      await page.locator('.top .style-switch').click();
-      await expect(page).toHaveURL(CASSETTE);
-      await expect(page.locator('#hero')).toBeVisible();
-    });
-  }
-});
 
 test.describe('medieval on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
@@ -157,13 +139,6 @@ test.describe('medieval content', () => {
     await expect(page.locator('#ok')).toHaveText(COPY.en.letterDoneCopy);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Test Visitor');
   });
-
-  test('has its own canonical and is indexable', async ({ page }) => {
-    await page.goto(MEDIEVAL);
-    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(new URL(canonical ?? '').pathname).toBe(MEDIEVAL);
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  });
 });
 
 test.describe('medieval without JavaScript', () => {
@@ -176,7 +151,7 @@ test.describe('medieval without JavaScript', () => {
       await expect(heading).toBeVisible();
     }
     await page.locator('.top .style-switch').click();
-    await expect(page).toHaveURL(CASSETTE);
+    await expect(page.locator('#hero')).toBeVisible();
   });
 });
 

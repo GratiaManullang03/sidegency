@@ -1,14 +1,15 @@
 ---
 // Fixed top nav. `home` is the full homepage nav (section links, A/B switch, CTA, burger;
-// wired by nav.ts). `page` is the compact nav for other pages (404): it links back into the
+// wired by nav.ts). `page` is the compact nav for the error pages: it links back into the
 // homepage and has no script. Below xl the links collapse: into the burger menu on `home`,
 // and on `page` the page's own actions take over.
 // Source: archive/legacy/index.html 28–33, 404.html 21–23, style.css 54–62, 221.
-// Needs <LogoSymbol /> on the page for the <use href="#logo">.
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo/cream.png';
 import Button from '../ui/Button.astro';
 import StyleIcon from '../svg/StyleIcon.astro';
-import { NAV, NAV_CTA, NAV_LINKS, NOT_FOUND_LINKS } from '../../data/nav';
-import { stylePath, TO_MEDIEVAL } from '../../data/styles';
+import { NAV, NAV_CTA, NAV_LINKS, ERROR_LINKS } from '../../data/nav';
+import { stylePath, switchHereHref, switchHref, TO_MEDIEVAL } from '../../data/styles';
 
 interface Props {
   variant?: 'home' | 'page';
@@ -16,14 +17,13 @@ interface Props {
 
 const { variant = 'home' } = Astro.props;
 const isHome = variant === 'home';
-const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
+const LOGO_WIDTH = 368;
+const links = isHome ? NAV_LINKS : ERROR_LINKS;
 ---
 
 <nav class="A" id={isHome ? 'nav' : undefined}>
   <a class="home" href={isHome ? '#hero' : stylePath('cassette')} aria-label={NAV.homeLabel}>
-    <svg class="logo" aria-hidden="true">
-      <use href="#logo"></use>
-    </svg>
+    <Image class="logo" src={logo} alt="" width={LOGO_WIDTH} loading="eager" />
   </a>
   <div class="links mono">
     {links.map((link) => (
@@ -44,9 +44,14 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
       ))}
     </div>
   )}
-  <a class="style-switch" href={stylePath('medieval')} aria-label={TO_MEDIEVAL.name}>
+  <a
+    class="style-switch mono"
+    href={isHome ? switchHref('medieval') : switchHereHref('medieval')}
+    aria-label={TO_MEDIEVAL.name}
+  >
     <StyleIcon name="medieval" />
-    <span class="mono">{TO_MEDIEVAL.label}</span>
+    <span class="long">{TO_MEDIEVAL.label}</span>
+    <span class="short">{TO_MEDIEVAL.short}</span>
   </a>
   <Button class="cta" href={isHome ? NAV_CTA.href : `${stylePath('cassette')}${NAV_CTA.href}`}>
     {NAV_CTA.label}
@@ -90,16 +95,22 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
     transform: translateY(-110%);
   }
 
+  .home {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+  }
+
   .logo {
     display: block;
-    width: 150px;
-    height: 42px;
-    rotate: -2deg;
+    width: 168px;
+    height: auto;
     transition: rotate 0.2s var(--pop);
   }
 
   .home:hover .logo {
-    rotate: 2deg;
+    rotate: -2deg;
   }
 
   .links {
@@ -132,7 +143,7 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
 
   .cta {
     white-space: nowrap;
-    padding-inline: clamp(18px, 5vw - 33px, 28px);
+    padding-inline: clamp(12px, 9vw - 80px, 28px);
   }
 
   .ab {
@@ -160,38 +171,56 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
     box-shadow: inset 0 -4px 0 var(--c2);
   }
 
-  /* the icon alone up to 2xl, where the full nav leaves room for the words too */
+  /* wears the colours of the style it opens (Side B is the medieval palette), so it stands out */
   .style-switch {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     flex: none;
-    min-width: 46px;
     height: 44px;
-    border: var(--bw) solid var(--tx);
-    background: var(--sf);
-    color: var(--tx);
+    padding-inline: 10px;
+    border: var(--bw) solid var(--b-charcoal);
+    background: var(--b-saffron);
+    color: var(--b-charcoal);
+    box-shadow: 4px 4px 0 var(--b-terracotta);
+    font-weight: 700;
+    white-space: nowrap;
     text-decoration: none;
+    transition:
+      translate 0.12s var(--pop),
+      box-shadow 0.12s var(--pop);
+    /* two nudges after the page opens, then it stays still */
+    animation: nudge 0.5s steps(4) 4s 2;
   }
 
-  .style-switch span {
+  .long {
     display: none;
+  }
+
+  @keyframes nudge {
+    25% {
+      rotate: -5deg;
+    }
+
+    75% {
+      rotate: 5deg;
+    }
   }
 
   @media (hover: hover) {
     .style-switch:hover {
-      background: var(--c2);
-      color: var(--ctx);
+      translate: 2px 2px;
+      box-shadow: 2px 2px 0 var(--b-terracotta);
     }
   }
 
   @media (width >= 1440px) {
-    .style-switch {
-      padding-inline: 10px;
+    .short {
+      display: none;
     }
 
-    .style-switch span {
+    .long {
       display: inline;
     }
   }
@@ -200,6 +229,7 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
      centred: inner height 38px, bars 4px tall at 11px and 23px, crossing at 19px */
   .burger {
     display: none;
+    flex: none;
     width: 46px;
     height: 44px;
     border: var(--bw) solid var(--tx);
@@ -243,11 +273,6 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
 
     .style-switch {
       margin-left: auto;
-      padding-inline: 10px;
-    }
-
-    .style-switch span {
-      display: inline;
     }
 
     .burger {
@@ -256,24 +281,36 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
     }
   }
 
-  /* 1024 to 1150px: logo and links give way so the style switch fits on the same line */
-  @media (width >= 1024px) {
-    .logo {
-      width: clamp(124px, 20vw - 80px, 150px);
+  @media (480px <= width < 1024px) {
+    .short {
+      display: none;
     }
 
-    .links a {
-      padding-inline: clamp(4px, 2vw - 16px, 7px);
+    .long {
+      display: inline;
     }
   }
 
-  /* logo, icon and burger are all a narrow phone has room for */
-  @media (width < 480px) {
-    .style-switch {
-      padding: 0;
+  /* 1024 to 1280px: everything gives way a little so the full nav stays on one line */
+  @media (width >= 1024px) {
+    .logo {
+      width: clamp(120px, 19vw - 75px, 168px);
     }
 
-    .style-switch span {
+    .links a {
+      padding-inline: clamp(3px, 2vw - 18px, 7px);
+    }
+  }
+
+  @media (width < 480px) {
+    .logo {
+      width: clamp(118px, 38vw, 168px);
+    }
+  }
+
+  /* the smallest phones and the tightest full nav: the word says more than the icon */
+  @media (width < 360px), (1024px <= width < 1120px) {
+    .style-switch :global(svg) {
       display: none;
     }
   }

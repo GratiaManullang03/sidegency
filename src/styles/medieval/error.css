@@ -1,0 +1,135 @@
+@property --flare {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+.lost {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header) + 24px) var(--gutter) 48px;
+  background: var(--m-abyss);
+  overflow: hidden;
+}
+
+.hall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 70%;
+}
+
+.hall .mirrored {
+  scale: -1 1;
+}
+
+/* keeps the header readable over a bright sky */
+.hall::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 130px;
+  background: linear-gradient(color-mix(in srgb, var(--m-abyss) 88%, transparent), transparent);
+}
+
+/* a sheet of darkness with two holes: the fires by the steps, and the visitor's torch */
+.dark {
+  --fire: radial-gradient(
+    circle at var(--fire-x, var(--at-x)) var(--fire-y, var(--at-y)),
+    transparent calc(var(--flare) * 6vmax),
+    black calc(var(--flare) * 40vmax)
+  );
+  --torch: radial-gradient(
+    circle at var(--x, -100vmax) var(--y, 0),
+    transparent 60px,
+    black max(24vmax, 260px)
+  );
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--m-abyss) 88%, transparent);
+  mask: var(--fire), var(--torch);
+  mask-composite: intersect;
+}
+
+.anim .dark {
+  animation: flare 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flare {
+  30% {
+    --flare: 1.06;
+  }
+
+  55% {
+    --flare: 0.95;
+  }
+
+  100% {
+    --flare: 1.12;
+  }
+}
+
+.lost .txt {
+  max-width: 34rem;
+}
+
+.lost h1 {
+  display: grid;
+  gap: 0.1em;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+}
+
+.lost h1 b {
+  color: var(--b-saffron);
+  font-size: clamp(7rem, 17vw, 17rem);
+  font-weight: 400;
+  line-height: 0.72;
+}
+
+/* upright screens: the words above, the fires below */
+@media (width < 900px) and (orientation: portrait) {
+  .lost {
+    align-items: start;
+    padding-top: calc(var(--header) + 5vh);
+  }
+
+  .hall {
+    top: auto;
+    height: 66%;
+  }
+
+  .hall img {
+    object-position: var(--at-x) 100%;
+    mask: linear-gradient(transparent, black 34%);
+  }
+
+  .dark {
+    --fire-x: 50%;
+    --fire-y: 70%;
+  }
+}
+
+/* landscape phone */
+@media (height < 480px) {
+  .lost .txt {
+    gap: 12px;
+  }
+
+  .lost h1 {
+    font-size: 2.2rem;
+  }
+
+  .lost h1 b {
+    font-size: 5.5rem;
+  }
+}

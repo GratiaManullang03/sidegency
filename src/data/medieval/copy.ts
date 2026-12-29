@@ -11,6 +11,7 @@ const EN = {
   navContact: 'Contact',
   menu: 'Menu',
   toCassette: 'Cassette style',
+  toCassetteShort: 'Cassette',
   toCassetteName: 'Cassette style: switch the look of this site',
 
   heroLine1: 'Websites that move.',
@@ -118,6 +119,18 @@ const EN = {
   letterOrigin: " and I'm writing from {from}",
 
   footerCredit: 'Digital by Gratia, marketing by Piere. Made in Indonesia.',
+
+  error403Title: 'The dragon guards this one.',
+  error403Lead: 'This part of the castle is not open to visitors.',
+  error404Title: 'This hall is empty.',
+  error404Lead: 'There is no page at this address. It may have moved, or it was never built.',
+  error500Title: 'Something broke in the workshop.',
+  error500Lead: 'The mistake is ours, not yours. Give it a minute and try again.',
+  error503Title: 'The ship is still in harbour.',
+  error503Lead: "We're working on the site. It will sail again shortly.",
+  errorHome: 'Back to the castle',
+  errorRetry: 'Try again',
+  errorReport: 'Tell us what broke',
 } as const;
 
 export type CopyKey = keyof typeof EN;
@@ -131,6 +144,7 @@ const ID = {
   navContact: 'Kontak',
   menu: 'Menu',
   toCassette: 'Gaya kaset',
+  toCassetteShort: 'Kaset',
   toCassetteName: 'Gaya kaset: ganti tampilan situs ini',
 
   heroLine1: 'Website yang hidup.',
@@ -242,6 +256,19 @@ const ID = {
   letterOrigin: ' dan saya menulis dari {from}',
 
   footerCredit: 'Digital oleh Gratia, pemasaran oleh Piere. Dibuat di Indonesia.',
+
+  error403Title: 'Yang ini dijaga naga.',
+  error403Lead: 'Bagian kastel ini tidak dibuka untuk pengunjung.',
+  error404Title: 'Aula ini kosong.',
+  error404Lead:
+    'Tidak ada halaman di alamat ini. Mungkin sudah pindah, atau memang belum pernah dibuat.',
+  error500Title: 'Ada yang rusak di bengkel.',
+  error500Lead: 'Ini kesalahan kami, bukan Anda. Tunggu sebentar, lalu coba lagi.',
+  error503Title: 'Kapalnya masih di pelabuhan.',
+  error503Lead: 'Situs ini sedang kami perbarui dan akan segera berlayar lagi.',
+  errorHome: 'Kembali ke kastel',
+  errorRetry: 'Coba lagi',
+  errorReport: 'Beri tahu kami masalahnya',
 } as const satisfies Copy;
 
 export const COPY: Readonly<Record<Lang, Copy>> = { en: EN, id: ID };
