@@ -1,0 +1,37 @@
+---
+// One of the two people behind SideGency, with the services they run.
+import type { CopyKey } from '../../data/medieval/copy';
+import type { NumberedLink } from '../../data/medieval/nav';
+import Text from './Text.astro';
+
+interface Props {
+  side: 'a' | 'b';
+  name: string;
+  role: CopyKey;
+  lead: CopyKey;
+  services: readonly NumberedLink[];
+}
+
+const { side, name, role, lead, services } = Astro.props;
+---
+
+<article class:list={['side', side]}>
+  <span class="initial" aria-hidden="true">
+    {name.charAt(0)}
+  </span>
+  <div>
+    <h2>{name}</h2>
+    <Text as="p" class="role" copy={role} />
+    <Text as="p" copy={lead} />
+    <ul>
+      {services.map(({ numeral, href, label }) => (
+        <li>
+          <a href={href}>
+            <i>{numeral}</i>
+            <Text as="span" copy={label} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>

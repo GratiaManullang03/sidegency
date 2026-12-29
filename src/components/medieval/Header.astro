@@ -1,0 +1,53 @@
+---
+// Fixed header: logo, section links, language and the switch to the cassette style. Below lg the
+// links and the language move into a full-screen menu (sections/header.ts).
+import '../../styles/medieval/header.css';
+import { Image } from 'astro:assets';
+import logoCream from '../../assets/medieval/logo-cream.png';
+import logoGreen from '../../assets/medieval/logo-green.png';
+import { COPY } from '../../data/medieval/copy';
+import { MEDIEVAL_NAV } from '../../data/medieval/nav';
+import { SITE } from '../../data/site';
+import { stylePath } from '../../data/styles';
+import StyleIcon from '../svg/StyleIcon.astro';
+import Text from './Text.astro';
+
+const LOGO_WIDTH = 368;
+---
+
+<header class="top">
+  <a class="logo" href="#home" aria-label={SITE.name}>
+    <Image class="on-dark" src={logoCream} alt="" width={LOGO_WIDTH} loading="eager" />
+    <Image class="on-light" src={logoGreen} alt="" width={LOGO_WIDTH} loading="eager" />
+  </a>
+  <nav id="menu" aria-label="Main">
+    {MEDIEVAL_NAV.map(({ href, label }) => (
+      <Text as="a" href={href} copy={label} />
+    ))}
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">
+        EN
+      </button>
+      <button type="button" data-lang="id" aria-pressed="false">
+        ID
+      </button>
+    </div>
+  </nav>
+  <a
+    class="style-switch"
+    href={stylePath('cassette')}
+    aria-label={COPY.en.toCassetteName}
+    data-il="toCassetteName"
+  >
+    <StyleIcon name="cassette" />
+    <Text as="span" copy="toCassette" />
+  </a>
+  <Text
+    as="button"
+    class="burger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    copy="menu"
+  />
+</header>

@@ -1,0 +1,14 @@
+---
+import '../../styles/medieval/sides.css';
+import { GRATIA_SERVICES, PIERE_SERVICES } from '../../data/medieval/nav';
+import Backdrop from './Backdrop.astro';
+import Side from './Side.astro';
+---
+
+<section class="sides" id="services" data-ground="sand" data-tone="light">
+  <div class="stick">
+    <Backdrop />
+    <Side side="a" name="Gratia" role="gratiaRole" lead="gratiaLead" services={GRATIA_SERVICES} />
+    <Side side="b" name="Piere" role="piereRole" lead="piereLead" services={PIERE_SERVICES} />
+  </div>
+</section>

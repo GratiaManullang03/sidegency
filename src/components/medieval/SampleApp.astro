@@ -1,0 +1,71 @@
+---
+// Service II. The markup shows the finished sample app; sections/sample-app.ts makes it work and
+// plays it from sketch to live.
+import '../../styles/medieval/sample-app.css';
+import { COPY } from '../../data/medieval/copy';
+import { DEPARTURES, SAMPLE_APP, SEATS } from '../../data/medieval/sample-app';
+import { fill } from '../../lib/template';
+import Backdrop from './Backdrop.astro';
+import Text from './Text.astro';
+
+const { days, trips } = SAMPLE_APP.en;
+const copy = COPY.en;
+const seatsLeft = (count: number) =>
+  count === 1 ? copy.appSeatLeft : fill(copy.appSeatsLeft, { count });
+---
+
+<section class="mvp room" id="apps" data-ground="sand" data-tone="light">
+  <div class="stick">
+    <Backdrop />
+    <div class="txt">
+      <b class="num" aria-hidden="true">
+        II
+      </b>
+      <Text as="h2" class="rise" copy="serviceApps" />
+      <Text as="p" copy="appsLead" />
+      <div class="tabs" role="group" aria-label="Stage">
+        <Text as="button" type="button" data-stage="0" aria-pressed="false" copy="appsSketch" />
+        <Text as="button" type="button" data-stage="1" aria-pressed="false" copy="appsPrototype" />
+        <Text as="button" type="button" data-stage="2" aria-pressed="true" copy="appsLive" />
+      </div>
+      <p class="acts">
+        <Text as="a" class="btn" href="#contact" data-topic="app" copy="appsAsk" />
+      </p>
+    </div>
+    <figure>
+      <div class="lean">
+        <div class="app" data-s="2">
+          <div class="bar blk">
+            <Text as="strong" copy="appName" />
+            <span id="seats">{fill(copy.appTotal, { count: 0 })}</span>
+          </div>
+          <div class="days blk" role="group" aria-label="Day">
+            {days.map((day, i) => (
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+                {day}
+              </button>
+            ))}
+          </div>
+          <div class="trips">
+            {trips.map((trip, i) => (
+              <div class="trip blk">
+                <b>{DEPARTURES[i]}</b>
+                <span>
+                  {trip}
+                  <small>{seatsLeft(SEATS[0][i] ?? 0)}</small>
+                </span>
+                <button type="button">{copy.appBook}</button>
+              </div>
+            ))}
+          </div>
+          <div class="tick blk">
+            <span id="tick" role="status">
+              {copy.appIdle}
+            </span>
+          </div>
+        </div>
+      </div>
+      <Text as="figcaption" copy="appsCaption" />
+    </figure>
+  </div>
+</section>

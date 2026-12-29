@@ -1,0 +1,226 @@
+.chat {
+  --band: var(--b-sand);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: 110px var(--gutter);
+  background: var(--b-charcoal);
+}
+
+.chat h2 {
+  font-size: clamp(3rem, 4.4vw, 5rem);
+}
+
+/* the two panels sit side by side when their own space allows it, not the window's */
+.desk-room {
+  container-type: inline-size;
+}
+
+.desk {
+  display: grid;
+}
+
+@container (width >= 660px) {
+  .desk {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  /* the notes stick out above and below, like a sheet lying under the chat */
+  .chat .notes {
+    margin: -26px 0 26px;
+  }
+}
+
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: clamp(460px, 80vh, 600px);
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--m-slate);
+}
+
+.log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* pushes the first messages to the bottom, and still scrolls when there are many */
+.log::before {
+  content: '';
+  margin-top: auto;
+}
+
+.log p {
+  max-width: 88%;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  line-height: 1.42;
+}
+
+.log .q {
+  align-self: flex-end;
+  background: var(--b-teal);
+}
+
+.log .r {
+  background: var(--b-sand);
+  color: var(--b-charcoal);
+}
+
+.log small {
+  display: block;
+  margin-top: 8px;
+  color: var(--m-brick);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asks button {
+  min-height: 44px;
+  padding: 9px 13px;
+  background: none;
+  border: 2px dashed var(--m-dash-light);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.asks button:hover {
+  background: var(--b-saffron);
+  border-color: var(--b-saffron);
+  color: var(--b-charcoal);
+}
+
+.asks button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.own {
+  display: flex;
+  gap: 8px;
+}
+
+.own input {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--b-charcoal);
+  border: 2px dashed var(--m-dash-light);
+  border-radius: 0;
+  color: var(--b-sand);
+  font-size: 1rem;
+}
+
+.own input::placeholder {
+  color: var(--m-hint-dark);
+  opacity: 1;
+}
+
+.own button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--b-saffron);
+  color: var(--b-charcoal);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* the chat needs the script; without it the example conversation stays */
+.no-js :is(.asks, .own) {
+  display: none;
+}
+
+.notes {
+  padding: 26px 24px;
+  background: var(--b-sand);
+  color: var(--b-charcoal);
+}
+
+.notes h3 {
+  margin-bottom: 18px;
+  color: var(--b-teal);
+  font-size: 2.3rem;
+}
+
+.notes li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 6px;
+  border-top: 2px dashed var(--m-dash-dark);
+  background: linear-gradient(var(--b-saffron), var(--b-saffron)) 0 0 / 0 100% no-repeat;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  transition: background-size 0.7s var(--glide);
+}
+
+.notes li.hit {
+  background-size: 100% 100%;
+}
+
+.notes li b {
+  flex: none;
+  width: 1em;
+  font: 400 1.7rem/0.9 var(--blackletter);
+}
+
+.chat .cap {
+  grid-column: 2;
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* ---------- moving version: over the library ---------- */
+
+.anim .chat {
+  padding-bottom: calc(100vh + 90px);
+  overflow: clip;
+}
+
+.anim .chat .txt {
+  margin-left: -28px;
+  padding: 30px 28px;
+  background: color-mix(in srgb, var(--b-charcoal) 90%, transparent);
+  box-shadow:
+    0 0 0 2px var(--b-charcoal),
+    0 0 0 4px color-mix(in srgb, var(--b-saffron) 40%, transparent);
+}
+
+.anim .chat .cap {
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--b-charcoal) 90%, transparent);
+  opacity: 1;
+}
+
+@media (width < 900px) {
+  .chat {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 80px;
+  }
+
+  .chat .cap {
+    grid-column: 1;
+  }
+
+  .anim .chat .txt {
+    margin-left: 0;
+    padding: 24px 20px;
+  }
+}

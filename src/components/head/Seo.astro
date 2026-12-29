@@ -1,0 +1,89 @@
+---
+// Everything in <head> that search engines and share previews read. Both layouts use it.
+import { SITE } from '../../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogDescription: string;
+  /** What a visitor would describe to find this page; read by Claude's search. */
+  claudeSearch: string;
+  themeColor: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogDescription,
+  claudeSearch,
+  themeColor,
+  noindex = false,
+} = Astro.props;
+
+// Canonical, og:url and og:image must be absolute, so a missing `site` is a build error.
+const site = Astro.site;
+if (!site) throw new Error('Seo.astro needs `site` in astro.config.mjs');
+const canonical = new URL(Astro.url.pathname, site).href;
+
+/** public/og.png, built by tools/og-image.ts. */
+const OG_IMAGE = {
+  url: new URL('/og.png', site).href,
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name}: ${SITE.tagline}`,
+} as const;
+
+// sameAs stays out until the socials in site.ts are real accounts (CODE_PRINCIPLES §11, §21).
+const orgId = new URL('/#organization', site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: SITE.name,
+      url: site.href,
+      email: SITE.email,
+      logo: new URL('/favicon.svg', site).href,
+      description: SITE.description,
+      address: { '@type': 'PostalAddress', addressCountry: SITE.country },
+      areaServed: SITE.country,
+    },
+    {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: site.href,
+      inLanguage: SITE.locale,
+      publisher: { '@id': orgId },
+    },
+  ],
+};
+// Our own constants only; `<` is escaped so no string can close the script element early.
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="claude:search" content={claudeSearch} />
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={OG_IMAGE.url} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta property="og:image:alt" content={OG_IMAGE.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={OG_IMAGE.url} />
+<meta name="twitter:image:alt" content={OG_IMAGE.alt} />
+
+<meta name="theme-color" content={themeColor} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<script type="application/ld+json" set:html={structuredDataJson} />

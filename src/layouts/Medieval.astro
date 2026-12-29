@@ -1,0 +1,30 @@
+---
+// <html> and <head> of the medieval page. It shares no stylesheet with the cassette pages.
+import '../styles/medieval/base.css';
+import jacquard from '../assets/fonts/jacquard-24.woff2?url';
+import schibsted from '../assets/fonts/schibsted-grotesk.woff2?url';
+import Seo from '../components/head/Seo.astro';
+import { MEDIEVAL_META } from '../data/medieval/nav';
+import { SITE } from '../data/site';
+import { PALETTE } from '../lib/palette';
+---
+
+<!doctype html>
+<html lang={SITE.locale} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      // the moving layout has to be chosen before the first paint; main.ts takes it back if WebGL2 is missing
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('anim');
+    </script>
+    <link rel="preload" href={jacquard} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={schibsted} as="font" type="font/woff2" crossorigin />
+    <Seo {...MEDIEVAL_META} themeColor={PALETTE.bTeal} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

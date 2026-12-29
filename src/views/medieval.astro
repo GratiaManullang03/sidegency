@@ -1,0 +1,41 @@
+---
+// The medieval landing page. Its route comes from data/styles.ts.
+import Bundles from '../components/medieval/Bundles.astro';
+import Backdrop from '../components/medieval/Backdrop.astro';
+import Chat from '../components/medieval/Chat.astro';
+import Footer from '../components/medieval/Footer.astro';
+import Header from '../components/medieval/Header.astro';
+import Hero from '../components/medieval/Hero.astro';
+import Letter from '../components/medieval/Letter.astro';
+import Loom from '../components/medieval/Loom.astro';
+import SampleApp from '../components/medieval/SampleApp.astro';
+import Sides from '../components/medieval/Sides.astro';
+import Text from '../components/medieval/Text.astro';
+import Trade from '../components/medieval/Trade.astro';
+import Medieval from '../layouts/Medieval.astro';
+---
+
+<Medieval>
+  <Text as="a" class="skip" href="#services" copy="skip" />
+  <Header />
+  <main>
+    <Hero />
+    <Sides />
+    <div id="digital">
+      <Loom />
+      <SampleApp />
+      <Chat />
+    </div>
+    <Trade />
+    <Bundles />
+    <div class="leave">
+      <Backdrop />
+      <Letter />
+      <Footer />
+    </div>
+  </main>
+</Medieval>
+
+<script>
+  import '../scripts/medieval/main.ts';
+</script>

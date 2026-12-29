@@ -1,0 +1,112 @@
+.loom {
+  background: var(--b-teal);
+}
+
+.loom .stick {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: 120px 0 120px var(--gutter);
+  overflow: clip;
+}
+
+.loom h2 {
+  font-size: clamp(3rem, 5.6vw, 6rem);
+}
+
+.weave {
+  position: relative;
+}
+
+#tap {
+  width: 100%;
+  /* 184 by 124 stitches */
+  aspect-ratio: 184 / 124;
+  touch-action: pan-y;
+}
+
+/* weaving again needs motion */
+html:not(.anim) #reweave,
+.paint {
+  display: none;
+}
+
+.anim .loom {
+  overflow: clip;
+}
+
+.anim #tap {
+  cursor: crosshair;
+  box-shadow:
+    0 -9px 0 var(--m-frame),
+    0 -14px 0 var(--m-gilt),
+    0 26px 60px var(--m-ink);
+}
+
+/* lies exactly over the picture inside the woven border: 10 of 184 and 10 of 124 stitches */
+.anim .paint {
+  display: block;
+  position: absolute;
+  left: 5.4348%;
+  top: 8.0645%;
+  width: 89.1304%;
+  height: 83.871%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.anim .loom figcaption {
+  padding: 8px 14px;
+  background: var(--b-teal);
+  opacity: 1;
+}
+
+@media (width >= 900px) and (height >= 640px) {
+  .anim .loom {
+    height: 400vh;
+    overflow: visible;
+  }
+
+  .anim .loom .stick {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-block: calc(var(--header) + 6px) 14px;
+  }
+
+  /* as large as the height allows, with room for the caption */
+  .anim .weave {
+    width: min(100% - var(--gutter), calc((100vh - var(--header) - 150px) * 1.484));
+    margin-inline: auto;
+  }
+
+  .anim .loom figcaption {
+    width: max-content;
+    max-width: calc(100% - var(--gutter));
+    margin-inline: auto;
+  }
+}
+
+@media (width < 900px), (height < 640px) {
+  .anim .loom {
+    padding-bottom: 100vh;
+  }
+}
+
+@media (width < 900px) {
+  .loom .stick {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 80px 0;
+  }
+
+  .loom .txt,
+  .loom figcaption {
+    padding-inline: var(--gutter);
+  }
+
+  .anim #tap {
+    box-shadow: none;
+  }
+}

@@ -8,6 +8,8 @@ export const MQ = {
   /** Pinned scroll scenes (tracks A, process) run from here up. */
   desktop: `(width >= ${BP.lg}px)`,
   compact: `(width < ${BP.lg}px)`,
+  /** Pinned scenes of the medieval style: they also need room for their text. */
+  pinned: `(width >= ${BP.lg}px) and (height >= 640px)`,
   /** Full nav without burger, hero terminal and receipt mocks. */
   wide: `(width >= ${BP.xl}px)`,
   fine: '(hover: hover) and (pointer: fine)',

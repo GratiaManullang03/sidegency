@@ -6,7 +6,9 @@
 // Source: archive/legacy/index.html 28–33, 404.html 21–23, style.css 54–62, 221.
 // Needs <LogoSymbol /> on the page for the <use href="#logo">.
 import Button from '../ui/Button.astro';
+import StyleIcon from '../svg/StyleIcon.astro';
 import { NAV, NAV_CTA, NAV_LINKS, NOT_FOUND_LINKS } from '../../data/nav';
+import { stylePath, TO_MEDIEVAL } from '../../data/styles';
 
 interface Props {
   variant?: 'home' | 'page';
@@ -18,7 +20,7 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
 ---
 
 <nav class="A" id={isHome ? 'nav' : undefined}>
-  <a class="home" href={isHome ? '#hero' : '/'} aria-label={NAV.homeLabel}>
+  <a class="home" href={isHome ? '#hero' : stylePath('cassette')} aria-label={NAV.homeLabel}>
     <svg class="logo" aria-hidden="true">
       <use href="#logo"></use>
     </svg>
@@ -42,7 +44,11 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
       ))}
     </div>
   )}
-  <Button class="cta" href={isHome ? NAV_CTA.href : `/${NAV_CTA.href}`}>
+  <a class="style-switch" href={stylePath('medieval')} aria-label={TO_MEDIEVAL.name}>
+    <StyleIcon name="medieval" />
+    <span class="mono">{TO_MEDIEVAL.label}</span>
+  </a>
+  <Button class="cta" href={isHome ? NAV_CTA.href : `${stylePath('cassette')}${NAV_CTA.href}`}>
     {NAV_CTA.label}
   </Button>
   {isHome && (
@@ -154,6 +160,42 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
     box-shadow: inset 0 -4px 0 var(--c2);
   }
 
+  /* the icon alone up to 2xl, where the full nav leaves room for the words too */
+  .style-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: none;
+    min-width: 46px;
+    height: 44px;
+    border: var(--bw) solid var(--tx);
+    background: var(--sf);
+    color: var(--tx);
+    text-decoration: none;
+  }
+
+  .style-switch span {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .style-switch:hover {
+      background: var(--c2);
+      color: var(--ctx);
+    }
+  }
+
+  @media (width >= 1440px) {
+    .style-switch {
+      padding-inline: 10px;
+    }
+
+    .style-switch span {
+      display: inline;
+    }
+  }
+
   /* 44px tall (legacy 40px) so the burger meets the touch-target minimum; the bars stay
      centred: inner height 38px, bars 4px tall at 11px and 23px, crossing at 19px */
   .burger {
@@ -199,8 +241,40 @@ const links = isHome ? NAV_LINKS : NOT_FOUND_LINKS;
       display: none;
     }
 
+    .style-switch {
+      margin-left: auto;
+      padding-inline: 10px;
+    }
+
+    .style-switch span {
+      display: inline;
+    }
+
     .burger {
       display: block;
+      margin-left: 0;
+    }
+  }
+
+  /* 1024 to 1150px: logo and links give way so the style switch fits on the same line */
+  @media (width >= 1024px) {
+    .logo {
+      width: clamp(124px, 20vw - 80px, 150px);
+    }
+
+    .links a {
+      padding-inline: clamp(4px, 2vw - 16px, 7px);
+    }
+  }
+
+  /* logo, icon and burger are all a narrow phone has room for */
+  @media (width < 480px) {
+    .style-switch {
+      padding: 0;
+    }
+
+    .style-switch span {
+      display: none;
     }
   }
 </style>

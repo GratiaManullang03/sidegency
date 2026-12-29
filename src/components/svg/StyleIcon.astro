@@ -1,0 +1,27 @@
+---
+// Icon on the button that switches to the other style: the thing it brings you to.
+import type { StyleId } from '../../data/styles';
+
+interface Props {
+  name: StyleId;
+}
+
+const { name } = Astro.props;
+---
+
+{name === 'cassette' ? (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+    <path
+      fill-rule="evenodd"
+      d="M1 4h22v16h-3.5l-2-4h-11l-2 4H1zM7 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm10 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+    />
+    <path d="M6 9h2v2H6zM16 9h2v2h-2zM11 9h2v2h-2z" />
+  </svg>
+) : (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+    <path
+      fill-rule="evenodd"
+      d="M1 4h2v2h2V4h2v5h3V2h1v1h4v3h-4v3h2.5v0H15V4h2v2h2V4h2v2h2v16h-8v-5a3 3 0 0 0-6 0v5H1z"
+    />
+  </svg>
+)}

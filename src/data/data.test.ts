@@ -21,9 +21,9 @@ const ALL_TRACK_IDS = ['A1', 'A2', 'A3', 'B1', 'B2'] as const satisfies readonly
 
 const isSectionId = (id: string): id is SectionId => SECTION_IDS.some((s) => s === id);
 
-/** Section a same-page (`#id`) or homepage (`/#id`) href points at, or null. */
+/** Section a same-page (`#id`) or cassette page (`/#id`) href points at, or null. */
 const sectionOf = (href: string): string | null => {
-  const match = /^\/?#(.+)$/.exec(href);
+  const match = /^(?:\/(?:\w+\/)?)?#(.+)$/.exec(href);
   return match?.[1] ?? null;
 };
 

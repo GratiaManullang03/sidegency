@@ -1,0 +1,20 @@
+---
+// One string from data/medieval/copy.ts, in English, marked so language.ts can translate it.
+import type { HTMLAttributes } from 'astro/types';
+import { COPY, type CopyKey } from '../../data/medieval/copy';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'type'> {
+  as: 'a' | 'button' | 'figcaption' | 'h2' | 'h3' | 'label' | 'p' | 'span' | 'strong';
+  copy: CopyKey;
+  href?: string;
+  type?: 'button' | 'submit';
+  /** For a <label>. */
+  for?: string;
+}
+
+const { as: Tag, copy, ...rest } = Astro.props;
+---
+
+<Tag data-i={copy} {...rest}>
+  {COPY.en[copy]}
+</Tag>

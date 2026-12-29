@@ -7,6 +7,7 @@ import SocialIcon from '../svg/SocialIcon.astro';
 import { FOOTER } from '../../data/footer';
 import { FOOTER_LINKS } from '../../data/nav';
 import { SITE } from '../../data/site';
+import { stylePath, TO_MEDIEVAL } from '../../data/styles';
 
 // fallback for no-JS; footer.ts refreshes it so a cached build never shows a stale year
 const buildYear = new Date().getFullYear();
@@ -20,6 +21,7 @@ const buildYear = new Date().getFullYear();
     {FOOTER_LINKS.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}
+    <a href={stylePath('medieval')}>{TO_MEDIEVAL.label}</a>
     {SITE.socials.map((social) => (
       <a class="social" href={social.href} aria-label={social.label}>
         <SocialIcon name={social.name} />

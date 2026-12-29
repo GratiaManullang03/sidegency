@@ -1,0 +1,210 @@
+.sides {
+  background: var(--b-sand);
+}
+
+.sides .stick {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.side {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-start;
+  padding: max(calc(var(--header) + 40px), 30vh) var(--gutter) 64px;
+  overflow: hidden;
+}
+
+.side.a {
+  background: var(--b-teal);
+  color: var(--b-sand);
+}
+
+.side.b {
+  background: var(--b-saffron);
+  color: var(--b-charcoal);
+}
+
+.side > div {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(30rem, 100%);
+}
+
+.side h2 {
+  font-size: clamp(4rem, 9vw, 9.4rem);
+}
+
+.side .role {
+  font-weight: 650;
+  font-size: 1.15em;
+}
+
+.side ul {
+  margin-top: 10px;
+  border-top: 2px dashed currentColor;
+}
+
+.side li a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 13px 0;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.35s var(--glide);
+}
+
+.side li a:hover {
+  transform: translateX(12px);
+}
+
+.side li i {
+  flex: none;
+  width: 1.7em;
+  color: var(--b-saffron);
+  font: 400 2rem/1 var(--blackletter);
+}
+
+.side.b li i {
+  color: var(--b-charcoal);
+}
+
+/* giant first letter, tone on tone; the moving version has a picture there */
+.initial {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: 400 min(46vw, 80vh) / 0.9 var(--blackletter);
+  opacity: 0.09;
+}
+
+/* ---------- moving version: two pictures behind an opening arch ---------- */
+
+.anim .sides.shown {
+  background: var(--m-night);
+}
+
+.anim .sides .back canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.anim .initial {
+  display: none;
+}
+
+.anim .side,
+.anim .side.b {
+  background: none;
+  color: var(--b-sand);
+  --focus: var(--b-saffron);
+}
+
+.anim .side {
+  align-items: flex-end;
+  padding-top: var(--header);
+  padding-bottom: 44px;
+}
+
+.anim .side.b li i {
+  color: var(--b-saffron);
+}
+
+/* dark ground under the text, once the arch has opened */
+.anim .side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s;
+  background:
+    linear-gradient(color-mix(in srgb, var(--m-night) 88%, transparent), transparent 130px),
+    linear-gradient(
+      transparent 22%,
+      color-mix(in srgb, var(--m-night) 85%, transparent) 62%,
+      color-mix(in srgb, var(--m-night) 95%, transparent)
+    );
+}
+
+.anim .shown .side::before {
+  opacity: 1;
+}
+
+.anim .side > div {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s,
+    transform 0.9s var(--glide);
+}
+
+.anim .shown .side > div {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.anim .shown .side.b > div {
+  transition-delay: 0.14s;
+}
+
+.anim .side h2 {
+  font-size: clamp(4rem, min(7.4vw, 13vh), 8rem);
+}
+
+.anim .side ul {
+  margin-top: 0;
+}
+
+@media (width >= 900px) and (height >= 640px) {
+  .anim .sides {
+    height: 290vh;
+  }
+
+  .anim .sides .stick {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  /* both columns start on the same line, whatever their length */
+  .anim .side {
+    align-items: flex-start;
+    padding-top: calc(100vh - 430px);
+  }
+}
+
+@media (width < 900px), (height < 640px) {
+  .anim .sides {
+    padding-bottom: 100vh;
+  }
+}
+
+@media (width < 900px) {
+  .sides .stick {
+    flex-direction: column;
+  }
+
+  .side {
+    /* stacked: at least half the screen each, and as tall as its text needs */
+    flex: 1 0 auto;
+    padding-top: calc(var(--header) + 24px);
+  }
+
+  .initial {
+    font-size: 96vw;
+  }
+
+  .anim .side {
+    min-height: 100vh;
+  }
+}

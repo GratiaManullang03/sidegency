@@ -1,0 +1,30 @@
+---
+// A bundle on a hanging banner; the slot takes its button.
+import type { CopyKey } from '../../data/medieval/copy';
+import Text from './Text.astro';
+
+interface Props {
+  colour: 'sand' | 'saffron';
+  who: CopyKey;
+  title: CopyKey;
+  parts: readonly { numeral: string; copy: CopyKey }[];
+}
+
+const { colour, who, title, parts } = Astro.props;
+---
+
+<article class:list={['flag', colour]}>
+  <div class="cloth">
+    <Text as="p" class="who" copy={who} />
+    <Text as="h3" copy={title} />
+    <ul>
+      {parts.map(({ numeral, copy }) => (
+        <li>
+          <i>{numeral}</i>
+          <Text as="span" copy={copy} />
+        </li>
+      ))}
+    </ul>
+    <slot />
+  </div>
+</article>

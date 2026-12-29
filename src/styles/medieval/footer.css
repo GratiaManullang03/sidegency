@@ -1,0 +1,89 @@
+footer {
+  background: var(--b-charcoal);
+}
+
+footer .big {
+  width: min(100% - 2 * var(--gutter), 900px);
+  height: auto;
+  margin: 0 auto 70px;
+  padding-top: 90px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 40px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--gutter);
+  padding: 20px 0 28px;
+  border-top: 2px dashed var(--m-dash-light);
+  font-size: 1rem;
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- moving version: outside the gate ---------- */
+
+.anim footer {
+  position: relative;
+  height: 250vh;
+  background: none;
+}
+
+.anim footer .stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* dark ground under the last lines */
+.anim footer .stick::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    var(--m-dusk),
+    color-mix(in srgb, var(--m-dusk) 82%, transparent) 38%,
+    transparent
+  );
+}
+
+.anim footer .big {
+  width: min(100% - 2 * var(--gutter), 820px, 110vh);
+  margin: calc(var(--header) + 5vh) auto auto;
+  padding-top: 0;
+  pointer-events: none;
+}
+
+.anim .foot {
+  position: relative;
+}
+
+@media (width < 900px) {
+  .anim footer {
+    height: 220vh;
+  }
+
+  .foot {
+    gap: 2px 24px;
+    padding: 12px 0 16px;
+  }
+}
