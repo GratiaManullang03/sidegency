@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import ScrollProgress from '../components/shell/ScrollProgress.astro';
 import Cursor from '../components/shell/Cursor.astro';
 import TapeCounter from '../components/shell/TapeCounter.astro';
-import LogoSymbol from '../components/svg/LogoSymbol.astro';
 import Preloader from '../components/shell/Preloader.astro';
 import Nav from '../components/shell/Nav.astro';
 import MobileMenu from '../components/shell/MobileMenu.astro';
@@ -24,7 +23,6 @@ import { SITE } from '../data/site';
 ---
 
 <Base title={SITE.title} description={SITE.description} bodyClass="A">
-  <LogoSymbol />
   <ScrollProgress />
   <Cursor />
   <TapeCounter />

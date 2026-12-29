@@ -1,0 +1,311 @@
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+  color: var(--b-sand);
+  transition:
+    background-color 0.45s,
+    color 0.45s;
+}
+
+/* set by sections/header.ts; `none` lets the room's own picture show */
+.top[data-ground='teal'] {
+  background-color: var(--b-teal);
+}
+
+.top[data-ground='sand'] {
+  background-color: var(--b-sand);
+}
+
+.top[data-ground='saffron'] {
+  background-color: var(--b-saffron);
+}
+
+.top[data-ground='charcoal'] {
+  background-color: var(--b-charcoal);
+}
+
+.top.light {
+  color: var(--b-charcoal);
+  --focus: var(--b-teal);
+}
+
+/* scroll progress as a row of stitches */
+.anim .top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--b-saffron) 0 12px, transparent 12px 19px);
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
+}
+
+.anim .top.light::after {
+  background: repeating-linear-gradient(90deg, var(--b-terracotta) 0 12px, transparent 12px 19px);
+}
+
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  width: clamp(120px, 14vw, 184px);
+  min-height: 44px;
+  flex: none;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.35s;
+}
+
+.logo .on-light {
+  position: absolute;
+  inset: 0;
+  margin: auto 0;
+  opacity: 0;
+}
+
+.top.light .on-light {
+  opacity: 1;
+}
+
+.top.light .on-dark {
+  opacity: 0;
+}
+
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.top nav a {
+  position: relative;
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 1rem;
+  min-width: 44px;
+  padding: 11px 0;
+}
+
+.top nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s var(--glide);
+}
+
+.top nav a:hover::after,
+.top nav a.on::after {
+  clip-path: inset(0);
+}
+
+.lang {
+  display: flex;
+}
+
+.lang button {
+  background: none;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.lang [aria-pressed='true'] {
+  font-weight: 750;
+  opacity: 1;
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
+
+/* switching needs the script; the page itself is complete in English without it */
+.no-js .lang {
+  display: none;
+}
+
+/* wears the colours of the style it opens, so it stands out on every ground */
+.style-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 3px solid var(--a-bg);
+  background: var(--a-accent);
+  color: var(--a-bg);
+  box-shadow: 4px 4px 0 var(--a-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+
+.style-switch svg {
+  flex: none;
+}
+
+.style-switch .short {
+  display: none;
+}
+
+/* two nudges once the visitor has seen the castle, then it stays still */
+.anim .style-switch {
+  animation: nudge 0.5s 4s 2;
+}
+
+@keyframes nudge {
+  25% {
+    rotate: -4deg;
+  }
+
+  75% {
+    rotate: 4deg;
+  }
+}
+
+@media (hover: hover) {
+  .style-switch:hover {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 var(--a-primary);
+  }
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (width < 900px) {
+  .js .burger {
+    display: block;
+  }
+
+  .top .menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: var(--header) var(--gutter) 16px;
+    background: var(--b-teal);
+    color: var(--b-sand);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.55s var(--glide),
+      visibility 0s 0.55s;
+  }
+
+  .top .menu a {
+    font: 400 min(3.4rem, 13svh) / 1.1 var(--blackletter);
+    padding: 4px 0;
+  }
+
+  .top .menu .lang {
+    margin-left: -10px;
+  }
+
+  .open .top .menu {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.55s var(--glide);
+  }
+
+  .open .top {
+    background: none;
+    color: var(--b-sand);
+  }
+
+  .open .top .on-dark {
+    opacity: 1;
+  }
+
+  .open .top .on-light {
+    opacity: 0;
+  }
+}
+
+/* a short landscape phone: the links in two columns */
+@media (width < 900px) and (height < 480px) {
+  .top .menu {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 12vw;
+    align-content: center;
+  }
+}
+
+/* other pages have no menu: the links go, the language stays */
+@media (width < 900px) {
+  .top .plain > a {
+    display: none;
+  }
+}
+
+@media (width < 600px) {
+  .top {
+    gap: 12px;
+  }
+
+  .top .logo {
+    width: clamp(104px, 34vw, 140px);
+  }
+
+  .style-switch {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .style-switch .long {
+    display: none;
+  }
+
+  .style-switch .short {
+    display: inline;
+  }
+}
+
+/* the smallest phones: the word says more than the icon */
+@media (width < 360px) {
+  .style-switch svg {
+    display: none;
+  }
+
+  /* no menu to hold both languages: show the one to switch to */
+  .plain .lang [aria-pressed='true'] {
+    display: none;
+  }
+}

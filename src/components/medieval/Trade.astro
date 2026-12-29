@@ -1,0 +1,45 @@
+---
+// Services IV and V. The sea is a 3D scene; the still version draws a map instead.
+import '../../styles/medieval/trade.css';
+import Text from './Text.astro';
+---
+
+<section class="trade room" id="marketing" data-ground="saffron" data-tone="light">
+  <div class="stick">
+    <canvas
+      class="sea"
+      role="img"
+      aria-label="Ships sail to Indonesia, and parcels travel from Jakarta to other cities"
+    ></canvas>
+    <Text as="h2" class="rise" copy="tradeTitle" />
+    <div class="cols">
+      <article>
+        <b class="num" aria-hidden="true">
+          IV
+        </b>
+        <div>
+          <Text as="h3" copy="serviceSelling" />
+          <Text as="p" copy="sellingLead" />
+        </div>
+      </article>
+      <article>
+        <b class="num" aria-hidden="true">
+          V
+        </b>
+        <div>
+          <Text as="h3" copy="serviceCreators" />
+          <Text as="p" copy="creatorsLead" />
+        </div>
+      </article>
+    </div>
+    <canvas
+      id="map"
+      role="img"
+      aria-label="Map of Indonesia with trade routes from Jakarta to eight other cities"
+    ></canvas>
+    <p class="acts">
+      <Text as="a" class="btn dk" href="#contact" data-topic="selling" copy="tradeAsk" />
+      <Text as="span" class="hint" copy="tradeHint" />
+    </p>
+  </div>
+</section>

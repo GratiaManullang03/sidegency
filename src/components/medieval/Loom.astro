@@ -1,0 +1,38 @@
+---
+// Service I. The tapestry is woven by sections/loom.ts from data/medieval/tapestry.ts.
+import '../../styles/medieval/loom.css';
+import Backdrop from './Backdrop.astro';
+import Text from './Text.astro';
+---
+
+<section class="loom room" id="websites" data-ground="teal" data-tone="dark">
+  <div class="stick">
+    <Backdrop />
+    <div class="txt">
+      <b class="num" aria-hidden="true">
+        I
+      </b>
+      <Text as="h2" class="rise" copy="serviceWebsites" />
+      <Text as="p" copy="websitesLead" />
+      <Text as="p" copy="websitesStory" />
+      <p class="acts">
+        <Text as="a" class="btn" href="#contact" data-topic="website" copy="websitesAsk" />
+        <Text as="button" class="link" type="button" id="reweave" copy="websitesAgain" />
+      </p>
+    </div>
+    <figure>
+      <div class="weave">
+        <canvas
+          id="tap"
+          role="img"
+          aria-label="A dragon flying over a valley with a castle, woven from coloured stitches"
+        ></canvas>
+        <canvas class="paint" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <Text as="span" copy="websitesCaption" />{' '}
+        <Text as="span" class="moving-only" copy="websitesCaptionMore" />
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -8,11 +8,10 @@ import {
   NAV,
   NAV_CTA,
   NAV_LINKS,
-  NOT_FOUND_LINKS,
+  ERROR_LINKS,
   SECTION_IDS,
   type SectionId,
 } from './nav';
-import { NOT_FOUND } from './not-found';
 import { PROCESS } from './process';
 import { SITE } from './site';
 import { TRACKLISTS, TRACKS, TRACKS_A, TRACKS_B, type TrackId } from './tracks';
@@ -21,9 +20,9 @@ const ALL_TRACK_IDS = ['A1', 'A2', 'A3', 'B1', 'B2'] as const satisfies readonly
 
 const isSectionId = (id: string): id is SectionId => SECTION_IDS.some((s) => s === id);
 
-/** Section a same-page (`#id`) or homepage (`/#id`) href points at, or null. */
+/** Section a same-page (`#id`) or cassette page (`/#id`) href points at, or null. */
 const sectionOf = (href: string): string | null => {
-  const match = /^\/?#(.+)$/.exec(href);
+  const match = /^(?:\/(?:\w+\/)?)?#(.+)$/.exec(href);
   return match?.[1] ?? null;
 };
 
@@ -37,12 +36,11 @@ describe('links', () => {
   const sectionHrefs = [
     ...NAV_LINKS,
     ...FOOTER_LINKS,
-    ...NOT_FOUND_LINKS,
+    ...ERROR_LINKS,
     NAV_CTA,
     ...NAV.sideSwitch.sides,
     HERO.ctas.tracklist,
     HERO.ctas.start,
-    NOT_FOUND.actions.report,
   ].map((link) => link.href);
 
   it.each(sectionHrefs)('%s points at an existing section', (href) => {
@@ -51,8 +49,8 @@ describe('links', () => {
     expect(isSectionId(id ?? '')).toBe(true);
   });
 
-  it('nav, footer and 404 link labels are unique within each set', () => {
-    for (const set of [NAV_LINKS, FOOTER_LINKS, NOT_FOUND_LINKS]) {
+  it('nav, footer and error page link labels are unique within each set', () => {
+    for (const set of [NAV_LINKS, FOOTER_LINKS, ERROR_LINKS]) {
       const labels = set.map((l) => l.label);
       expect(new Set(labels).size).toBe(labels.length);
     }

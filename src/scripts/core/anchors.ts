@@ -15,3 +15,9 @@ export function wireAnchors(ctx: MotionContext, opts: { beforeNavigate: () => vo
     });
   }
 }
+
+/** The browser follows `/#contact` before the pinned sections have their height, so do it again. */
+export function followHash({ lenis }: MotionContext): void {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) lenis.scrollTo(target, { immediate: true, force: true });
+}

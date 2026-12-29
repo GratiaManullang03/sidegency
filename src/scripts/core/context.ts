@@ -29,7 +29,12 @@ export function createMotionContext(): MotionContext {
   const reduced = isReducedMotion();
   // `.nm` lets CSS show final states (e.g. manifesto highlights) that motion would otherwise reveal
   document.documentElement.classList.toggle('nm', reduced);
-  const lenis = new Lenis({ lerp: reduced ? 1 : LENIS_LERP, smoothWheel: !reduced });
+  const lenis = new Lenis({
+    lerp: reduced ? 1 : LENIS_LERP,
+    smoothWheel: !reduced,
+    // the wheel scrolls a long message in the form before it scrolls the page
+    allowNestedScroll: true,
+  });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

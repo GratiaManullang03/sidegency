@@ -1,0 +1,40 @@
+---
+// <html> and <head> of the medieval pages. It shares no stylesheet with the cassette pages.
+import '../styles/medieval/base.css';
+import jacquard from '../assets/fonts/jacquard-24.woff2?url';
+import schibsted from '../assets/fonts/schibsted-grotesk.woff2?url';
+import Seo from '../components/head/Seo.astro';
+import StyleMemory from '../components/head/StyleMemory.astro';
+import type { ErrorCode } from '../data/errors';
+import { MEDIEVAL_META } from '../data/medieval/nav';
+import { SITE } from '../data/site';
+import { PALETTE } from '../lib/palette';
+
+interface Props {
+  title?: string;
+  page?: 'home' | ErrorCode;
+}
+
+const { title = MEDIEVAL_META.title, page = 'home' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.locale} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <StyleMemory style="medieval" {page} />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      // the moving layout has to be chosen before the first paint; main.ts takes it back if WebGL2 is missing
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('anim');
+    </script>
+    <link rel="preload" href={jacquard} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={schibsted} as="font" type="font/woff2" crossorigin />
+    <Seo {...MEDIEVAL_META} {title} themeColor={PALETTE.bTeal} noindex={page !== 'home'} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -15,12 +15,20 @@ const PANEL_S = 0.55;
 /** The panels start moving just before the card has fully vanished. */
 const PANEL_OVERLAP_S = 0.05;
 
-export function initPreloader(ctx: MotionContext, opts: { onReveal: () => void }): void {
+interface PreloaderOptions {
+  /** The panels start to part. */
+  onReveal: () => void;
+  /** The page is open, scrollable and measured. */
+  onOpen: () => void;
+}
+
+export function initPreloader(ctx: MotionContext, opts: PreloaderOptions): void {
   const pre = mustGet('#pre');
   const finish = () => {
     pre.style.display = 'none';
     ctx.lenis.start();
     ctx.ScrollTrigger.refresh();
+    opts.onOpen();
   };
 
   if (ctx.isReducedMotion) {

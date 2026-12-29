@@ -1,0 +1,140 @@
+.bund {
+  padding: 120px var(--gutter) 130px;
+  background: var(--b-teal);
+  overflow: clip;
+}
+
+.bund .lead {
+  max-width: 44ch;
+  margin: 22px 0 60px;
+  font-size: 1.12em;
+}
+
+.hall {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 6vw, 100px);
+  max-width: 1240px;
+  margin: auto;
+}
+
+.flag {
+  position: relative;
+  display: grid;
+  padding-top: 18px;
+  transform-origin: 50% 0;
+}
+
+/* the rod it hangs from */
+.flag::before {
+  content: '';
+  position: absolute;
+  inset: 0 -26px auto;
+  z-index: 1;
+  height: 18px;
+  background: var(--b-charcoal);
+  box-shadow: 0 5px 0 var(--m-night);
+}
+
+.cloth {
+  --edge: var(--b-terracotta);
+  --focus: var(--b-teal);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 58px clamp(22px, 4vw, 60px) 130px;
+  background: var(--b-sand);
+  color: var(--b-charcoal);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 84px), 0 100%);
+}
+
+.saffron .cloth {
+  --edge: var(--b-teal);
+  background: var(--b-saffron);
+}
+
+.cloth::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  background: conic-gradient(from 135deg at 50% 0, var(--edge) 90deg, transparent 0) 0 0 / 30px 30px;
+}
+
+.cloth .who {
+  font-weight: 650;
+}
+
+.cloth h3 {
+  font-size: clamp(3.2rem, 6vw, 6rem);
+}
+
+.cloth ul {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.cloth li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 2px dashed var(--m-dash-dark);
+  font-weight: 550;
+}
+
+.cloth li i {
+  flex: none;
+  width: 1.7em;
+  color: var(--edge);
+  font: 400 2rem/1 var(--blackletter);
+}
+
+/* ---------- moving version: in the great hall ---------- */
+
+.anim .bund {
+  padding-bottom: calc(100vh + 90px);
+}
+
+/* fades the hall out behind the text and at both ends */
+.anim .bund .back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--b-teal), transparent 200px),
+    linear-gradient(
+      color-mix(in srgb, var(--b-teal) 80%, transparent),
+      color-mix(in srgb, var(--b-teal) 53%, transparent) 420px,
+      transparent 700px
+    ),
+    linear-gradient(0deg, var(--b-teal), transparent 200px);
+}
+
+@media (width >= 900px) {
+  .anim .hall {
+    gap: 15vw;
+    max-width: 1320px;
+  }
+
+  .anim .cloth {
+    padding-inline: clamp(22px, 3vw, 44px);
+  }
+
+  .anim .cloth h3 {
+    font-size: clamp(3rem, 4.8vw, 4.8rem);
+  }
+}
+
+@media (width < 900px) {
+  .hall {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .flag::before {
+    inset-inline: -10px;
+  }
+}

@@ -1,0 +1,38 @@
+---
+import '../../styles/medieval/bundles.css';
+import Backdrop from './Backdrop.astro';
+import Flag from './Flag.astro';
+import Text from './Text.astro';
+---
+
+<section class="bund room" id="bundles" data-ground="teal" data-tone="dark">
+  <Backdrop />
+  <Text as="h2" class="rise" copy="bundlesTitle" />
+  <Text as="p" class="lead" copy="bundlesLead" />
+  <div class="hall">
+    <Flag
+      colour="sand"
+      who="enterWho"
+      title="enterTitle"
+      parts={[
+        { numeral: 'I', copy: 'enterWebsite' },
+        { numeral: 'IV', copy: 'enterStore' },
+        { numeral: 'V', copy: 'enterCreators' },
+      ]}
+    >
+      <Text as="a" class="btn" href="#contact" data-topic="enter-indonesia" copy="enterAsk" />
+    </Flag>
+    <Flag
+      colour="saffron"
+      who="sellWho"
+      title="sellTitle"
+      parts={[
+        { numeral: 'II', copy: 'sellApp' },
+        { numeral: 'III', copy: 'sellChatbot' },
+        { numeral: 'V', copy: 'sellCreators' },
+      ]}
+    >
+      <Text as="a" class="btn dk" href="#contact" data-topic="sell-online" copy="sellAsk" />
+    </Flag>
+  </div>
+</section>

@@ -1,25 +1,46 @@
 ---
-// Footer: the giant wordmark (letters stretch towards the cursor, footer.ts), links, social
+// Footer: the giant logo (its letters stretch towards the cursor, footer.ts), links, social
 // icons and the eject button back to the top.
 // Source: archive/legacy/index.html 138–143, style.css 215–219, 274.
+import { getImage } from 'astro:assets';
+import logo from '../../assets/logo/cream.png';
 import Button from '../ui/Button.astro';
 import SocialIcon from '../svg/SocialIcon.astro';
 import { FOOTER } from '../../data/footer';
 import { FOOTER_LINKS } from '../../data/nav';
 import { SITE } from '../../data/site';
+import { switchHref, TO_MEDIEVAL } from '../../data/styles';
 
 // fallback for no-JS; footer.ts refreshes it so a cached build never shows a stale year
 const buildYear = new Date().getFullYear();
+
+const wordmark = await getImage({ src: logo, format: 'webp' });
+/** Where the logo can be cut between two letters, in px of the source image; the dragon is one. */
+const CUTS = [0, 77, 136, 250, 345, 442, 538, 653, 757, logo.width];
+const LETTERS = CUTS.slice(1).map((end, i) => {
+  const start = CUTS[i] ?? 0;
+  return { start: start / logo.width, share: (end - start) / logo.width };
+});
+const wordmarkRatio = logo.height / logo.width;
 ---
 
 <footer class="A spot">
-  <div class="wm" id="wm">
-    {SITE.name}
+  <div
+    class="wm"
+    id="wm"
+    role="img"
+    aria-label={SITE.name}
+    style={`--logo:url(${wordmark.src});--ratio:${wordmarkRatio}`}
+  >
+    {LETTERS.map(({ start, share }) => (
+      <span style={`--start:${start};--share:${share}`} />
+    ))}
   </div>
   <div class="fr mono">
     {FOOTER_LINKS.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}
+    <a href={switchHref('medieval')}>{TO_MEDIEVAL.label}</a>
     {SITE.socials.map((social) => (
       <a class="social" href={social.href} aria-label={social.label}>
         <SocialIcon name={social.name} />
@@ -45,16 +66,19 @@ const buildYear = new Date().getFullYear();
   }
 
   .wm {
-    font: 900 15vw/0.8 var(--d);
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-    margin: 6vh 0 3vh;
-    text-align: center;
+    --size: min(88vw, 1500px);
+    display: flex;
+    width: var(--size);
+    margin: 6vh auto 4vh;
   }
 
-  /* the G, matching the logo; .ch spans are created by splitText, hence :global */
-  .wm :global(.ch:nth-child(5)) {
-    color: var(--a-accent);
+  /* every letter shows its own slice of the logo, so footer.ts can move them one by one */
+  .wm span {
+    flex: none;
+    width: calc(var(--size) * var(--share));
+    height: calc(var(--size) * var(--ratio));
+    background: var(--logo) calc(var(--size) * var(--start) * -1) 0 / var(--size) 100% no-repeat;
+    transform-origin: bottom;
   }
 
   .fr {

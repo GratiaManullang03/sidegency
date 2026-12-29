@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
+import { CASSETTE, MEDIEVAL } from './paths';
 
 // Absolute URLs point at the production `site`; the checks below fetch their path from the
 // preview server instead, so they test the files this build ships.
 const pathOf = (url: string): string => new URL(url).pathname;
 
-test.describe('home page metadata', () => {
+test.describe('cassette page metadata', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto(CASSETTE);
   });
 
   test('has one h1, a title and a description', async ({ page }) => {
@@ -18,7 +19,8 @@ test.describe('home page metadata', () => {
 
   test('has an absolute canonical that matches og:url', async ({ page }) => {
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toMatch(/^https?:\/\/[^/]+\/$/);
+    expect(canonical).toMatch(/^https?:\/\//);
+    expect(pathOf(canonical ?? '')).toBe('/');
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
       canonical ?? '',
@@ -76,6 +78,13 @@ test.describe('home page metadata', () => {
   });
 });
 
+test('the medieval page names the shared public address', async ({ page }) => {
+  await page.goto(MEDIEVAL);
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+  expect(pathOf(canonical ?? '')).toBe('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+});
+
 test('404 page is noindex and has no canonical', async ({ page }) => {
   await page.goto('/404');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
@@ -90,7 +99,7 @@ test('robots.txt allows crawling and points at the sitemap', async ({ request })
   expect(body).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap-index\.xml$/m);
 });
 
-test('sitemap lists the home page and leaves out 404', async ({ request }) => {
+test('sitemap lists the one public address', async ({ request }) => {
   const index = await (await request.get('/sitemap-index.xml')).text();
   const sitemaps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc = '']) => loc);
   expect(sitemaps.length).toBeGreaterThan(0);
@@ -100,6 +109,5 @@ test('sitemap lists the home page and leaves out 404', async ({ request }) => {
     const body = await (await request.get(pathOf(sitemap))).text();
     pages.push(...[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc = '']) => loc));
   }
-  expect(pages.map(pathOf)).toContain('/');
-  expect(pages.some((loc) => loc.includes('404'))).toBe(false);
+  expect(pages.map(pathOf)).toEqual(['/']);
 });

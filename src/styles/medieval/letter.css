@@ -1,0 +1,207 @@
+.contact {
+  padding: 130px var(--gutter) 150px;
+  background: var(--m-night);
+  overflow: clip;
+}
+
+.contact h2 {
+  margin-bottom: 40px;
+  font-size: clamp(3.6rem, 9.5vw, 10rem);
+}
+
+.letter {
+  --focus: var(--b-teal);
+  position: relative;
+  display: grid;
+  gap: 22px;
+  width: min(820px, 100%);
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--b-sand);
+  color: var(--b-charcoal);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 2.05;
+}
+
+.letter :is(input, select, textarea) {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 2px 6px;
+  background: none;
+  border: 0;
+  border-bottom: 2px dashed var(--b-teal);
+  border-radius: 0;
+  color: var(--b-teal);
+  font-weight: 650;
+}
+
+.letter input {
+  width: 11em;
+}
+
+.letter .wide {
+  width: 15em;
+}
+
+.letter select {
+  cursor: pointer;
+}
+
+.letter option {
+  color: var(--b-charcoal);
+  font-size: 1rem;
+}
+
+.letter textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px dashed var(--b-teal);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.letter ::placeholder {
+  color: var(--m-hint-light);
+  font-weight: 450;
+  opacity: 1;
+}
+
+.letter [aria-invalid='true'] {
+  background: color-mix(in srgb, var(--b-terracotta) 15%, transparent);
+}
+
+.letter label {
+  line-height: 1.3;
+}
+
+.letter .acts {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.err,
+.ok {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.err {
+  color: var(--m-brick);
+}
+
+.err:empty,
+.ok:empty {
+  display: none;
+}
+
+/* copying needs the script */
+.no-js [data-via='copy'],
+.no-js [data-via='whatsapp'] {
+  display: none;
+}
+
+/* wax seal that lands on the letter when it is sent */
+.seal {
+  position: absolute;
+  right: clamp(14px, 5vw, 54px);
+  bottom: clamp(18px, 4vw, 46px);
+  width: 132px;
+  height: 132px;
+  border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%;
+  background: radial-gradient(
+    circle,
+    var(--b-terracotta) 0 52%,
+    var(--m-seal) 53% 57%,
+    var(--b-terracotta) 58%
+  );
+  box-shadow:
+    0 0 0 7px var(--b-terracotta),
+    3px 5px 0 7px var(--m-brick);
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(-9deg);
+}
+
+.sealed .seal {
+  opacity: 1;
+}
+
+/* the S and the castle from the logo */
+.seal b {
+  position: absolute;
+  left: 43px;
+  top: 23px;
+  width: 46px;
+  height: 86px;
+  background: var(--logo) -174px -2px / 428px auto no-repeat;
+}
+
+/* ---------- moving version: letter and footer share the scene at the gate ---------- */
+
+.anim .leave {
+  position: relative;
+  isolation: isolate;
+  margin-top: -100vh;
+}
+
+.anim .leave > .back {
+  mask: linear-gradient(transparent, black 34vh);
+}
+
+.anim .contact {
+  padding-top: 135vh;
+  padding-bottom: 45vh;
+  background: none;
+  overflow: visible;
+}
+
+/* the heading stands on moving clouds */
+.anim .contact h2 {
+  text-shadow:
+    0 2px 0 var(--m-ink),
+    0 0 34px var(--m-ink),
+    0 0 12px var(--m-ink);
+}
+
+.anim .letter {
+  max-width: min(100%, 680px);
+}
+
+@media (width < 900px) {
+  .contact h2 {
+    margin-bottom: 28px;
+  }
+
+  .seal {
+    display: none;
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: 104px;
+    height: 104px;
+  }
+
+  .sealed .seal {
+    display: block;
+  }
+
+  .seal b {
+    left: 29px;
+    top: 9px;
+  }
+}
+
+/* each blank gets its own line */
+@media (width < 760px) {
+  .letter {
+    line-height: 1.8;
+  }
+
+  .letter .line :is(input, select) {
+    width: 100%;
+  }
+
+  .letter .dot {
+    display: none;
+  }
+}

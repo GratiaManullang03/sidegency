@@ -1,11 +1,12 @@
-/* Entry for the 404 page: cursor and spotlight without GSAP or Lenis (the homepage runtime
+/* Entry for the error pages: cursor and spotlight without GSAP or Lenis (the homepage runtime
    needs the full page). Source: archive/legacy/404.js. */
 import { MQ } from '../lib/breakpoints';
 import { mustGet } from './core/dom';
+import { keepAddress } from './core/style-link';
 import { CURSOR_OFFSET_PX, wireCursorStates } from './sections/cursor';
 import { wireSpotlight } from './sections/effects';
 
-function initNotFound(): void {
+function initErrorPage(): void {
   if (!matchMedia(MQ.fine).matches) return;
   const cursor = mustGet('.cur');
   let x = 0;
@@ -31,4 +32,5 @@ function initNotFound(): void {
   if (!matchMedia(MQ.reducedMotion).matches) wireSpotlight();
 }
 
-initNotFound();
+keepAddress('medieval');
+initErrorPage();

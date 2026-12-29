@@ -1,6 +1,7 @@
 // Section IDs and every link set that points at them. Source: archive/legacy/index.html 29-34,
 // 139 (footer) and 404.html 24-26.
 import { SITE } from './site';
+import { stylePath } from './styles';
 
 export const SECTION_IDS = [
   'hero',
@@ -23,10 +24,10 @@ export interface NavLink {
   href: `#${SectionId}`;
 }
 
-/** Link from another page (404) back into a homepage section. */
+/** Link from another page (error pages) back into a section of the cassette homepage. */
 export interface PageLink {
   label: string;
-  href: `/#${SectionId}`;
+  href: `${string}#${SectionId}`;
 }
 
 /** Top nav and mobile menu, in legacy order. */
@@ -48,13 +49,13 @@ export const FOOTER_LINKS = [
 ] as const satisfies readonly NavLink[];
 
 /** Compact nav on the 404 page. */
-export const NOT_FOUND_LINKS = [
-  { label: 'Services', href: '/#tA' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Contact', href: '/#contact' },
+export const ERROR_LINKS = [
+  { label: 'Services', href: `${stylePath('cassette')}#tA` },
+  { label: 'Work', href: `${stylePath('cassette')}#work` },
+  { label: 'Contact', href: `${stylePath('cassette')}#contact` },
 ] as const satisfies readonly PageLink[];
 
-/** "Start a project" button in the nav; the 404 nav prefixes the href with `/`. */
+/** "Start a project" button in the nav; their nav prefixes the href with the page's path. */
 export const NAV_CTA = { label: 'Start a project', href: '#contact' } as const satisfies NavLink;
 
 export const NAV = {

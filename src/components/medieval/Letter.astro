@@ -1,0 +1,98 @@
+---
+// Contact form written as a letter (sections/letter.ts). A channel only gets a button once its
+// real address is in data/site.ts.
+import '../../styles/medieval/letter.css';
+import { getImage } from 'astro:assets';
+import logo from '../../assets/logo/cream.png';
+import { COPY } from '../../data/medieval/copy';
+import { TOPIC_IDS, TOPICS } from '../../data/medieval/letter';
+import { SITE } from '../../data/site';
+import { realEmail, realWhatsapp } from '../../lib/channels';
+import Text from './Text.astro';
+
+/** Twice the width at which letter.css shows it. */
+const sealLogo = await getImage({ src: logo, width: 856, format: 'webp' });
+const copy = COPY.en;
+const email = realEmail(SITE.email);
+const whatsapp = realWhatsapp(SITE.whatsapp);
+const hasChannel = email !== null || whatsapp !== null;
+// without JavaScript the browser hands the fields to the visitor's email app
+const fallback = email ? { action: `mailto:${email}`, method: 'post', enctype: 'text/plain' } : {};
+---
+
+<section class="contact" id="contact" data-ground="none" data-tone="dark">
+  <Text as="h2" class="rise" copy="letterTitle" />
+  <form class="letter" id="letter" {...fallback}>
+    <p class="line">
+      <Text as="span" copy="letterName" />{' '}
+      <input
+        id="f-name"
+        name="name"
+        autocomplete="name"
+        required
+        aria-label="Your name"
+        data-ip="letterNamePlaceholder"
+        placeholder={copy.letterNamePlaceholder}
+      />
+      <Text as="span" copy="letterFrom" />{' '}
+      <input
+        id="f-from"
+        name="from"
+        autocomplete="organization"
+        aria-label="Company or country"
+        data-ip="letterFromPlaceholder"
+        placeholder={copy.letterFromPlaceholder}
+      />
+      <span class="dot">.</span> <Text as="span" copy="letterTopic" />{' '}
+      <select id="f-topic" name="topic" aria-label="Topic">
+        {TOPIC_IDS.map((id) => (
+          <option value={id}>{TOPICS.en[id]}</option>
+        ))}
+      </select>
+      <span class="dot">.</span>
+    </p>
+    <Text as="label" for="f-message" copy="letterMessage" />
+    <textarea id="f-message" name="message" rows="3" required></textarea>
+    <p class="line">
+      <Text as="span" copy="letterReply" />{' '}
+      <input
+        id="f-email"
+        class="wide"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-label="Your email"
+        data-ip="letterEmailPlaceholder"
+        placeholder={copy.letterEmailPlaceholder}
+      />
+      <span class="dot">.</span>
+    </p>
+    <p class="err" id="err" role="alert"></p>
+    <div class="acts">
+      {email && (
+        <Text as="button" class="btn" type="submit" data-via="email" copy="letterSendEmail" />
+      )}
+      {whatsapp && (
+        <Text
+          as="button"
+          class="btn dk"
+          type="submit"
+          data-via="whatsapp"
+          copy="letterSendWhatsapp"
+        />
+      )}
+      <Text
+        as="button"
+        class={hasChannel ? 'link' : 'btn'}
+        type="submit"
+        data-via="copy"
+        copy="letterCopy"
+      />
+    </div>
+    <p class="ok" id="ok" role="status"></p>
+    <i class="seal" style={`--logo:url(${sealLogo.src})`} aria-hidden="true">
+      <b></b>
+    </i>
+  </form>
+</section>

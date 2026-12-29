@@ -4,7 +4,7 @@
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'type' | 'href'> {
-  /** Renders an <a> when set, otherwise a <button>. */
+  /** Renders an <a> when set, otherwise a <button>. An empty string links to the same address. */
   href?: string;
   type?: 'button' | 'submit';
 }
@@ -12,7 +12,7 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'type' | 'href'> {
 const { href, type = 'button', class: className, ...rest } = Astro.props;
 ---
 
-{href ? (
+{href !== undefined ? (
   <a class:list={['btn', className]} href={href} {...rest}>
     <slot />
   </a>

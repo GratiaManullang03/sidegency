@@ -1,0 +1,102 @@
+---
+// Keeps both styles at the same public address (data/styles.ts). It has to run before anything is
+// painted, so it is the first thing in <head> of every page and stays inline.
+import type { ErrorCode } from '../../data/errors';
+import {
+  DEFAULT_STYLE,
+  errorPath,
+  STYLE_PARAM,
+  stylePath,
+  STYLES,
+  type StyleId,
+} from '../../data/styles';
+
+interface Props {
+  style: StyleId;
+  page: 'home' | ErrorCode;
+}
+
+const { style, page } = Astro.props;
+const other = STYLES.find(({ id }) => id !== style)?.id;
+if (!other) throw new Error('StyleMemory.astro needs a second style in data/styles.ts');
+const twin = page === 'home' ? stylePath(other) : errorPath(page, other);
+---
+
+<script
+  is:inline
+  data-style={style}
+  data-other={other}
+  data-param={STYLE_PARAM}
+  data-page={page}
+  data-twin={twin}
+  data-is-default={style === DEFAULT_STYLE}
+>
+  (() => {
+    const CHOICE = 'sgStyle';
+    const LOST_ADDRESS = 'sgLostAddress';
+    const { style, other, param, page, twin, isDefault } = document.currentScript.dataset;
+    const url = new URL(location.href);
+    const asked = url.searchParams.get(param);
+    url.searchParams.delete(param);
+
+    // Storage can be blocked. The switch then still works, each style at the address of its file.
+    const attempt = (action) => {
+      try {
+        return action();
+      } catch {
+        return undefined;
+      }
+    };
+    const remember = (id) =>
+      attempt(() => {
+        localStorage.setItem(CHOICE, id);
+        return true;
+      });
+    const takeLostAddress = () =>
+      attempt(() => {
+        const address = sessionStorage.getItem(LOST_ADDRESS);
+        sessionStorage.removeItem(LOST_ADDRESS);
+        return address;
+      });
+    const openTwin = () => {
+      // not a frame of this style before the other one opens
+      document.documentElement.hidden = true;
+      location.replace(twin + url.search + url.hash);
+    };
+    const withoutSlash = (path) => path.replace(/\/$/, '');
+
+    if (isDefault === 'true') {
+      const isRequest = asked === style || asked === other;
+      if (isRequest) {
+        remember(asked);
+        history.replaceState(null, '', url);
+      }
+      const wanted = isRequest ? asked : attempt(() => localStorage.getItem(CHOICE));
+      // a host in trouble can answer every address with this file; then it is the page to show
+      const isServedAsTwin = withoutSlash(url.pathname) === withoutSlash(twin);
+      if (wanted === other && !isServedAsTwin) {
+        if (page !== 'home') attempt(() => sessionStorage.setItem(LOST_ADDRESS, url.href));
+        openTwin();
+        return;
+      }
+      const lost = isServedAsTwin && takeLostAddress();
+      if (lost) history.replaceState(null, '', lost);
+    } else {
+      if (asked === other) {
+        remember(other);
+        openTwin();
+        return;
+      }
+      // opened as its own file: remember the choice, then show the public address
+      const isRemembered = remember(style);
+      const lost = takeLostAddress();
+      const address = page === 'home' ? `/${url.search}${url.hash}` : lost;
+      if (isRemembered && address) history.replaceState(null, '', address);
+    }
+
+    // the back button can bring a page back without loading it again
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) remember(style);
+    });
+  })();
+</script>

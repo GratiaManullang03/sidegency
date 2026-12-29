@@ -1,0 +1,68 @@
+---
+// Service III. The markup holds the first question and answer; sections/chat.ts runs the script.
+import '../../styles/medieval/chat.css';
+import { CHAT, SUGGESTED } from '../../data/medieval/chat';
+import { COPY } from '../../data/medieval/copy';
+import { fill } from '../../lib/template';
+import Backdrop from './Backdrop.astro';
+import Text from './Text.astro';
+
+const { notes, questions, answers } = CHAT.en;
+const copy = COPY.en;
+const { text, note } = answers.start;
+---
+
+<section class="chat room" id="assistants" data-ground="charcoal" data-tone="dark">
+  <Backdrop />
+  <div class="txt">
+    <b class="num" aria-hidden="true">
+      III
+    </b>
+    <Text as="h2" class="rise" copy="serviceAssistants" />
+    <Text as="p" copy="assistantsLead" />
+    <p class="acts">
+      <Text as="a" class="btn" href="#contact" data-topic="assistant" copy="assistantsAsk" />
+    </p>
+  </div>
+  <div class="desk-room">
+    <div class="desk">
+      <div class="talk">
+        <div class="log" id="log" aria-live="polite" tabindex="0" role="log" aria-label="Chat">
+          <p class="q">{questions.start}</p>
+          <p class="r">
+            <span>{text}</span>
+            <small>{fill(copy.chatSource, { number: note + 1 })}</small>
+          </p>
+        </div>
+        <div class="asks" id="asks">
+          {SUGGESTED.map((id) => (
+            <button type="button">{questions[id]}</button>
+          ))}
+        </div>
+        <form class="own" id="own">
+          <Text as="label" class="sr" for="own-q" copy="chatLabel" />
+          <input
+            id="own-q"
+            autocomplete="off"
+            maxlength="140"
+            data-ip="chatPlaceholder"
+            placeholder={copy.chatPlaceholder}
+          />
+          <Text as="button" type="submit" copy="chatSend" />
+        </form>
+      </div>
+      <div class="notes">
+        <Text as="h3" copy="chatNotes" />
+        <ol id="notes">
+          {notes.map((line, i) => (
+            <li class:list={{ hit: i === note }}>
+              <b>{i + 1}</b>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+  <Text as="p" class="cap" copy="assistantsCaption" />
+</section>

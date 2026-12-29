@@ -1,0 +1,36 @@
+---
+// Footer. It shares its 3D scene with the letter, so the walk goes on from the gate to outside.
+import '../../styles/medieval/footer.css';
+import { Image } from 'astro:assets';
+import logoCream from '../../assets/logo/cream.png';
+import { SITE } from '../../data/site';
+import { switchHref } from '../../data/styles';
+import { realLinks } from '../../lib/channels';
+import Text from './Text.astro';
+
+const socials = realLinks(SITE.socials);
+// refreshed by sections/way-out.ts
+const buildYear = new Date().getFullYear();
+---
+
+<footer role="contentinfo" data-ground="charcoal" data-tone="dark">
+  <div class="stick">
+    <Image class="big" src={logoCream} alt={SITE.name} loading="lazy" />
+    <div class="foot">
+      <Text as="p" copy="footerCredit" />
+      {socials.length > 0 && (
+        <ul>
+          {socials.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Text as="a" href={switchHref('cassette')} copy="toCassette" />
+      <p>
+        © <span id="yr">{buildYear}</span> {SITE.name}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,5 +1,5 @@
 import { createMotionContext, type MotionContext } from './core/context';
-import { wireAnchors } from './core/anchors';
+import { followHash, wireAnchors } from './core/anchors';
 import { initHeadings } from './core/headings';
 import { runSafely } from './core/run-safely';
 import { initNav } from './sections/nav';
@@ -68,7 +68,7 @@ async function boot(): Promise<void> {
   // boot can now finish after `load`, so refresh right away if that moment has passed
   if (document.readyState === 'complete') ctx.ScrollTrigger.refresh();
   else addEventListener('load', () => ctx.ScrollTrigger.refresh());
-  initPreloader(ctx, { onReveal: hero.playIntro });
+  initPreloader(ctx, { onReveal: hero.playIntro, onOpen: () => followHash(ctx) });
 }
 
 void boot();

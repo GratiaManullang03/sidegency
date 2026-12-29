@@ -1,38 +1,25 @@
-import { expect, test, type Page } from '@playwright/test';
-
-// The responsive matrix from CODE_PRINCIPLES.md §8.1.
-const VIEWPORTS = [
-  [320, 640],
-  [375, 667],
-  [390, 844],
-  [414, 896],
-  [667, 375],
-  [768, 1024],
-  [820, 1180],
-  [1024, 768],
-  [1280, 800],
-  [1440, 900],
-  [1920, 1080],
-  [2560, 1440],
-] as const;
+import { expect, test } from '@playwright/test';
+import { CASSETTE } from './paths';
+import { horizontalOverflow, MIN_TARGET_PX, VIEWPORTS } from './viewports';
 
 /** Touch targets that CODE_PRINCIPLES.md §8.4 names, checked wherever they are shown. */
-const TOUCH_TARGETS = ['#knob', '#bg', '.fi button', 'footer .social'];
-const MIN_TARGET_PX = 44;
-
-const horizontalOverflow = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const TOUCH_TARGETS = ['#knob', '#bg', '.fi button', 'footer .social', '#nav .style-switch'];
 
 for (const [width, height] of VIEWPORTS) {
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height } });
 
     test('home: no sideways scroll, nav and hero CTA visible', async ({ page }) => {
-      await page.goto('/');
+      await page.goto(CASSETTE);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 
       // below xl the burger replaces the full nav
       await expect(page.locator('#bg, #nav .cta').filter({ visible: true })).toHaveCount(1);
+      // the nav is fixed, so what sticks out of it does not make the page wider
+      const navEnds = await page
+        .locator('#nav > *')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().right));
+      expect(Math.max(...navEnds)).toBeLessThanOrEqual(width - 8);
       await expect(page.locator('#hero .hx-cta .btn')).toBeVisible();
       await page.locator('#hero .hx-cta .btn').scrollIntoViewIfNeeded();
       await expect(page.locator('#hero .hx-cta .btn')).toBeInViewport();
@@ -84,7 +71,7 @@ for (const [width, height] of [
     test.use({ viewport: { width, height } });
 
     test('every menu link is a whole touch target on screen', async ({ page }) => {
-      await page.goto('/');
+      await page.goto(CASSETTE);
       await page.locator('#bg').click();
       for (const link of await page.locator('#menu a').all()) {
         await expect(link).toBeInViewport({ ratio: 1 });

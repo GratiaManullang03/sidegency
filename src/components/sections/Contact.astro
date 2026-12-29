@@ -77,6 +77,9 @@ const enctype = PUBLIC_FORM_ENDPOINT ? undefined : 'text/plain';
       </p>
       <div class="ok" id="ok" role="status" hidden>
         <b>{status.received}</b>
+        <button type="button" class="tlink">
+          {status.back}
+        </button>
       </div>
     </Box>
     <div class="cinfo">
@@ -212,7 +215,9 @@ const enctype = PUBLIC_FORM_ENDPOINT ? undefined : 'text/plain';
     position: absolute;
     inset: 0;
     display: grid;
-    place-items: center;
+    place-content: center;
+    justify-items: center;
+    gap: 28px;
     background: var(--sf);
     z-index: 5;
   }

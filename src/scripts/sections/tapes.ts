@@ -8,6 +8,8 @@ const FILL_RATIO = 1.25;
 /** Each pass doubles the copies; six passes is 64× the markup, plenty for 2560 px. */
 const MAX_DOUBLINGS = 6;
 const LOOP_S = 24;
+/** A reversed tween stops at its beginning, so the tapes start this many rounds after it. */
+const LOOPS_BEFORE_START = 1000;
 // velocity → playback speed: rest speed 1, up to 8× when scrolling hard
 const VELOCITY_PER_SPEED = 3;
 const MAX_EXTRA_SPEED = 7;
@@ -28,11 +30,13 @@ export function initTapes({ gsap, lenis, isReducedMotion }: MotionContext): void
 
   // the two tapes cross, so they run in opposite directions
   const loop = (selector: string, from: number, to: number) =>
-    gsap.fromTo(
-      selector,
-      { xPercent: from },
-      { xPercent: to, ease: 'none', duration: LOOP_S, repeat: -1 },
-    );
+    gsap
+      .fromTo(
+        selector,
+        { xPercent: from },
+        { xPercent: to, ease: 'none', duration: LOOP_S, repeat: -1 },
+      )
+      .totalTime(LOOP_S * LOOPS_BEFORE_START);
   const loops = [loop('.tape.t1 .mq', 0, -50), loop('.tape.t2 .mq', -50, 0)];
 
   // scrolling back up reverses the tapes, and they keep that direction once you stop

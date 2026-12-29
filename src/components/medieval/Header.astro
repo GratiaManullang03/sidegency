@@ -1,0 +1,66 @@
+---
+// Fixed header: logo, section links, language and the switch to the cassette style. Below lg the
+// links and the language move into a full-screen menu (sections/header.ts). On the error
+// pages it links back into the landing page and has no menu.
+import '../../styles/medieval/header.css';
+import { Image } from 'astro:assets';
+import logoCream from '../../assets/logo/cream.png';
+import logoGreen from '../../assets/logo/green.png';
+import type { ErrorCode } from '../../data/errors';
+import { COPY } from '../../data/medieval/copy';
+import { MEDIEVAL_NAV } from '../../data/medieval/nav';
+import { SITE } from '../../data/site';
+import { stylePath, switchErrorHref, switchHref } from '../../data/styles';
+import StyleIcon from '../svg/StyleIcon.astro';
+import Text from './Text.astro';
+
+interface Props {
+  /** Set on the error pages. */
+  errorCode?: ErrorCode;
+}
+
+const { errorCode } = Astro.props;
+const isHome = !errorCode;
+const home = isHome ? '' : stylePath('medieval');
+const LOGO_WIDTH = 368;
+---
+
+<header class="top">
+  <a class="logo" href={`${home}#home`} aria-label={SITE.name}>
+    <Image class="on-dark" src={logoCream} alt="" width={LOGO_WIDTH} loading="eager" />
+    <Image class="on-light" src={logoGreen} alt="" width={LOGO_WIDTH} loading="eager" />
+  </a>
+  <nav id={isHome ? 'menu' : undefined} class={isHome ? 'menu' : 'plain'} aria-label="Main">
+    {MEDIEVAL_NAV.map(({ href, label }) => (
+      <Text as="a" href={`${home}${href}`} copy={label} />
+    ))}
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">
+        EN
+      </button>
+      <button type="button" data-lang="id" aria-pressed="false">
+        ID
+      </button>
+    </div>
+  </nav>
+  <a
+    class="style-switch"
+    href={errorCode ? switchErrorHref(errorCode, 'cassette') : switchHref('cassette')}
+    aria-label={COPY.en.toCassetteName}
+    data-il="toCassetteName"
+  >
+    <StyleIcon name="cassette" />
+    <Text as="span" class="long" copy="toCassette" />
+    <Text as="span" class="short" copy="toCassetteShort" />
+  </a>
+  {isHome && (
+    <Text
+      as="button"
+      class="burger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu"
+      copy="menu"
+    />
+  )}
+</header>

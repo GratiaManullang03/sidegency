@@ -1,0 +1,254 @@
+.trade {
+  --band: var(--b-charcoal);
+  background: var(--b-saffron);
+}
+
+.trade .stick {
+  display: grid;
+  gap: 26px;
+  align-content: center;
+  padding: 110px var(--gutter);
+}
+
+.trade h2 {
+  max-width: 12em;
+  font-size: clamp(2.8rem, 5.2vw, 5.4rem);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.cols article {
+  display: flex;
+  gap: 24px;
+}
+
+.cols .num {
+  flex: none;
+  width: 1.35em;
+  color: var(--b-teal);
+  font-size: clamp(3.6rem, 5vw, 5rem);
+}
+
+.cols h3 {
+  margin-bottom: 10px;
+}
+
+.cols p {
+  max-width: 46ch;
+}
+
+#map {
+  width: 100%;
+  /* 130 by 50 squares, plus open sea above */
+  aspect-ratio: 130 / 56;
+  max-height: 70vh;
+}
+
+.hint {
+  font-weight: 600;
+}
+
+html:not(.anim) .hint,
+.no-js #map {
+  display: none;
+}
+
+/* ---------- moving version: pinned over the sea ---------- */
+
+.anim .trade {
+  height: 480vh;
+}
+
+.anim .trade .stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: calc(var(--header) + 26px) var(--gutter) 34px;
+  overflow: hidden;
+}
+
+.anim #map {
+  display: none;
+}
+
+.anim .sea {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  cursor: pointer;
+}
+
+/* clicks go through to the sea */
+.anim .trade :is(h2, .cols) {
+  pointer-events: none;
+}
+
+.anim .cols {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(30rem, 36vw);
+  margin-top: auto;
+}
+
+/* the two cards share one place and take turns */
+.anim .cols article {
+  grid-area: 1 / 1;
+  display: block;
+  position: relative;
+  padding: 46px 28px 26px;
+  background: var(--b-teal);
+  color: var(--b-sand);
+  box-shadow: 9px 9px 0 var(--b-charcoal);
+  transition:
+    opacity 0.45s,
+    transform 0.6s var(--glide),
+    visibility 0.45s;
+}
+
+.anim .cols article::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  background: conic-gradient(from 135deg at 50% 0, var(--b-saffron) 90deg, transparent 0) 0 0 / 26px
+    26px;
+}
+
+.anim .cols article.off {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) rotate(-2deg);
+}
+
+.anim .cols .num {
+  float: right;
+  width: auto;
+  margin: 0 0 0 14px;
+  color: var(--b-saffron);
+  font-size: 4rem;
+}
+
+.anim .cols h3 {
+  font-size: clamp(2rem, 2.7vw, 2.9rem);
+}
+
+.anim .trade .acts {
+  align-self: flex-start;
+}
+
+.anim .hint {
+  padding: 6px 12px;
+  background: var(--b-sand);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.anim .trade.late .hint {
+  opacity: 1;
+}
+
+@media (width < 900px) {
+  .trade .stick {
+    padding-block: 80px;
+  }
+
+  .trade h2 {
+    font-size: 2.7rem;
+  }
+
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anim .trade {
+    height: 440vh;
+  }
+
+  .anim .trade .stick {
+    gap: 14px;
+    padding: calc(var(--header) + 26px) var(--gutter) 22px;
+  }
+
+  .anim .cols {
+    width: min(100%, 30rem);
+  }
+
+  .anim .cols article {
+    padding: 40px 20px 20px;
+  }
+
+  .anim .trade .acts {
+    gap: 10px;
+  }
+}
+
+/* small phones: tighter, so heading, card and button still leave the sea visible */
+@media (width < 480px) and (height < 760px) {
+  .anim .trade h2 {
+    font-size: 2.2rem;
+  }
+
+  .anim .cols p {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .anim .cols .num {
+    font-size: 3rem;
+  }
+}
+
+/* landscape phone: heading on the left, card on the right */
+@media (height < 480px) {
+  .anim .trade .stick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr auto;
+    align-items: start;
+    gap: 10px 24px;
+    padding-top: calc(var(--header) + 10px);
+  }
+
+  .anim .trade h2 {
+    font-size: 2rem;
+  }
+
+  .anim .cols {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+    width: 100%;
+    margin: 0;
+  }
+
+  .anim .cols article {
+    padding: 30px 16px 14px;
+  }
+
+  .anim .cols h3 {
+    font-size: 1.7rem;
+  }
+
+  .anim .cols p {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .anim .cols .num {
+    font-size: 2.4rem;
+  }
+
+  .anim .hint {
+    display: none;
+  }
+}
